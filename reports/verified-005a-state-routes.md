@@ -53,6 +53,19 @@ than or equal to `0x7B`. Each treats predicate result `1` as a matched stock
 condition. Thus the table is a bounded predicate/filter registry, not an
 unbounded module-registration surface.
 
+Four callers select predicates through byte matrices. Their address arithmetic
+is `matrix + row * 123 + predicate_index`; a predicate is evaluated only when
+the selected byte equals `1`:
+
+| Matrix base | Storage | Observed callers |
+| --- | --- | --- |
+| `0x101000DC` | runtime RAM | `0x90256DAC`, `0x90256DEC` |
+| `0x100F89B8` | runtime RAM | `0x9025860A` |
+| `0x9134D255` | ROM | `0x9025B976` |
+
+The two RAM matrices are a hard static-analysis boundary: their post-boot rows
+and enabled predicates are not present in the decoded ROM image.
+
 The routing and numeric IDs are proven; names for the states and properties
 `0x031E/0x031F` are not. `tools/d3300_state_route_analyzer.py --verify`
 reconstructs the table directly from the exact firmware image.

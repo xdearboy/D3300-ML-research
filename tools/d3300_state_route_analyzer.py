@@ -84,6 +84,16 @@ def analyze(data:bytes)->dict:
             for x,suffix in ((0x90256DA8,"f3db"),(0x90256DE8,"f1db"),(0x90258606,"f3db"),(0x9025B972,"f3db"))),
         "direct_guard_match":raw(data,0x9025B98C,2).hex()=="7b29",
     }
+    registry["dispatcher"]["selection_matrices"]=[
+        {"literal":"0x90257108","base":"0x101000DC","storage":"runtime RAM","callers":["0x90256DAC","0x90256DEC"]},
+        {"literal":"0x902589DC","base":"0x100F89B8","storage":"runtime RAM","callers":["0x9025860A"]},
+        {"literal":"0x9025BC64","base":"0x9134D255","storage":"ROM","callers":["0x9025B976"]},
+    ]
+    registry["dispatcher"]["matrix_literals_match"]=(
+        struct.unpack("<I",raw(data,0x90257108,4))[0]==0x101000DC
+        and struct.unpack("<I",raw(data,0x902589DC,4))[0]==0x100F89B8
+        and struct.unpack("<I",raw(data,0x9025BC64,4))[0]==0x9134D255)
+    registry["dispatcher"]["matrix_contract"]="row stride 123; byte value 1 enables predicate evaluation"
     return {"sha256":hashlib.sha256(data).hexdigest(),"gate_property":"0x005A",
             "table":f"0x{TABLE:08X}","state_count":COUNT,
             "route_count":len(set(routes)),"routes":clusters,
@@ -105,6 +115,7 @@ def verify(r:dict)->bool:
             and r["initial_ram_table"]["selected_indices"]==[63,64]
             and r["initial_ram_table"]["dispatcher"]["evidence_match"]
             and r["initial_ram_table"]["dispatcher"]["callers_match"]
+            and r["initial_ram_table"]["dispatcher"]["matrix_literals_match"]
             and all(r["initial_ram_table"]["dispatcher"]["bounded_index_evidence"].values())
             and all(x["second_word"]==0 for x in r["initial_ram_table"]["entries"]))
 
