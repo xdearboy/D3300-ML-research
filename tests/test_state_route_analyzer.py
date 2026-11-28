@@ -13,5 +13,7 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(result["independent_boolean_consumer"]["terminal_check"],
                          "0x90254064 cmp r0, #1")
         self.assertEqual(result["initial_ram_table"]["ram_destination"], "0x101264A0")
+        self.assertEqual(result["initial_ram_table"]["containing_registry"]["entry_count"], 123)
+        self.assertEqual(result["initial_ram_table"]["selected_indices"], [63, 64])
 
 if __name__=="__main__":unittest.main()

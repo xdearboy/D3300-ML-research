@@ -13,6 +13,18 @@ RAM_IMAGE_DEST=0x1011D420
 
 def raw(data,address,size): return data[address-BASE:address-BASE+size]
 
+def predicate_registry(data:bytes,seed:int)->dict:
+    def valid(address:int)->bool:
+        function,reserved=struct.unpack("<II",raw(data,address,8))
+        return 0x90020001<=function<=0x916FFFFF and function&1==1 and reserved==0
+    start=seed
+    while valid(start-8): start-=8
+    end=seed
+    while valid(end): end+=8
+    ram_start=RAM_IMAGE_DEST+(start-RAM_IMAGE_SOURCE)
+    return {"rom_start":f"0x{start:08X}","rom_end_exclusive":f"0x{end:08X}",
+            "ram_start":f"0x{ram_start:08X}","entry_count":(end-start)//8,"stride":8}
+
 def analyze(data:bytes)->dict:
     entries=list(raw(data,TABLE,COUNT))
     routes=[TABLE+2*x for x in entries]
@@ -45,6 +57,9 @@ def analyze(data:bytes)->dict:
                   {"ram_address":f"0x{registry_ram+8:08X}","function":f"0x{words[2]:08X}","second_word":words[3]},
               ],
               "meaning":"unproven static-initialized function table"}
+    registry["containing_registry"]=predicate_registry(data,registry_source)
+    registry["selected_indices"]=[(registry_source-int(registry["containing_registry"]["rom_start"],16))//8,
+                                  (registry_source-int(registry["containing_registry"]["rom_start"],16))//8+1]
     return {"sha256":hashlib.sha256(data).hexdigest(),"gate_property":"0x005A",
             "table":f"0x{TABLE:08X}","state_count":COUNT,
             "route_count":len(set(routes)),"routes":clusters,
@@ -62,6 +77,8 @@ def verify(r:dict)->bool:
             and r["initial_ram_table"]["ram_destination"]=="0x101264A0"
             and [x["function"] for x in r["initial_ram_table"]["entries"]]
                 ==["0x90253FF7","0x90252201"]
+            and r["initial_ram_table"]["containing_registry"]["entry_count"]==123
+            and r["initial_ram_table"]["selected_indices"]==[63,64]
             and all(x["second_word"]==0 for x in r["initial_ram_table"]["entries"]))
 
 def main()->int:
