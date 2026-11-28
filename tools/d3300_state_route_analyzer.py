@@ -8,6 +8,8 @@ BASE=0x90020000
 SHA256="c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
 TABLE=0x9025224C
 COUNT=14
+RAM_IMAGE_SOURCE=0x916A73A0
+RAM_IMAGE_DEST=0x1011D420
 
 def raw(data,address,size): return data[address-BASE:address-BASE+size]
 
@@ -32,10 +34,22 @@ def analyze(data:bytes)->dict:
         "evidence_match": raw(data,0x9025403C,30).hex() ==
             "2068042201ab40f21e31076805e02068042201ab40f21f3107682046b847",
     }
+    registry_source=0x916B0420
+    registry_ram=RAM_IMAGE_DEST+(registry_source-RAM_IMAGE_SOURCE)
+    words=struct.unpack("<IIII",raw(data,registry_source,16))
+    registry={"rom_source":f"0x{registry_source:08X}",
+              "ram_destination":f"0x{registry_ram:08X}",
+              "stride":8,
+              "entries":[
+                  {"ram_address":f"0x{registry_ram:08X}","function":f"0x{words[0]:08X}","second_word":words[1]},
+                  {"ram_address":f"0x{registry_ram+8:08X}","function":f"0x{words[2]:08X}","second_word":words[3]},
+              ],
+              "meaning":"unproven static-initialized function table"}
     return {"sha256":hashlib.sha256(data).hexdigest(),"gate_property":"0x005A",
             "table":f"0x{TABLE:08X}","state_count":COUNT,
             "route_count":len(set(routes)),"routes":clusters,
             "independent_boolean_consumer":secondary,
+            "initial_ram_table":registry,
             "semantic_warning":"route structure is proven; state and property names remain unknown"}
 
 def verify(r:dict)->bool:
@@ -44,7 +58,11 @@ def verify(r:dict)->bool:
             and r["routes"][0]["next_property_id"]=="0x031E"
             and r["routes"][1]["states"]==list(range(4,14))
             and r["routes"][1]["next_property_id"]=="0x031F"
-            and r["independent_boolean_consumer"]["evidence_match"])
+            and r["independent_boolean_consumer"]["evidence_match"]
+            and r["initial_ram_table"]["ram_destination"]=="0x101264A0"
+            and [x["function"] for x in r["initial_ram_table"]["entries"]]
+                ==["0x90253FF7","0x90252201"]
+            and all(x["second_word"]==0 for x in r["initial_ram_table"]["entries"]))
 
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("firmware",type=Path);p.add_argument("--verify",action="store_true")

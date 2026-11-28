@@ -12,5 +12,6 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(result["route_count"],2)
         self.assertEqual(result["independent_boolean_consumer"]["terminal_check"],
                          "0x90254064 cmp r0, #1")
+        self.assertEqual(result["initial_ram_table"]["ram_destination"], "0x101264A0")
 
 if __name__=="__main__":unittest.main()

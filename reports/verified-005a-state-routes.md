@@ -17,6 +17,17 @@ merges at `0x90254056`, reads a four-byte value and accepts it only when it is
 equal to `1`. The two IDs are therefore structurally consistent with boolean
 gating flags. Their concrete feature names remain unknown.
 
+The two containing functions are adjacent entries in the initialized
+`kernel_data_2` image. ROM source `0x916B0420` maps to RAM `0x101264A0`:
+
+| RAM entry | Initial function pointer | Second word |
+| --- | --- | --- |
+| `0x101264A0` | `0x90253FF7` | `0` |
+| `0x101264A8` | `0x90252201` | `0` |
+
+This proves common table membership with an 8-byte stride. It does not prove
+the table's API, owner class or safety as an extension registry.
+
 The routing and numeric IDs are proven; names for the states and properties
 `0x031E/0x031F` are not. `tools/d3300_state_route_analyzer.py --verify`
 reconstructs the table directly from the exact firmware image.
