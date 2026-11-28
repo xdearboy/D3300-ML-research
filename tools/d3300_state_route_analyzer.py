@@ -60,6 +60,14 @@ def analyze(data:bytes)->dict:
     registry["containing_registry"]=predicate_registry(data,registry_source)
     registry["selected_indices"]=[(registry_source-int(registry["containing_registry"]["rom_start"],16))//8,
                                   (registry_source-int(registry["containing_registry"]["rom_start"],16))//8+1]
+    registry["dispatcher"]={
+        "address":"0x90251A1E",
+        "table_literal":"0x90251E10",
+        "evidence_match":raw(data,0x90251A1E,26).hex()==
+            "fc4a02ebc10352f831105a68d30700eb620001d0026851580847",
+        "observed_contract":"r1 indexes 8-byte records; word0 is target/virtual offset; word1 packs this-adjustment and virtual flag",
+        "mutation_safety":"unproven",
+    }
     return {"sha256":hashlib.sha256(data).hexdigest(),"gate_property":"0x005A",
             "table":f"0x{TABLE:08X}","state_count":COUNT,
             "route_count":len(set(routes)),"routes":clusters,
@@ -79,6 +87,7 @@ def verify(r:dict)->bool:
                 ==["0x90253FF7","0x90252201"]
             and r["initial_ram_table"]["containing_registry"]["entry_count"]==123
             and r["initial_ram_table"]["selected_indices"]==[63,64]
+            and r["initial_ram_table"]["dispatcher"]["evidence_match"]
             and all(x["second_word"]==0 for x in r["initial_ram_table"]["entries"]))
 
 def main()->int:

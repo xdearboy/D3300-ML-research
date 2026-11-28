@@ -34,6 +34,18 @@ Automated boundary scanning expands the containing initialized table to ROM
 above are entries 63 and 64. This is strong structural evidence for adjacent
 stock predicates, but the record owner and registration ABI remain unproven.
 
+## Registry dispatcher
+
+`0x90251A1E` loads the table base from literal `0x90251E10`, computes
+`entry = base + index * 8`, and reads both record words. Word 1 is shifted and
+used as a signed `this` adjustment; its low flag selects direct branching or a
+vtable lookup. Word 0 supplies the direct target or virtual offset. The 123
+records above all have word 1 equal to zero, so their observed path performs
+no adjustment and branches directly to the Thumb function in word 0.
+
+This establishes the stock read/dispatch contract. It does **not** establish
+that the RAM table may safely be edited, extended, or called by injected code.
+
 The routing and numeric IDs are proven; names for the states and properties
 `0x031E/0x031F` are not. `tools/d3300_state_route_analyzer.py --verify`
 reconstructs the table directly from the exact firmware image.
