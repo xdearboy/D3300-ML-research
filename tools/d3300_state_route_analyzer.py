@@ -24,9 +24,18 @@ def analyze(data:bytes)->dict:
         clusters.append({"target":f"0x{target:08X}","states":states,
                          "next_property_id":f"0x{immediate:04X}",
                          "movw_encoding":f"{hw1:04x}{hw2:04x}"})
+    secondary = {
+        "selector": "0x9025401A..0x90254050",
+        "property_ids": ["0x031E", "0x031F"],
+        "merge": "0x90254056",
+        "terminal_check": "0x90254064 cmp r0, #1",
+        "evidence_match": raw(data,0x9025403C,30).hex() ==
+            "2068042201ab40f21e31076805e02068042201ab40f21f3107682046b847",
+    }
     return {"sha256":hashlib.sha256(data).hexdigest(),"gate_property":"0x005A",
             "table":f"0x{TABLE:08X}","state_count":COUNT,
             "route_count":len(set(routes)),"routes":clusters,
+            "independent_boolean_consumer":secondary,
             "semantic_warning":"route structure is proven; state and property names remain unknown"}
 
 def verify(r:dict)->bool:
@@ -34,7 +43,8 @@ def verify(r:dict)->bool:
             and r["routes"][0]["states"]==[0,1,2,3]
             and r["routes"][0]["next_property_id"]=="0x031E"
             and r["routes"][1]["states"]==list(range(4,14))
-            and r["routes"][1]["next_property_id"]=="0x031F")
+            and r["routes"][1]["next_property_id"]=="0x031F"
+            and r["independent_boolean_consumer"]["evidence_match"])
 
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("firmware",type=Path);p.add_argument("--verify",action="store_true")

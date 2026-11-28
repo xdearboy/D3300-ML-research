@@ -10,5 +10,7 @@ class RouteTests(unittest.TestCase):
         result=routes.analyze(FW.read_bytes())
         self.assertTrue(routes.verify(result))
         self.assertEqual(result["route_count"],2)
+        self.assertEqual(result["independent_boolean_consumer"]["terminal_check"],
+                         "0x90254064 cmp r0, #1")
 
 if __name__=="__main__":unittest.main()

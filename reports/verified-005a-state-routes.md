@@ -12,6 +12,11 @@ Both routes merge at `0x90252278`, perform the same indirect property getter,
 and then apply shared boolean gating. This reduces fourteen manual traces to
 two unique branches.
 
+An independent consumer at `0x9025401A..0x90254064` selects the same pair,
+merges at `0x90254056`, reads a four-byte value and accepts it only when it is
+equal to `1`. The two IDs are therefore structurally consistent with boolean
+gating flags. Their concrete feature names remain unknown.
+
 The routing and numeric IDs are proven; names for the states and properties
 `0x031E/0x031F` are not. `tools/d3300_state_route_analyzer.py --verify`
 reconstructs the table directly from the exact firmware image.
