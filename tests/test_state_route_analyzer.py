@@ -17,5 +17,6 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(result["initial_ram_table"]["selected_indices"], [63, 64])
         self.assertEqual(result["initial_ram_table"]["dispatcher"]["address"], "0x90251A1E")
         self.assertEqual(result["initial_ram_table"]["dispatcher"]["mutation_safety"], "unproven")
+        self.assertEqual(len(result["initial_ram_table"]["dispatcher"]["direct_callers"]), 5)
 
 if __name__=="__main__":unittest.main()

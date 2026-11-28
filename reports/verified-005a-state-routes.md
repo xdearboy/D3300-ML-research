@@ -46,6 +46,13 @@ no adjustment and branches directly to the Thumb function in word 0.
 This establishes the stock read/dispatch contract. It does **not** establish
 that the RAM table may safely be edited, extended, or called by injected code.
 
+Five direct ROM callers reach the dispatcher: `0x90256DAC`, `0x90256DEC`,
+`0x9025860A`, `0x9025B976`, and `0x9025B99A`. Four callers iterate byte masks
+and stop at index `0x7B` (123); the fifth explicitly rejects indices greater
+than or equal to `0x7B`. Each treats predicate result `1` as a matched stock
+condition. Thus the table is a bounded predicate/filter registry, not an
+unbounded module-registration surface.
+
 The routing and numeric IDs are proven; names for the states and properties
 `0x031E/0x031F` are not. `tools/d3300_state_route_analyzer.py --verify`
 reconstructs the table directly from the exact firmware image.

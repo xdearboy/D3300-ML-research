@@ -13,6 +13,13 @@ RAM_IMAGE_DEST=0x1011D420
 
 def raw(data,address,size): return data[address-BASE:address-BASE+size]
 
+def thumb_bl_target(address:int,data:bytes)->int:
+    first,second=struct.unpack("<HH",raw(data,address,4));sign=(first>>10)&1
+    i1=1^(((second>>13)&1)^sign);i2=1^(((second>>11)&1)^sign)
+    delta=(sign<<24)|(i1<<23)|(i2<<22)|((first&0x3ff)<<12)|((second&0x7ff)<<1)
+    if sign:delta-=1<<25
+    return address+4+delta
+
 def predicate_registry(data:bytes,seed:int)->dict:
     def valid(address:int)->bool:
         function,reserved=struct.unpack("<II",raw(data,address,8))
@@ -68,6 +75,15 @@ def analyze(data:bytes)->dict:
         "observed_contract":"r1 indexes 8-byte records; word0 is target/virtual offset; word1 packs this-adjustment and virtual flag",
         "mutation_safety":"unproven",
     }
+    caller_sites=[0x90256DAC,0x90256DEC,0x9025860A,0x9025B976,0x9025B99A]
+    registry["dispatcher"]["direct_callers"]=[f"0x{x:08X}" for x in caller_sites]
+    registry["dispatcher"]["callers_match"]=all(thumb_bl_target(x,data)==0x90251A1E for x in caller_sites)
+    registry["dispatcher"]["bounded_index_evidence"]={
+        "loop_limit":123,
+        "four_masked_loops_match":all(raw(data,x,18).hex().endswith("7b2c"+suffix)
+            for x,suffix in ((0x90256DA8,"f3db"),(0x90256DE8,"f1db"),(0x90258606,"f3db"),(0x9025B972,"f3db"))),
+        "direct_guard_match":raw(data,0x9025B98C,2).hex()=="7b29",
+    }
     return {"sha256":hashlib.sha256(data).hexdigest(),"gate_property":"0x005A",
             "table":f"0x{TABLE:08X}","state_count":COUNT,
             "route_count":len(set(routes)),"routes":clusters,
@@ -88,6 +104,8 @@ def verify(r:dict)->bool:
             and r["initial_ram_table"]["containing_registry"]["entry_count"]==123
             and r["initial_ram_table"]["selected_indices"]==[63,64]
             and r["initial_ram_table"]["dispatcher"]["evidence_match"]
+            and r["initial_ram_table"]["dispatcher"]["callers_match"]
+            and all(r["initial_ram_table"]["dispatcher"]["bounded_index_evidence"].values())
             and all(x["second_word"]==0 for x in r["initial_ram_table"]["entries"]))
 
 def main()->int:
