@@ -33,4 +33,17 @@ payload shutdown errors, and hardware-only paths are outside this scenario.
 - REA could not finish `inspect_macho`: its local provider failed at `lipo` I/O,
   then reported incomplete cleanup because process inspection returned `EPERM`.
 
+## Ghidra binary inspection
+
+- Ghidra 12.2 imported `build/d3300_sim` as an Apple Silicon Mach-O binary.
+- Its release archive lacks Apple Silicon native tools; `./gradlew buildNatives`
+  built them successfully with the installed Xcode tools.
+- Ghidra decompiled `_dml_register` (`0x100000650`), `_dml_unregister`
+  (`0x10000077c`), `_dml_payload_on_relay_event` (`0x1000068d8`), and
+  `_dml_payload_render_osd` (`0x100006a44`).
+- The decompiled flow matches the host source: module validation and lifecycle,
+  relay button decoding and dispatch, then menu/info/clear OSD rendering.
+- This confirms the compiled simulator's host-side flow only; it does not verify
+  camera firmware hooks, button identities, or safe OSD synchronization.
+
 No camera operation is justified by these host tests or the REA attempt.
