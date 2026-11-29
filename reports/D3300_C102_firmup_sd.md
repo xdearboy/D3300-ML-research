@@ -97,6 +97,10 @@ A targeted Ghidra 12.2 trace of the update helpers confirms this transfer path:
   callback writes into pieces of at most `0x34` bytes. The target and runtime
   registration of this transport callback are not established; it is not
   proven to be an SD-card file callback.
+- The dispatcher reads the first word of the ROM-initialized RAM table at
+  `0x1014262C` (`0x104B7F28`) and passes that object to the parser. Its callback
+  slot at `context + 0x2C` is `0x104B7F54`, outside the mapped RAM image, so its
+  runtime target cannot be recovered from this ROM dump.
 - `0x902E8074` sends an 8-byte status command before the parser proceeds.
   `0x902E81CE` computes the trailing byte as the low 8 bits of the payload sum.
 
