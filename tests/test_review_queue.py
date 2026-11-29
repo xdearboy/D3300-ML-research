@@ -22,6 +22,9 @@ class ReviewQueueFirmwareTests(unittest.TestCase):
         self.assertEqual(len(result["queue"]), 20)
         self.assertGreaterEqual(result["queue"][0]["score"], result["queue"][-1]["score"])
         self.assertIn("do not prove semantics", result["warning"])
+        by_index={item["index"]:item for item in queue.analyze(FW.read_bytes(),123)["queue"]}
+        self.assertEqual(by_index[50]["registry_callees"],[49])
+        self.assertIn(50,by_index[52]["registry_callees"])
 
 
 if __name__ == "__main__":

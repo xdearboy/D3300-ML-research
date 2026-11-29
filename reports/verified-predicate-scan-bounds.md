@@ -30,3 +30,14 @@ names and meanings are not.
 
 After correction the inventory contains 104 entries with candidates and 77
 unique candidate IDs. These remain syntactic candidates, not semantic labels.
+
+The compact review queue now also emits direct `BL` targets and resolves targets
+that are themselves registry entries. This exposes composite predicates without
+copying their full disassembly. Verified examples are:
+
+- entry 50 (`0x90253DBC`) calls registry entry 49 (`0x9025238E`);
+- entry 52 (`0x90253E16`) calls entries 25 (`0x90253A72`) and 50;
+- entry 104 (`0x90254948`) calls entry 110 (`0x902525EC`) and the non-registry
+  helper `0x902548DE`.
+
+These edges prove control-flow composition only, not the condition meanings.

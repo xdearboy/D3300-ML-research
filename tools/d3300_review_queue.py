@@ -41,12 +41,20 @@ def analyze(data: bytes, limit: int = 20) -> dict:
     for row in selection["nonzero"]:
         active_rows.update(row["enabled_indices"])
 
+    spans=registry.function_spans(data)
+    registry_index={function:index for index,(function,_end) in enumerate(spans)}
     raw = []
-    for index, (function, end) in enumerate(registry.function_spans(data)):
+    for index, (function, end) in enumerate(spans):
         normalized = bytearray()
+        direct_calls=[]
         for address in range(function, end, 2):
             value = struct.unpack_from("<H", data, address - registry.BASE)[0]
             normalized += struct.pack("<H", normalize_halfword(value))
+            if address+3<end and value&0xF800==0xF000:
+                second=struct.unpack_from("<H",data,address+2-registry.BASE)[0]
+                if second&0xD000==0xD000:
+                    direct_calls.append(registry.thumb_branch_target(data,address))
+        direct_calls=sorted(set(direct_calls))
         raw.append({
             "index": index,
             "function": f"0x{function | 1:08X}",
@@ -55,6 +63,9 @@ def analyze(data: bytes, limit: int = 20) -> dict:
             "shape": hashlib.sha256(normalized).hexdigest()[:16],
             "candidate_ids": candidate_by_index.get(index, []),
             "rom_rows": active_rows[index],
+            "direct_calls": [f"0x{target:08X}" for target in direct_calls],
+            "registry_callees": [registry_index[target] for target in direct_calls
+                                  if target in registry_index],
         })
 
     shape_sizes = collections.Counter(item["shape"] for item in raw)
