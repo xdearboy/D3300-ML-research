@@ -56,7 +56,8 @@ The entry point is Method 37 of class `CGPSCProcedure` (`14CGPSCProcedure`, vtab
 The parser verifies the inner container structure:
 - Root record identifier must be `'M'` (`0x4D`, checked at `0x902E7F10`).
 - Sub-records are iterated in a loop up to `r8` sections; each entry must begin with `'S'` (`0x53`, checked at `0x902E7F36`).
-- Once verified, control reaches thunk `0x90226040`, whose final target is runtime RAM state. The ROM call shape is consistent with task setup, but the exact T-Kernel service name and packet ABI are not proven by this image.
+- Ghidra's decompiled body returns after processing the records; it does not call
+  thunk `0x90226040`.
 
 ### 2.5 Read-only trace limits
 
@@ -67,13 +68,20 @@ helper `0x902E78EC` sends chunks with a trailing byte computed by
 
 This is evidence of a chunk checksum, not cryptographic authenticity. The
 decompiled ROM path does not establish whether another component verifies a
-signature, nor what the runtime target behind `0x90226040` does. Therefore
-acceptance of modified firmware, safe recovery, and a usable code-loading path
-remain unproven. Do not test update files or camera behavior on the device.
+signature. Therefore acceptance of modified firmware, safe recovery, and a
+usable code-loading path remain unproven. Do not test update files or camera
+behavior on the device.
 
-The known kernel ROM-to-RAM copy maps `0x10000028` to ROM code. Its decompiled
-body manipulates a shared linked-list structure under helper calls, but its
-role in update verification is unknown; this does not close the signature gap.
+### 2.6 Runtime target correction
+
+The veneer at `0x90226040` branches to `0x10000028`, which maps to copied kernel
+code. Its decompiled body adds and removes nodes from a linked list. The GUI
+initializer at `0x900FDCD4` calls this helper repeatedly while creating button
+objects. This identifies observed list-management use, not update verification.
+
+No direct call from the decompiled update parser to this veneer was found. The
+update path's runtime file-transfer callbacks and any separate authenticity
+check remain unresolved.
 
 ---
 
