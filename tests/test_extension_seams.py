@@ -16,6 +16,10 @@ class ExtensionSeamTests(unittest.TestCase):
         self.assertTrue(seams.verify(result))
         self.assertEqual(result["safe_hook_count"], 0)
         self.assertNotIn("safe", {item["classification"] for item in result["seams"]})
+        dispatcher = next(item for item in result["seams"]
+                          if item["name"] == "persistent_callback_dispatcher")
+        self.assertEqual(dispatcher["classification"], "runtime_registration_candidate")
+        self.assertEqual(dispatcher["slot_array"], "0x10121EB4")
 
 
 if __name__ == "__main__":

@@ -38,6 +38,20 @@ def analyze(data: bytes) -> dict:
             "limit": "logical IDs and vtable slots do not prove physical buttons or a safe interception contract",
         },
         {
+            "name": "persistent_callback_dispatcher",
+            "anchor": "0x900272A6 / 0x900271DA",
+            "evidence_match": (
+                raw(data, 0x900272A6, 4).hex() == "2de9f047"
+                and raw(data, 0x9002730A, 4).hex() == "c1f80490"
+                and raw(data, 0x900271D6, 6).hex() == "406800b18047"
+            ),
+            "ram_object": "0x10121EA8",
+            "slot_array": "0x10121EB4",
+            "slot_count": 32,
+            "classification": "runtime_registration_candidate",
+            "limit": "lifecycle and semaphore-protected registration are proven; boot-time slot availability, callback context safety and teardown are unproven",
+        },
+        {
             "name": "osd_primitive_appender",
             "anchor": "0x903111BC",
             "evidence_match": raw(data, 0x903111BC, 4).hex() == "70b51068",
@@ -62,11 +76,13 @@ def analyze(data: bytes) -> dict:
 
 
 def verify(result: dict) -> bool:
+    by_name = {item["name"]: item for item in result["seams"]}
     return (
         result["sha256"] == SHA256
         and all(item["evidence_match"] for item in result["seams"])
-        and result["seams"][0]["ram_address"] == "0x10123844"
-        and result["seams"][3]["runtime_target"] == "0x10099244"
+        and by_name["active_view_pointer_writer"]["ram_address"] == "0x10123844"
+        and by_name["persistent_callback_dispatcher"]["slot_count"] == 32
+        and by_name["pre_output_veneer"]["runtime_target"] == "0x10099244"
         and result["safe_hook_count"] == 0
     )
 

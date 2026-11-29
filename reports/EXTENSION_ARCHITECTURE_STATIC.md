@@ -244,15 +244,15 @@ ROM-only analysis stops at runtime-populated callback tables, output objects and
 
 ## 5. Automated Verification & Regression Suite
 
-The repository maintains 141 automated tests verifying all static anchors, tables, and boundaries:
+The repository maintains automated tests verifying the static anchors, tables, and boundaries:
 
 ```bash
-# Fast audit suite (40 tests against firmware binary)
+# Cached deterministic static audit
 D3300_FIRMWARE=/path/to/b860_102.bin make audit-fast
 
-# Full regression suite (141 tests covering C modules, firmware anchors, and evidence integrity)
+# Full C/Python regression suite
 D3300_FIRMWARE=/path/to/b860_102.bin make test
 
-# SHA256 integrity verification across 137 repository artifacts
+# SHA256 integrity verification across every listed repository artifact
 shasum -a 256 -c SHA256SUMS
 ```
