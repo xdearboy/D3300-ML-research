@@ -10,6 +10,7 @@
 #include "../core/dml_camera_status_hw.h"
 #include "../core/dml_info_screen.h"
 #include "../core/dml_menu_screen.h"
+#include "../payload/dml_payload.h"
 #include "../modules/intervalometer.h"
 #include "../modules/fuji_film_sim.h"
 #include "../modules/photo_assist.h"
@@ -20,6 +21,10 @@ static int g_display_buf_idx = -1;
 static DmlCameraStatus g_camera_status;
 static DmlHwCameraStatusRaw g_hw_raw;
 static int g_info_screen_active = 0;
+static DmlPayloadEnv g_payload;
+static DmlNikonRelayTable g_relay_table;
+static DmlNikonButtonState g_button_state;
+static uint32_t g_sim_millis;
 
 static DmlMenu *g_active_menu_ptr = NULL;
 
@@ -59,25 +64,34 @@ static int sim_shutter(void *user) {
 }
 
 static void dispatch(DmlRuntime *runtime, DmlEventType type, uint32_t millis, int key) {
+    g_sim_millis = millis;
+    if (type == DML_EVENT_TICK && g_payload.is_active) {
+        dml_payload_on_tick(&g_payload, millis);
+        return;
+    }
     DmlEvent event = {type, millis, key};
     dml_dispatch(runtime, &event);
 }
 
 static void render_display(const DmlMenu *menu) {
-    if (g_display_buf_idx < 0) return;
+    if (!menu || !g_payload.is_active) return;
+    g_payload.info_screen_visible = g_info_screen_active;
+    g_payload.cached_status = g_camera_status;
+    dml_payload_render_osd(&g_payload);
+}
 
-    if (menu && (menu->visible || (menu->is_holding_menu && menu->hold_progress > 0))) {
-        /* Flat Cinema Settings Menu or Hold Progress Meter */
-        dml_menu_screen_render(&g_display_table, g_display_buf_idx, menu, &g_camera_status);
-    } else if (g_info_screen_active) {
-        /* Custom D3300-ML Shooting Information Screen */
-        dml_info_screen_render(&g_display_table, g_display_buf_idx, &g_camera_status);
-    } else {
-        /* Black display with subtle LiveView standby text */
-        dml_draw_buffer_clear(&g_display_table, g_display_buf_idx, 0xFF000000u);
-        dml_draw_buffer_draw_text(&g_display_table, g_display_buf_idx, 16, 16, "LiveView / Standby", 0xFF666666u, 0x00000000u);
-    }
-    dml_draw_buffer_swap(&g_display_table, g_display_buf_idx, 1);
+static void relay_button(uint16_t code, uint32_t millis) {
+    DmlNikonButtonRecord record = {.code = code, .value_1 = 1u};
+    g_payload.current_millis = millis;
+    g_sim_millis = millis;
+    dml_nikon_button_state_write(&g_button_state, &record);
+    dml_nikon_relay_dispatch(&g_relay_table, g_payload.relay_token);
+}
+
+static void open_menu_from_simulator(uint32_t millis) {
+    relay_button(DML_NIKON_BTN_CODE_MENU_CANDIDATE, millis);
+    dml_payload_on_tick(&g_payload, millis + 500u);
+    g_sim_millis = millis + 500u;
 }
 
 static void print_terminal_menu(const DmlMenu *menu) {
@@ -204,6 +218,7 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
     if (key == 'i') {
         g_info_screen_active = !g_info_screen_active;
         printf("[display] Custom info screen %s\n", g_info_screen_active ? "OPENED" : "CLOSED");
+        relay_button(DML_NIKON_BTN_CODE_INFO_CANDIDATE, millis);
         render_display(menu);
         return;
     }
@@ -296,40 +311,30 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
     if (menu && menu->visible) {
         if (key == 'a' || key == 'h' || key == '<') {
             DmlNikonButtonRecord rec = {.code = DML_NIKON_BTN_CODE_LEFT_CANDIDATE, .value_1 = 1};
-            DmlMenuCommand cmd = 0;
-            DmlEvent ev = {0};
-            if (dml_nikon_translate_record(&rec, &cmd, &ev, millis)) {
-                dml_menu_handle(menu, cmd, millis, runtime->api);
-                render_display(menu);
-                print_terminal_menu(menu);
-                return;
-            }
+            relay_button(rec.code, millis);
+            render_display(menu);
+            print_terminal_menu(menu);
+            return;
         }
         if (key == 'd' || key == 'l' || key == '>') {
             DmlNikonButtonRecord rec = {.code = DML_NIKON_BTN_CODE_RIGHT_CANDIDATE, .value_1 = 1};
-            DmlMenuCommand cmd = 0;
-            DmlEvent ev = {0};
-            if (dml_nikon_translate_record(&rec, &cmd, &ev, millis)) {
-                dml_menu_handle(menu, cmd, millis, runtime->api);
-                render_display(menu);
-                print_terminal_menu(menu);
-                return;
-            }
+            relay_button(rec.code, millis);
+            render_display(menu);
+            print_terminal_menu(menu);
+            return;
         }
     }
 
     if (key == 'H') {
         puts("[menu] Simulating 500ms MENU hold -> Opening D3300-ML with entrance animation");
-        DmlMenuCommand cmd = 0;
-        dml_menu_on_menu_button(menu, 1, millis, &cmd);
+        relay_button(DML_NIKON_BTN_CODE_MENU_CANDIDATE, millis);
         for (int p = 100; p <= 500; p += 100) {
-            dml_menu_tick(menu, millis + p);
-            render_display(menu);
+            dml_payload_on_tick(&g_payload, millis + (uint32_t)p);
         }
         while (menu->anim_progress < 100) {
-            dml_menu_tick(menu, millis + 600);
-            render_display(menu);
+            dml_payload_on_tick(&g_payload, millis + 600u);
         }
+        g_sim_millis = millis + 600u;
         print_terminal_menu(menu);
         return;
     }
@@ -349,11 +354,14 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
     DmlMenuCommand command = 0;
     DmlEvent event = {0};
     if (dml_nikon_translate_record(&record, &command, &event, millis)) {
-        if (dml_menu_handle(menu, command, millis, runtime->api)) {
-            render_display(menu);
-            print_terminal_menu(menu);
-            return;
+        if (record.code == DML_NIKON_BTN_CODE_MENU_CANDIDATE) {
+            open_menu_from_simulator(millis);
+        } else {
+            relay_button(record.code, millis);
         }
+        render_display(menu);
+        print_terminal_menu(menu);
+        return;
     }
     dml_dispatch(runtime, &event);
 }
@@ -435,23 +443,9 @@ int main(int argc, char **argv) {
 
     SimCamera camera = {0};
     DmlCameraAPI api = {&camera, print_msg, sim_shutter};
-    DmlRuntime runtime;
+    DmlRuntime *runtime;
     DmlIntervalometer state;
-    DmlMenu menu = {0};
-    g_active_menu_ptr = &menu;
-
-    if (font_choice >= 0 && font_choice < (int)DML_FONT_COUNT) {
-        menu.font_id = (uint8_t)font_choice;
-    }
-
-    if (fuji_choice >= 0 && fuji_choice <= 5) {
-        menu.fuji_profile_id = (uint8_t)fuji_choice;
-        menu.selected = 3;
-    }
-
-    if (initial_tab >= 0 && initial_tab < (int)DML_TAB_COUNT) {
-        menu.active_tab = (size_t)initial_tab;
-    }
+    DmlMenu *menu;
 
     memset(&g_hw_raw, 0, sizeof(g_hw_raw));
     g_hw_raw.vtable = D3300_ADDR_CKRRC_VTABLE;
@@ -478,13 +472,29 @@ int main(int argc, char **argv) {
     if (g_display_buf_idx >= 0) {
         dml_draw_buffer_select(&g_display_table, g_display_buf_idx);
     }
-    dml_init(&runtime, &api);
+    dml_nikon_relay_init(&g_relay_table);
+    if (dml_payload_init(&g_payload, &g_relay_table, &g_button_state,
+                         &g_display_table, &api) != 0) return 1;
+    runtime = &g_payload.runtime;
+    menu = &g_payload.menu;
+    g_active_menu_ptr = menu;
+    dml_payload_set_hw_status(&g_payload, &g_hw_raw);
+    if (font_choice >= 0 && font_choice < (int)DML_FONT_COUNT) {
+        menu->font_id = (uint8_t)font_choice;
+    }
+    if (fuji_choice >= 0 && fuji_choice <= 5) {
+        menu->fuji_profile_id = (uint8_t)fuji_choice;
+        menu->selected = 3;
+    }
+    if (initial_tab >= 0 && initial_tab < (int)DML_TAB_COUNT) {
+        menu->active_tab = (size_t)initial_tab;
+    }
     dml_intervalometer_config(&state, 2000);
-    if (!dml_register(&runtime, dml_intervalometer_module(&state))) return 1;
+    if (!dml_register(runtime, dml_intervalometer_module(&state))) return 1;
 
     /* Populate Cinema OS Menu items across tabs */
     /* SHOOT tab */
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "INTERVALOMETER",
         .desc = "Automated timelapse shutter sequence",
         .tab = DML_TAB_SHOOT,
@@ -495,7 +505,7 @@ int main(int argc, char **argv) {
         .state = &state,
         .activate = sim_intervalometer_toggle
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "BURST RATE LIMIT",
         .desc = "Continuous shooting frequency",
         .tab = DML_TAB_SHOOT,
@@ -506,7 +516,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "SILENT SHUTTER",
         .desc = "Electronic first curtain shutter",
         .tab = DML_TAB_SHOOT,
@@ -517,20 +527,20 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "FILM SIMULATION",
         .desc = "Fujifilm Picture Control profile & tone curve",
         .tab = DML_TAB_SHOOT,
-        .value_text = dml_menu_get_fuji_profile_name(menu.fuji_profile_id),
+        .value_text = dml_menu_get_fuji_profile_name(menu->fuji_profile_id),
         .status_text = "",
         .is_on = 0,
         .has_val = 1,
-        .state = &menu,
+        .state = menu,
         .activate = action_cycle_fuji_profile
     });
 
     /* EXPO tab */
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "AUTO-ISO MAXIMUM",
         .desc = "Sensitivity upper threshold",
         .tab = DML_TAB_EXPO,
@@ -541,7 +551,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "EXPOSURE OVERRIDE",
         .desc = "Bypass 30s shutter speed limit",
         .tab = DML_TAB_EXPO,
@@ -552,53 +562,53 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "ZEBRA LEVEL",
         .desc = "Overexposure warning threshold",
         .tab = DML_TAB_EXPO,
-        .value_text = dml_menu_get_zebra_level_name(menu.zebra_level),
+        .value_text = dml_menu_get_zebra_level_name(menu->zebra_level),
         .status_text = "",
-        .is_on = (menu.zebra_level > 0) ? 1 : 0,
+        .is_on = (menu->zebra_level > 0) ? 1 : 0,
         .has_val = 1,
-        .state = &menu,
+        .state = menu,
         .activate = action_cycle_zebra_level
     });
 
     /* OVERLAY tab */
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "FOCUS PEAKING",
         .desc = "Edge contrast detection outline",
         .tab = DML_TAB_OVERLAY,
-        .value_text = dml_menu_get_peaking_color_name(menu.peaking_color),
+        .value_text = dml_menu_get_peaking_color_name(menu->peaking_color),
         .status_text = "",
-        .is_on = (menu.peaking_color > 0) ? 1 : 0,
+        .is_on = (menu->peaking_color > 0) ? 1 : 0,
         .has_val = 1,
-        .state = &menu,
+        .state = menu,
         .activate = action_cycle_peaking_color
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "PEAK SENSITIVITY",
         .desc = "Edge detection threshold level",
         .tab = DML_TAB_OVERLAY,
-        .value_text = dml_menu_get_peaking_sens_name(menu.peaking_sens),
+        .value_text = dml_menu_get_peaking_sens_name(menu->peaking_sens),
         .status_text = "",
         .is_on = 0,
         .has_val = 1,
-        .state = &menu,
+        .state = menu,
         .activate = action_cycle_peaking_sens
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "HISTOGRAM",
         .desc = "Realtime RGB luma distribution",
         .tab = DML_TAB_OVERLAY,
-        .value_text = dml_menu_get_histogram_mode_name(menu.histogram_mode),
+        .value_text = dml_menu_get_histogram_mode_name(menu->histogram_mode),
         .status_text = "",
-        .is_on = (menu.histogram_mode > 0) ? 1 : 0,
+        .is_on = (menu->histogram_mode > 0) ? 1 : 0,
         .has_val = 1,
-        .state = &menu,
+        .state = menu,
         .activate = action_cycle_histogram_mode
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "CROP MARKS",
         .desc = "Cinema 2.39:1 aspect guidelines",
         .tab = DML_TAB_OVERLAY,
@@ -611,7 +621,7 @@ int main(int argc, char **argv) {
     });
 
     /* MOVIE tab (H.264 Full HD video pipeline enhancements) */
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "REMOVE TIME LIMIT",
         .desc = "Bypass factory 20-minute video recording cap",
         .tab = DML_TAB_MOVIE,
@@ -622,7 +632,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "BITRATE OVERRIDE",
         .desc = "H.264 video encoding quality (stock 24 Mbps)",
         .tab = DML_TAB_MOVIE,
@@ -633,7 +643,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "CLEAN HDMI OUT",
         .desc = "Hide HUD overlays on external HDMI recorder",
         .tab = DML_TAB_MOVIE,
@@ -644,7 +654,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "AUDIO METERS",
         .desc = "Live dual channel audio dB monitor",
         .tab = DML_TAB_MOVIE,
@@ -657,18 +667,18 @@ int main(int argc, char **argv) {
     });
 
     /* SYSTEM tab */
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "UI FONT",
         .desc = "Select interface typography style",
         .tab = DML_TAB_SYSTEM,
-        .value_text = dml_menu_get_font_name(menu.font_id),
+        .value_text = dml_menu_get_font_name(menu->font_id),
         .status_text = "",
         .is_on = 0,
         .has_val = 1,
-        .state = &menu,
+        .state = menu,
         .activate = action_cycle_font
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "TASK MONITOR",
         .desc = "Realtime T-Kernel thread scheduler status",
         .tab = DML_TAB_SYSTEM,
@@ -679,7 +689,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "SD BENCHMARK",
         .desc = "Card write speed test (/sd0/)",
         .tab = DML_TAB_SYSTEM,
@@ -690,7 +700,7 @@ int main(int argc, char **argv) {
         .state = NULL,
         .activate = dummy_menu_action
     });
-    dml_menu_add(&menu, (DmlMenuItem){
+    dml_menu_add(menu, (DmlMenuItem){
         .label = "MODULE STATUS",
         .desc = "Loaded C modules and memory usage",
         .tab = DML_TAB_SYSTEM,
@@ -698,13 +708,13 @@ int main(int argc, char **argv) {
         .status_text = "OK",
         .is_on = 0,
         .has_val = 0,
-        .state = &runtime,
+        .state = runtime,
         .activate = describe_modules
     });
     puts("D3300 ML host simulator (NOT running on a Nikon camera)");
 
     if (interactive) {
-        interactive_run(&runtime, &menu);
+        interactive_run(runtime, menu);
     } else if (screenshot_path) {
         if (screenshot_is_assist) {
             uint8_t *synthetic_luma = (uint8_t *)malloc(720 * 480);
@@ -749,17 +759,17 @@ int main(int argc, char **argv) {
         } else if (screenshot_is_info) {
             /* Render custom info screen */
             g_info_screen_active = 1;
-            render_display(&menu);
+            render_display(menu);
         } else if (screenshot_is_hold) {
             /* Render hold progress meter */
-            menu.visible = 0;
-            menu.is_holding_menu = 1;
-            menu.hold_progress = 65;
-            render_display(&menu);
+            menu->visible = 0;
+            menu->is_holding_menu = 1;
+            menu->hold_progress = 65;
+            render_display(menu);
         } else {
             /* Open menu so OSD is rendered onto framebuffer */
-            menu.anim_progress = 100;
-            handle_key(&runtime, &menu, 0, 'm');
+            menu->anim_progress = 100;
+            handle_key(runtime, menu, 0, 'm');
         }
 
         const char *ext = strrchr(screenshot_path, '.');
@@ -777,12 +787,12 @@ int main(int argc, char **argv) {
             return 1;
         }
     } else {
-        dml_describe(&runtime);
-        handle_key(&runtime, &menu, 0, 'm');
-        handle_key(&runtime, &menu, 0, 'e');
-        handle_key(&runtime, &menu, 0, 'm');
+        dml_describe(runtime);
+        handle_key(runtime, menu, 0, 'm');
+        handle_key(runtime, menu, g_sim_millis, 'e');
+        handle_key(runtime, menu, g_sim_millis, 'm');
         for (uint32_t t = 0; t <= 10500; t += 500) {
-            dispatch(&runtime, DML_EVENT_TICK, t, 0);
+            dispatch(runtime, DML_EVENT_TICK, t, 0);
         }
     }
     printf("simulated shots: %u\n", camera.shots);

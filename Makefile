@@ -43,6 +43,9 @@ build/test_photo_assist: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_photo_assist
 build/test_mvp_pipeline: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_mvp_pipeline.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $(CORE_SOURCES) tests/test_mvp_pipeline.c $(LDFLAGS) -o $@
+build/test_mvp_scenario: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_mvp_scenario.c
+	mkdir -p build
+	$(CC) $(CFLAGS) $(CORE_SOURCES) tests/test_mvp_scenario.c $(LDFLAGS) -o $@
 build/test_relay_snapshot: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_relay_snapshot.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $(CORE_SOURCES) tests/test_relay_snapshot.c $(LDFLAGS) -o $@
@@ -54,7 +57,7 @@ build/test_nikon_menu_contract: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_nikon
 	$(CC) $(CFLAGS) $(CORE_SOURCES) tests/test_nikon_menu_contract.c $(LDFLAGS) -o $@
 run: all
 	./build/d3300_sim
-test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_tkernel build/test_payload build/test_info_screen build/test_camera_status_hw build/test_menu_screen build/test_fuji_film_sim build/test_photo_assist build/test_mvp_pipeline build/test_relay_snapshot build/test_ui_logical_event build/test_nikon_menu_contract
+test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_tkernel build/test_payload build/test_info_screen build/test_camera_status_hw build/test_menu_screen build/test_fuji_film_sim build/test_photo_assist build/test_mvp_pipeline build/test_mvp_scenario build/test_relay_snapshot build/test_ui_logical_event build/test_nikon_menu_contract
 	./build/d3300_sim
 	./build/test_menu
 	./build/test_adapter
@@ -67,6 +70,7 @@ test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_t
 	./build/test_fuji_film_sim
 	./build/test_photo_assist
 	./build/test_mvp_pipeline
+	./build/test_mvp_scenario
 	./build/test_relay_snapshot
 	./build/test_ui_logical_event
 	./build/test_nikon_menu_contract

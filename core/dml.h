@@ -30,6 +30,8 @@ typedef struct {
 typedef struct {
     uint32_t abi_version;
     const char *name;
+    int (*on_load)(void *state, const DmlCameraAPI *api);
+    void (*on_unload)(void *state, const DmlCameraAPI *api);
     void (*on_event)(void *state, const DmlEvent *event, const DmlCameraAPI *api);
     void (*describe)(const void *state, const DmlCameraAPI *api);
     void *state;
@@ -43,6 +45,7 @@ typedef struct {
 
 void dml_init(DmlRuntime *runtime, const DmlCameraAPI *api);
 int dml_register(DmlRuntime *runtime, const DmlModule *module);
+int dml_unregister(DmlRuntime *runtime, const DmlModule *module);
 void dml_dispatch(DmlRuntime *runtime, const DmlEvent *event);
 void dml_describe(const DmlRuntime *runtime);
 

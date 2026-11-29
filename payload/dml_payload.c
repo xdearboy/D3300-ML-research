@@ -72,16 +72,19 @@ void dml_payload_on_relay_event(uint32_t event_mask, void *user_context) {
     /* Read pending button event from AppButton handoff seam */
     if (dml_nikon_button_state_read(env->button_state, &record)) {
         DmlMenuCommand command = 0;
-        DmlEvent event;
-        memset(&event, 0, sizeof(event));
+        DmlEvent event = {
+            .type = DML_EVENT_BUTTON,
+            .millis = env->current_millis,
+            .button = (int)record.code,
+        };
 
         uint32_t current_millis = env->current_millis;
         if (record.code == DML_NIKON_BTN_CODE_MENU_CANDIDATE) {
             int is_down = (record.value_1 == 1);
             if (dml_menu_on_menu_button(&env->menu, is_down, current_millis, &command)) {
+                dml_dispatch(&env->runtime, &event);
                 if (command == DML_MENU_PASSTHROUGH_FACTORY) {
                     /* Do not consume: pass through to factory Nikon menu */
-                    dml_dispatch(&env->runtime, &event);
                     return;
                 }
                 if (command == DML_MENU_TOGGLE) {
@@ -91,12 +94,14 @@ void dml_payload_on_relay_event(uint32_t event_mask, void *user_context) {
                 }
             } else {
                 /* Holding in progress: update hold meter */
+                dml_dispatch(&env->runtime, &event);
                 dml_payload_render_osd(env);
                 return;
             }
         }
 
         if (dml_nikon_translate_record(&record, &command, &event, current_millis)) {
+            dml_dispatch(&env->runtime, &event);
             if (command == DML_MENU_TOGGLE_INFO) {
                 dml_payload_toggle_info_screen(env);
                 dml_payload_render_osd(env);
@@ -106,8 +111,9 @@ void dml_payload_on_relay_event(uint32_t event_mask, void *user_context) {
                 dml_payload_render_osd(env);
                 return;
             }
+        } else {
+            dml_dispatch(&env->runtime, &event);
         }
-        dml_dispatch(&env->runtime, &event);
     }
 }
 
@@ -171,6 +177,11 @@ int dml_payload_unquiet(DmlPayloadEnv *env) {
 int dml_payload_shutdown(DmlPayloadEnv *env) {
     if (!env || !env->is_active) return -1;
 
+    while (env->runtime.count > 0) {
+        const DmlModule *module = env->runtime.modules[env->runtime.count - 1];
+        if (!dml_unregister(&env->runtime, module)) return -1;
+    }
+
     if (env->quiet_state.count > 0) {
         dml_tk_unquiet_tasks(&env->quiet_state);
     }
@@ -182,4 +193,3 @@ int dml_payload_shutdown(DmlPayloadEnv *env) {
     env->is_active = 0;
     return 0;
 }
-

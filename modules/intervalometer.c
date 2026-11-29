@@ -42,7 +42,11 @@ void dml_intervalometer_config(DmlIntervalometer *state, uint32_t period_ms) {
 
 const DmlModule *dml_intervalometer_module(DmlIntervalometer *state) {
     state->module = (DmlModule) {
-        DML_ABI_VERSION, "intervalometer", interval_event, interval_description, state
+        .abi_version = DML_ABI_VERSION,
+        .name = "intervalometer",
+        .on_event = interval_event,
+        .describe = interval_description,
+        .state = state
     };
     return &state->module;
 }
