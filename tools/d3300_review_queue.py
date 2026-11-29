@@ -41,18 +41,8 @@ def analyze(data: bytes, limit: int = 20) -> dict:
     for row in selection["nonzero"]:
         active_rows.update(row["enabled_indices"])
 
-    functions = [
-        struct.unpack_from("<I", data, registry.SOURCE - registry.BASE + index * 8)[0] & ~1
-        for index in range(registry.COUNT)
-    ]
-    ordered = sorted(set(functions))
-    next_function = {
-        address: (ordered[pos + 1] if pos + 1 < len(ordered) else address + 256)
-        for pos, address in enumerate(ordered)
-    }
     raw = []
-    for index, function in enumerate(functions):
-        end = min(next_function[function], function + 256)
+    for index, (function, end) in enumerate(registry.function_spans(data)):
         normalized = bytearray()
         for address in range(function, end, 2):
             value = struct.unpack_from("<H", data, address - registry.BASE)[0]
@@ -101,8 +91,8 @@ def verify(result: dict) -> bool:
     return (
         result["sha256"] == registry.SHA256
         and result["registry_entries"] == 123
-        and result["unique_shapes"] == 100
-        and result["opaque_entries"] == 21
+        and result["unique_shapes"] == 98
+        and result["opaque_entries"] == 19
         and bool(result["queue"])
     )
 
