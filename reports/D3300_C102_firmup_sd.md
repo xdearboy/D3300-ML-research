@@ -48,18 +48,28 @@ The entry point is Method 37 of class `CGPSCProcedure` (`14CGPSCProcedure`, vtab
 - `tbb [pc, r0]` at `0x902A3CF4` jumps via entry 5 (`offset 0xAA`) to `0x902A3DA2`.
 - `0x902A3DA2` invokes `0x902A2950`, passing the file descriptor structure.
 - `0x902A2950` unpacks the file header using big-endian byte-swapping (`ubfx`, `orr`, `lsr` / `rev`) on the header fields:
-  - `[r5 + 0x20]`: Header length / magic.
-  - `[r5 + 0x24]`: Entry count / component count.
-  - `[r5 + 0x28]`: Checksum / cryptographic digest pointer.
-  - `[r5 + 0x2C]`: Payload segment size.
-  - `[r5 + 0x30]`: Payload segment file offset.
-  - `[r5 + 0x34]`: Target load address.
+  - `[r5 + 0x20..0x34]`: six 32-bit fields are byte-swapped before use.
+  - Their individual meanings are not established by this routine; in
+    particular, the `+0x28` field is not proven to be a digest or signature.
 
 ### 2.4 Container Header Format (`0x902E7EA4`)
 The parser verifies the inner container structure:
 - Root record identifier must be `'M'` (`0x4D`, checked at `0x902E7F10`).
 - Sub-records are iterated in a loop up to `r8` sections; each entry must begin with `'S'` (`0x53`, checked at `0x902E7F36`).
 - Once verified, control reaches thunk `0x90226040`, whose final target is runtime RAM state. The ROM call shape is consistent with task setup, but the exact T-Kernel service name and packet ABI are not proven by this image.
+
+### 2.5 Read-only trace limits
+
+Ghidra 12.2 decompilation of `0x902A2950`, `0x902E7EA4`, and the called
+transfer helpers confirms structural checks for `M`/`S` records. The transfer
+helper `0x902E78EC` sends chunks with a trailing byte computed by
+`0x902E81CE` as the low 8 bits of the sum of chunk bytes.
+
+This is evidence of a chunk checksum, not cryptographic authenticity. The
+decompiled ROM path does not establish whether another component verifies a
+signature, nor what the runtime target behind `0x90226040` does. Therefore
+acceptance of modified firmware, safe recovery, and a usable code-loading path
+remain unproven. Do not test update files or camera behavior on the device.
 
 ---
 
