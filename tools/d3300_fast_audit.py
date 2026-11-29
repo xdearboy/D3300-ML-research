@@ -36,6 +36,7 @@ def main() -> int:
         "d3300_info_state_gates.py",
         "d3300_state_route_analyzer.py",
         "d3300_predicate_registry.py",
+        "d3300_rom_predicate_matrix.py",
     )]
     checks_digest = hashlib.sha256()
     for path in check_files:
@@ -57,6 +58,7 @@ def main() -> int:
         [sys.executable, str(root / "d3300_info_state_gates.py"), str(fw), "--verify"],
         [sys.executable, str(root / "d3300_state_route_analyzer.py"), str(fw), "--verify"],
         [sys.executable, str(root / "d3300_predicate_registry.py"), str(fw), "--verify"],
+        [sys.executable, str(root / "d3300_rom_predicate_matrix.py"), str(fw), "--verify"],
     ]
     results = []
     for cmd in checks:
