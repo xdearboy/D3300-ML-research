@@ -109,6 +109,8 @@ bodies. This does not prove that no such check exists: opaque helpers, the
 indirect transport callback, and other boot/update stages remain unresolved.
 A whole-image string search returned generic MD5/CRC-related library text, but
 no connection from those strings to this update path was established.
+The separate A image is not covered by this B-ROM trace; its load map and
+entry convention are not verified, so checks in A remain possible.
 
 ---
 
