@@ -71,6 +71,10 @@ signature, nor what the runtime target behind `0x90226040` does. Therefore
 acceptance of modified firmware, safe recovery, and a usable code-loading path
 remain unproven. Do not test update files or camera behavior on the device.
 
+The known kernel ROM-to-RAM copy maps `0x10000028` to ROM code. Its decompiled
+body manipulates a shared linked-list structure under helper calls, but its
+role in update verification is unknown; this does not close the signature gap.
+
 ---
 
 ## 3. SD Card Diagnostic & Calibration Hooks
