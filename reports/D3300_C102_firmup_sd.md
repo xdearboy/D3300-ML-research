@@ -83,6 +83,29 @@ No direct call from the decompiled update parser to this veneer was found. The
 update path's runtime file-transfer callbacks and any separate authenticity
 check remain unresolved.
 
+### 2.7 Transport callback and integrity checks
+
+A targeted Ghidra 12.2 trace of the update helpers confirms this transfer path:
+
+- `0x902E7CC6` and `0x902E7EA4` parse `M`/`S` records and pass record data to
+  `0x902E78EC`.
+- `0x902E78EC` frames data with marker `0xAA`, a sequence byte, a 16-bit length,
+  payload bytes, and the trailing additive checksum. Payload chunks are capped
+  at 10,000 bytes.
+- The packet routine invokes an indirect callback at `context + 0x2C`, passing
+  `context + 0x14`, the packet buffer, and its length. In one mode it splits
+  callback writes into pieces of at most `0x34` bytes. The target and runtime
+  registration of this transport callback are not established; it is not
+  proven to be an SD-card file callback.
+- `0x902E8074` sends an 8-byte status command before the parser proceeds.
+  `0x902E81CE` computes the trailing byte as the low 8 bits of the payload sum.
+
+No direct signature-verification call was observed in these examined function
+bodies. This does not prove that no such check exists: opaque helpers, the
+indirect transport callback, and other boot/update stages remain unresolved.
+A whole-image string search returned generic MD5/CRC-related library text, but
+no connection from those strings to this update path was established.
+
 ---
 
 ## 3. SD Card Diagnostic & Calibration Hooks
