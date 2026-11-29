@@ -54,19 +54,14 @@ Takes `(r1 = &rect, r2 = clip_x, r3 = clip_y, [sp, 0x14] = clip_w, [sp, 0x18] = 
 - Clamps bottom edge: if `Y + height > clip_y + clip_h`: `height = clip_y + clip_h - Y;`
 
 ### Direct Callers of `0x903111BC`
-- `0x9030CB30`, `0x9030CC14`: Audio meter / level bar renderer.
-- `0x90311210`: Box outline / border primitive.
-- `0x90311234`: Solid filled rectangle primitive.
-- `0x9031125E`: Rounded rectangle / card outline.
-- `0x90311288`: Glyph / text character bounding box.
-- `0x903112BE`: Icon / symbol bounding box.
-- `0x903112E8`: String layout primitive.
-- `0x9031130A`: Horizontal menu divider line.
-- `0x90311332`: Vertical column divider line.
-- `0x9031135A`: Selection / cursor highlight box.
-- `0x90311388`: Checkmark / toggle indicator.
-- `0x903113B0`: Navigation sub-menu arrow.
-- `0x903113E0`: Scrollbar thumb / track indicator.
+
+An exhaustive Thumb `BL` scan finds exactly 14 direct call sites:
+`0x9030CB30`, `0x9030CC14`, `0x90311210`, `0x90311234`, `0x9031125E`,
+`0x90311288`, `0x903112BE`, `0x903112E8`, `0x9031130A`, `0x90311332`,
+`0x9031135A`, `0x90311388`, `0x903113B0`, and `0x903113E0`.
+
+The addresses are proven. Shape names such as glyph, scrollbar, rounded
+rectangle, or menu divider are not established by these call sites.
 
 ---
 

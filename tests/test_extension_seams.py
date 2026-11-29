@@ -20,6 +20,8 @@ class ExtensionSeamTests(unittest.TestCase):
                           if item["name"] == "persistent_callback_dispatcher")
         self.assertEqual(dispatcher["classification"], "runtime_registration_candidate")
         self.assertEqual(dispatcher["slot_array"], "0x10121EB4")
+        appender = next(item for item in result["seams"] if item["name"] == "osd_primitive_appender")
+        self.assertEqual(len(appender["direct_callers"]), 14)
 
 
 if __name__ == "__main__":
