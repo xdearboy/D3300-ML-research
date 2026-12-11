@@ -126,6 +126,9 @@ class ReconTest(unittest.TestCase):
         ehdr = struct.unpack_from('<16sHHIIIIIHHHHHH', out)
         self.assertEqual(ehdr[2], 40)  # EM_ARM
         self.assertEqual(ehdr[4], BASE + 0x80)
+        self.assertEqual(ehdr[12], 3)  # Original layout without optional symbols
+        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            elf.export_elf(blob, ui_symbols=True)
         self.assertEqual(out[elf.TEXT_OFFSET:elf.TEXT_OFFSET + len(blob)], blob)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'analysis.elf'

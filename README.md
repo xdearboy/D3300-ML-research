@@ -44,6 +44,8 @@ make clean && make test
 D3300_A_FIRMWARE=/path/to/a860_010101.bin D3300_FIRMWARE=/path/to/b860_102.bin make test
 ```
 
+Для [повторной проверки через Zword](reports/zword-ui-check.md) задайте `D3300_ZWORD` с путём к его CLI и `D3300_FIRMWARE` с путём к B. Временный ELF с локальными именами и хранилище анализа удаляются после теста.
+
 ```bash
 ./build/d3300_sim --interactive
 ./build/d3300_sim --screenshot-info info_screen.bmp
