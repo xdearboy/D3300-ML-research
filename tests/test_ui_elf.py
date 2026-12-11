@@ -47,6 +47,18 @@ class UiElfTest(unittest.TestCase):
             0x900271A4: {0x90225FB8},
             0x900272A6: {0x90225F34, 0x90225F3C, 0x902744D0},
             0x90027316: {0x90225FD0},
+            0x90032AFA: {0x90031D2A},
+            0x900EFE0C: {0x90129500, 0x9012A7B6, 0x9012F9D8, 0x9013087A, 0x90130A9E},
+            0x9012A7B6: set(),
+            0x90256442: {0x90256426},
+            0x9025AD54: {0x9025A6C0, 0x9025AD20},
+        }
+        branches = {
+            0x900EE2FC: (0x900EE322, 0x900EE344),
+            0x90252D9E: (0x90252DA6,),
+            0x90254DD4: (0x90254E18,),
+            0x90254F36: (0x90254F60,),
+            0x9025A85E: (0x9025A86A,),
         }
         with tempfile.TemporaryDirectory() as td:
             def invoke(*args):
@@ -74,5 +86,9 @@ class UiElfTest(unittest.TestCase):
                         self.assertEqual(bytes.fromhex(insn["bytes"]), self.source[pos:pos+insn["size"]])
                     if pc in calls:
                         self.assertEqual(set(graph["call_targets"]), calls[pc])
-                    if pc == 0x9025A85E:
-                        self.assertEqual(insns[0x9025A86A]["text"].split()[0], "tbb")
+                    for site in branches.get(pc, ()):
+                        self.assertEqual(insns[site]["text"].split()[0], "tbb")
+                    if pc == 0x900766C0:
+                        self.assertTrue({0x90255E56, 0x9026B226, 0x90256208}
+                                        .issubset(graph["call_targets"]))
+                        self.assertEqual(insns[0x900767D6]["text"].split(), ["blx", "r2"])
