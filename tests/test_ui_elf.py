@@ -48,6 +48,9 @@ class UiElfTest(unittest.TestCase):
             0x900272A6: {0x90225F34, 0x90225F3C, 0x902744D0},
             0x90027316: {0x90225FD0},
             0x90032AFA: {0x90031D2A},
+            0x9005FEEA: {0x9005FEB8, 0x900F01A8},
+            0x90076128: {0x900760F0, 0x900F01A8},
+            0x900791A2: {0x90079178, 0x900F01A8},
             0x900EFE0C: {0x90129500, 0x9012A7B6, 0x9012F9D8, 0x9013087A, 0x90130A9E},
             0x9012A7B6: set(),
             0x90256442: {0x90256426},
@@ -92,3 +95,9 @@ class UiElfTest(unittest.TestCase):
                         self.assertTrue({0x90255E56, 0x9026B226, 0x90256208}
                                         .issubset(graph["call_targets"]))
                         self.assertEqual(insns[0x900767D6]["text"].split(), ["blx", "r2"])
+                    if pc == 0x9003344E:
+                        for site in [0x90033474, 0x90033838]:
+                            self.assertIn("pc", insns[site]["text"])
+                            self.assertIn("r2", insns[site]["text"])
+                    if pc == 0x9005FF36:
+                        self.assertIn(0x90255E56, graph["call_targets"])

@@ -27,7 +27,7 @@ python3 tools/d3300_elf.py "$D3300_FIRMWARE" --ui-symbols -o /path/to/nikon-ui.e
 ```
 
 The unlabelled ELF produced the diagnostic `has no verified ARM32 code mode`
-at the relay entry. The optional exporter adds 35 local ELF function symbols,
+at the relay entry. The optional exporter adds 40 local ELF function symbols,
 using bit 0 to indicate Thumb. The names and modes are analyst inputs derived
 from disassembly, literal pointers and vtable entries. The CLI independently
 decodes instructions given those inputs. The original PT_LOAD and all B bytes
@@ -49,6 +49,9 @@ are preserved. The exporter rejects labels on an unknown digest.
 | `0x900EE2FC` | Two TBB sites at `0x900EE322` and `0x900EE344` | Check message indices and literal values separately |
 | `0x900EFE0C` | 38 instructions including a call to `0x9012A7B6` | [Case 4](gui-message-paths.md) has several conditional exits |
 | `0x9012A7B6` | 12 instructions, no call targets | Five stores of word-sized values do not establish display output |
+| `0x9003344E` | 33 instructions including two PC-relative branches at `0x90033474` and `0x90033838` | Both unresolved. [Factory index](menu-factory.md) recovers the case targets |
+| `0x9005FEEA`, `0x90076128`, `0x900791A2` | Direct calls to `0x900F01A8` and their respective constructors | Each path depends on an indirect call before construction |
+| `0x9005FF36` | Direct call to `0x90255E56` | Actual sequence of views is unknown |
 
 The decompiler reported `complete` for the persistent worker despite the
 unresolved callback and two partially rendered instructions. It reported

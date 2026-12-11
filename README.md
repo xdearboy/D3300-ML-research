@@ -67,6 +67,14 @@ D3300_A_FIRMWARE=/path/to/a860_010101.bin D3300_FIRMWARE=/path/to/b860_102.bin m
 и указатель в +0x28 ненулевой. `runtime_branch` отмечает зависимость от дополнительных
 данных. Входные записи синтетические, физические кнопки по этим кодам пока не установлены.
 
+[Поиск экранов](reports/menu-factory.md) охватывает 442 значения в фабрике штатного меню.
+Колонка `manager_28` в [готовом индексе](reports/menu-views.csv) показывает условие выбора.
+
+```bash
+python3 tools/d3300_menu_factory.py "$D3300_FIRMWARE" --id 8
+python3 tools/d3300_menu_factory.py "$D3300_FIRMWARE" --find PicCtrl
+```
+
 Экспорт Picture Control предназначен только для записи в тестовый каталог:
 
 ```bash
