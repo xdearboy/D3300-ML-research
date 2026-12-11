@@ -30,7 +30,7 @@ The menu event processing system on the D3300 follows a 3-stage table-branch (TB
        ▼
 4. TBB Table 2 (0x9025A86E, 100 entries)
    Routes all 40 logical IDs (1..28, 33..44) to common target 0x9025A8D2
-   Calls slot +0xC4 pre-event hook, then tail-calls slot +0x40 (OnButtonEvent)
+   With a non-null parameter, calls slot +0xC4 and tail-calls slot +0x40
        │
        ▼
 5. Screen Event Router (slot +0x40 at 0x9025AD54)
@@ -110,8 +110,39 @@ Out-of-bounds or unmapped entries branch to `0x90252E56` (`bx lr`, returning 0).
 ## 3. Table-Branch Table 2: Active View Screen Event Filter
 
 Located at `0x9025A86E` (branch instruction `tbb [pc, r1]` at `0x9025A86A`).
+The halfwords `E8DF F001` select byte indexing. Each target is
+`0x9025A86E + 2 * table[id]`. The first byte is `0xE0`, so ID 0
+reaches `0x9025AA2E`. Interpreting the adjacent bytes as a halfword
+would give a spurious target outside the function.
+
+The method pointer `0x9025A85F` occurs at slot +0x10 for **80 distinct
+CMENU…View names** under the following filter. For each aligned pointer
+match, subtract 16 to locate the candidate table. Require zero offset-to-top
+at −8 and a type_info pointer at −4. Follow type_info+4 to a NUL-terminated
+name and verify its decimal length prefix. The count describes matches
+in this ROM, independent of which views are active on a given camera.
+Examples include `CMENUTopMenuView` (`0x9151D874`), `CMENUEditResizeView`
+(`0x915243F4`) and `CMENUInitWrnResetTimeView` (`0x915393F8`).
+
+### Controller table boundary
+
+The controller and guide occupy adjacent tables. The zero and RTTI pointer
+at `0x91538D24..0x91538D2B` separate their address points.
+
+| Address point | type_info | RTTI name | First two tagged entries |
+|---|---|---|---|
+| `91538D1C` | `91506470` | `24CSYSCAppButtonController` | `90327549`, `9032754B` |
+| `91538D2C` | `91506478` | `24CSYSCAppGuideSceneChange` | `90338393`, `90338395` |
+
+Both pairs decode to a `bx lr` stub and a separate `b.w 0x90274C44`.
+These slots alone establish no button-handling behavior. The loop
+at `0x9032760C` has separate evidence in [the static analysis](D3300_C102_static_analysis.md).
+The tests in `tests/test_b_routes.py` check both RTTI chains, the shared
+slot count, and every destination in the 100-byte table.
+
+### Bounds
 Bounds check: `0x9025A860: cmp r1, #0x64` (100 entries, logical IDs 0..99).
-Out-of-bounds entries branch to `0x9025A952` (`pop {r4..r6, pc}`).
+Unsigned indices ≥100 branch to `0x9025A952` (`b 0x9025AA2E`), then return via `pop {r4,r5,r6,pc}`.
 
 ### Routing Target Breakdown
 
@@ -128,15 +159,21 @@ Out-of-bounds entries branch to `0x9025A952` (`pop {r4..r6, pc}`).
      0x9025A8E0: blx   r2                  ; call PreEventHook
      0x9025A8E2: ldr   r0, [r4]            ; vtable
      0x9025A8E4: ldr   r3, [r0, #0x40]     ; slot +0x40 (OnButtonEvent)
-     0x9025A8E6: b     0x9025a91e          ; dispatch blx r3 with (this, id, param)
+     0x9025A8E6: b     0x9025a920
+     0x9025A920: mov   r2, r5
+     0x9025A922: mov   r1, r6
+     0x9025A924: b     0x9025a94a
+     0x9025A94A: mov   r0, r4
+     0x9025A94C: pop.w {r4, r5, r6, lr}
+     0x9025A950: bx    r3                  ; tail transfer
      ```
 
 2. **Unhandled NOP Target `0x9025AA2E`**:
    - Handled IDs: `0, 31, 32, 47, 48, 49, 50, 51, 64, 87, 89, 90, 95`.
-   - Execution: restores registers and returns 0.
+   - The epilogue restores registers and returns. It does not set r0 to zero.
 
 3. **Special View Event Targets**:
-   - Handled IDs: `29, 30, 45, 46, 52, 53..63, 65..86, 88, 91..94, 96..99` route to non-button UI view update routines.
+   - IDs `29, 30, 45, 46, 52..63, 65..86, 88, 91..94, 96..99` select other branches. Their individual meanings require separate evidence.
 
 ---
 

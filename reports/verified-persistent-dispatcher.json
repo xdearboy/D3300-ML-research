@@ -4,16 +4,17 @@
   "module": "RelayEventTaskEx.cpp",
   "string_address": "0x9002733C",
   "object_ram_base": "0x10121EA8",
-  "object_size_bytes": 276,
+  "verified_layout_bytes": 268,
+  "object_size_bytes": null,
   "rom_initial_data": {
     "section": "kernel_data_2",
     "rom_address": "0x916ABE28",
     "file_offset": "0x0168BE28"
   },
   "header_layout": {
-    "0x00": "tskid (int32, task ID)",
-    "0x04": "flgid (int32, event flag ID)",
-    "0x08": "semid (int32, semaphore ID)"
+    "0x00": "possible task ID",
+    "0x04": "word shared by wait and signal paths, possible event flag ID",
+    "0x08": "word shared by both registration guards, possible semaphore ID"
   },
   "slots_table": {
     "base_address": "0x10121EB4",
@@ -33,41 +34,41 @@
         "0x900223AC (boot init)"
       ],
       "actions": [
-        "creates semaphore, flgid, and task with entry 0x900271A4",
-        "writes IDs to 0x10121EA8 header"
+        "0x90027206 loads 0x900271A5 from 0x90027334 and 0x90027208 stores it at sp+0x14",
+        "task, event flag and semaphore roles inferred from initialization and later callers"
       ]
     },
     "worker_dispatcher": {
       "address": "0x900271A4",
       "mode": "Thumb-2",
-      "wait_call": "0x900271C0 bl 0x90025FB8 (runtime-target veneer; event-wait role inferred)",
+      "wait_call": "0x900271C0 blx 0x90225FB8 (event-wait role inferred)",
       "mask_test": "0x900271CE tst r0, r1",
       "dispatch_call": "0x900271DA blx r0",
-      "clearing_store": "none (strictly persistent)"
+      "clearing_store": "none in the examined worker loop"
     },
     "registration": {
       "address": "0x900272A6",
       "mode": "Thumb-2",
       "input_args": "r0 = callback_func_ptr (Thumb address with LSB=1)",
-      "locking": "0x900272BE bl 0x90025F36 (runtime-target veneer; locking role inferred)",
+      "locking": "0x900272BE blx 0x90225F34 (locking role inferred)",
       "slot_search": "checks [slot + 4] == 0 for r4 in 0..31",
       "write_instruction": "0x9002730A str.w r9, [r1, #4]",
-      "unlocking": "0x900272EA bl 0x90025F48 (runtime-target veneer; unlock role inferred)",
+      "unlocking": "0x900272EA blx 0x90225F3C (unlock role inferred)",
       "return_value": "r0 = slots[r4].mask (1 << r4) on success; 0 on table full"
     },
     "event_signal": {
       "address": "0x90027316",
       "mode": "Thumb-2",
       "input_args": "r0 = event_mask (token returned by registration)",
-      "syscall": "0x9002731E bl 0x90025FD2 (runtime-target veneer; event-signal role inferred)",
-      "return_value": "0 on success, -1 on error"
+      "syscall": "0x9002731E blx 0x90225FD0 (event-signal role inferred)",
+      "return_value": "0 if the call returns 0, otherwise -2 (mvn r0, #1)"
     }
   },
   "abi": {
     "entry_r0": "func_ptr (residue from target load for blx r0)",
     "entry_r1": "flgptn (32-bit received event mask)",
     "entry_r2_r3": "unspecified / dirty",
-    "rom_usage": "all 9 callback functions treat signature as void (*)(void)",
+    "rom_usage": "register values at the indirect call do not establish a C signature",
     "return_value": "ignored by dispatcher"
   },
   "rom_callsites": {
@@ -96,8 +97,8 @@
     ]
   },
   "passive_observer_assessment": {
-    "ram_state_inspection": "PROVEN (0x10121EB4..0x10121FB4 readable)",
-    "dynamic_event_capture_without_mutation": "UNPROVEN / INFEASIBLE (no event history buffer)",
-    "safe_slot_allocation": "UNPROVEN (requires calling 0x900272A6 under semaphore)"
+    "ram_state_inspection": "UNPROVEN on hardware. Only the initial ROM copy is available.",
+    "dynamic_event_capture_without_mutation": "UNPROVEN",
+    "safe_slot_allocation": "UNPROVEN. Static call sites do not measure live occupancy."
   }
 }

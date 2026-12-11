@@ -116,6 +116,11 @@ class ReconTest(unittest.TestCase):
                          [('t32_blx_candidate', '0x8E')])
         self.assertEqual(recon.find_refs(blob, BASE + 0xC1, mode='branches', isa='thumb'), [])
 
+    def test_blx_at_unaligned_slice_start(self):
+        branches = list(recon.thumb_branches(bytes.fromhex('fef158ee'), base=0x9002731E))
+        self.assertEqual(branches, [(0, 0x90225FD0, 't32_blx_candidate', 0xF1FEEE58)])
+        self.assertEqual(list(recon.thumb_branches(bytes.fromhex('fef159ee'), base=0x9002731E)), [])
+
     def test_elf_valid_layout_and_a32_disassembly(self):
         # Use large synthetic input because ELF exporter verifies known copy maps.
         length = max(src - BASE + l for _, src, _, l, _ in RAM_MAP) + 0x20

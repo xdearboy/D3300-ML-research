@@ -3,22 +3,25 @@
 Target: Nikon D3300 C 1.02 `b860_102.bin`, SHA-256
 `c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff`.
 
-## Static chain
+## Independently verified segments
 
-```text
-GPIO / external source
-  -> persistent callback dispatcher (0x900272A6, 32 slots)
-  -> input queue / logical-event translation
-  -> active-view lookup and menu virtual dispatch
-  -> OSD primitive builders (0x903111BC)
-  -> COSDDControl batch submission
-  -> runtime-selected display helper
-```
+- [Event relay](persistent-callback-dispatcher-trace.md). The repeated
+  worker at `0x900271A4` scans 32 slots. Registration is a separate
+  routine at `0x900272A6`. Runtime occupancy remains unknown.
+- [GPIO and transport](verified-input-chain.md). The GPIO producer sends
+  type 2, which bypasses the button translation table. Its dispatch
+  depends on a RAM callback. The corresponding physical key and logical
+  menu ID remain unresolved.
+- [Logical menu input](verified-ui-routing-catalogue.md). A shared
+  view method uses a 100-byte table. For 40 indices, a non-null parameter
+  selects a call through +0xC4 followed by a tail transfer through +0x40.
+- [Drawing records](verified-osd-pipeline.md). The builder at `0x903111BC`
+  uses a 10-byte stride. The list consumer at `0x902EDE22` uses 12 bytes.
+  Their conversion, origin in a specific menu event and runtime display
+  ownership remain unresolved.
 
-The ROM proves the control-flow pieces and their table boundaries. It does not
-prove a camera-safe insertion point: callback registration changes live RAM,
-the callback task context is not an extension ABI, and display ownership and
-synchronization terminate at runtime-populated objects.
+The simulator connects these segments for testing. A continuous path from
+a physical button to a displayed frame has yet to be demonstrated.
 
 ## MVP implementation boundary
 

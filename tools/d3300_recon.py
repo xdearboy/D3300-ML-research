@@ -85,8 +85,8 @@ def audit(data):
                 warning='Anchor verification does not prove camera model, version, safety, or exploitability.')
 
 
-def thumb_branches(data):
-    """Yield 32-bit Thumb immediate branch candidates at halfword boundaries."""
+def thumb_branches(data, *, base=BASE):
+    """Yield candidates with slice-relative offsets and absolute branch targets."""
     even_length = len(data) & ~1
     halfwords = memoryview(data)[:max(0, even_length - 2)]
     for index, (first,) in enumerate(struct.iter_unpack('<H', halfwords)):
@@ -98,7 +98,7 @@ def thumb_branches(data):
         sign = (first >> 10) & 1
         j1 = (second >> 13) & 1
         j2 = (second >> 11) & 1
-        pc = BASE + pos + 4
+        pc = base + pos + 4
         low = (second & 0x7FF) << 1
         if opcode == 0x8000 and ((first >> 6) & 0xF) < 0xE:
             kind = 't32_b_cond_candidate'
