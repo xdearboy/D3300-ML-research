@@ -5,8 +5,16 @@
   "proven_edges": [
     {
       "from": "CMENUTopMenuView setup 0x900767CE",
-      "observation": "loads vtable slot +0x140 and calls it",
+      "observation": "calls +0x140 on the CMENUMgrInfo receiver in R4, with R1 = SP+0x70. The screen remains in R5",
+      "receiver": {"getter": "0x9012C13A", "object": "0x103C3830", "constructor_vtable": "0x91516F04", "method": "0x9012C72A"},
       "evidence_bytes": "2068d0f8402120469047"
+    },
+    {
+      "from": "CMENUTopMenuView setup 0x900767D8",
+      "to": "0x90256208",
+      "observation": "the second returned word at SP+0x74 selects the first parameter word. The CGUICView receiver at screen+0x28 must be present. Message creation remains conditional",
+      "equal_to_0x13C": {"slot": "+0x38", "method": "0x900EEC40", "message": "0x63416"},
+      "otherwise": {"slot": "+0x34", "method": "0x900EEAE6", "message": "0x63402"}
     },
     {
       "from": "CGUICTask branches 0x900EE49C and 0x900EE4B2",

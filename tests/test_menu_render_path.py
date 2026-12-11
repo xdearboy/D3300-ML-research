@@ -41,13 +41,72 @@ def thumb_bl_target(address: int, raw: bytes) -> int:
 
 
 class MenuRenderPathTest(unittest.TestCase):
-    def raw(self, address: int, size: int) -> bytes:
-        data = image()
-        return data[address - BASE:address - BASE + size]
+    @classmethod
+    def setUpClass(cls):
+        cls.data = image()
 
-    def test_menu_view_uses_vtable_slot_0x140(self):
-        """CMENUTopMenuView setup calls its observed slot +0x140."""
-        self.assertEqual(self.raw(0x900767CE, 10), bytes.fromhex("2068d0f8402120469047"))
+    def raw(self, address: int, size: int) -> bytes:
+        return self.data[address - BASE:address - BASE + size]
+
+    def word(self, address):
+        return struct.unpack("<I", self.raw(address, 4))[0]
+
+    def literal(self, address, reg):
+        opcode, = struct.unpack("<H", self.raw(address, 2))
+        self.assertEqual(opcode >> 8, 0x48 | reg)
+        return self.word(((address + 4) & ~3) + 4 * (opcode & 255))
+
+    def anchor(self, address, encoding):
+        expected = bytes.fromhex(encoding)
+        self.assertEqual(self.raw(address, len(expected)), expected, hex(address))
+
+    def call(self, address, target):
+        self.assertEqual(thumb_bl_target(address, self.raw(address, 4)), target)
+
+    def test_setup_receives_menu_manager_in_r4(self):
+        self.assertEqual(self.word(0x9151D874 + 0x14), 0x900766C1)
+        self.anchor(0x900766C4, "0546 a0b0")  # r5 = screen
+        self.call(0x900766C8, 0x90255E56)
+        for site in [0x90255E64, 0x900766D2]:
+            self.call(site, 0x9026B226)
+        self.anchor(0x9026B226, "c0f688bf")  # b.w 0x9012C13A
+        self.assertEqual(self.literal(0x9012C13A, 0), 0x103C3830)
+        self.anchor(0x9012C13C, "7047")
+        self.assertEqual(self.literal(0x9012C7B6, 0), 0x103C3830)
+        self.call(0x9012C7BA, 0x9012B8C6)
+        self.anchor(0x9012B8CC, "8146")       # r9 = this
+        table = self.literal(0x9012B8D2, 1)
+        self.assertEqual(table, 0x91516F04)
+        self.anchor(0x9012B8D8, "c9e90014")  # strd r1, r4, [r9]
+        name = self.word(self.word(table - 4) + 4)
+        self.assertEqual(self.raw(name, 15), b"12CMENUMgrInfo\0")
+        self.assertEqual(self.word(table + 0x140), 0x9012C72B)
+        self.assertEqual(self.word(0x9151D874 + 0x140), 0x900776ED)
+        self.anchor(0x900766D6, "0446")       # r4 = manager
+        self.anchor(0x900767CC, "1ca9 2068 d0f84021 2046 9047")
+
+    def test_manager_pair_rotation(self):
+        self.assertEqual(self.word(0x91516F04 + 0x13C), 0x9012C71D)
+        self.anchor(0x9012C71C, "d1e90021 c0f8b028 c0f8b418 7047")  # write pair
+        self.anchor(0x9012C72A, "d0f8b028 d0f8b408 c1e90020 7047")  # read pair
+        self.anchor(0x90255E5E, "0446 0e95 0f95")
+        self.anchor(0x90255E68, "0646 0068 0ea9 d0f84021 3046 9047")
+        # [sp+0x38, sp+0x3c] <- [screen+0x98, old first word]
+        self.anchor(0x90255E76, "0e98 0ea9 0f90 d4f89800 0e90 3068 d0f83c21 3046 9047")
+
+    def test_second_word_selects_setup_message(self):
+        # [sp+0x74] == 0x13C controls the first argument word independently of r7.
+        self.anchor(0x900767D8, "1d99 0020 b1f59e7f 00d1 0120 cde91a07 1aaa 01a9 2846")
+        self.call(0x900767EE, 0x90256208)
+        self.anchor(0x90256210, "846a 8046 8946 1646 3d46 bcb1 3068 0128 4046 0dd0")
+        self.anchor(0x9025622A, "2068 456b 0023 4946 2046 a847")
+        self.anchor(0x90256246, "2068 856b f0e7")
+        self.assertEqual(self.word(0x9154ADC8 + 0x34), 0x900EEAE7)
+        self.assertEqual(self.word(0x9154ADC8 + 0x38), 0x900EEC41)
+        self.assertEqual(self.literal(0x900EEBC2, 2), 0x63402)
+        self.anchor(0x900EEBC8, "c0e90026")
+        self.assertEqual(self.literal(0x900EED54, 3), 0x63416)
+        self.anchor(0x900EED5C, "a1e84808")
 
     def test_cguic_task_dispatches_two_view_slots(self):
         """CGUICTask branches dispatch its view object through slots +0x10/+0x14."""
