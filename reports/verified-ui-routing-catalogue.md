@@ -6,7 +6,7 @@ Static reverse engineering analysis of the GUI event routing architecture, TBB b
 
 ## 1. Architectural Overview & Dispatch Topology
 
-The menu event processing system on the D3300 follows a 3-stage table-branch (TBB) routing pipeline:
+The following chart shows one conditional path. See [the state-dependent routes](menu-event-state.md) for all four choices and the two action tables.
 
 ```
 [Raw Event Record] (16 bytes, <HHIII from COPNOHandler queue)
@@ -20,10 +20,10 @@ The menu event processing system on the D3300 follows a 3-stage table-branch (TB
    Factory `0x9012B82A` returns either an object pointer or zero, and on its
    success path calls initializer `0x9012B810`. The allocator/pool ABI behind
    its first helper (`0x900F01FC`) remains unproven. `param+0x0C` receives
-   `record.value_1` on the traced controller path.
+   `record.value_1` for translator result 0 and accepted values 0 or 1.
        │
        ▼
-3. Screen Lookup & Dispatch (0x90032AF8)
+3. Screen Lookup & Dispatch (0x90032AFA)
    Fetches active view from CGUICEntry container (0x9003FF50)
    Calls active view slot +0x10 (0x9025A85E)
        │
@@ -34,16 +34,16 @@ The menu event processing system on the D3300 follows a 3-stage table-branch (TB
        │
        ▼
 5. Screen Event Router (slot +0x40 at 0x9025AD54)
-   Calls slot +0x54 (pre-action hook)
+   For nonzero param+0x0C and state 0 or 1, calls slot +0x54
    Calls slot +0x44 (DispatchButtonAction at 0x90254DD4)
        │
        ▼
 6. TBB Table 3 (0x90254E1C, 29 entries)
-   Routes logical IDs (1..28) to dedicated vtable slots +0x120..+0x184
+   ID 1..22 or 25..28 can reach slots +0x120..+0x184
        │
        ▼
 7. Post-dispatch virtual call (0x90032C80..0x90032C86)
-   Calls vtable slot +0x00 on the object held in r4; object identity and lifetime effect require a full register trace
+   Calls vtable slot +0x00 on the object held in r4; r4 retains the parameter address, lifetime effect is unresolved
 ```
 
 ---
@@ -74,10 +74,10 @@ Out-of-bounds or unmapped entries branch to `0x90252E56` (`bx lr`, returning 0).
 | `0x0D` (13) | `+0x40` (32) | `0x90252DEA` | `2` (`0x02`) | Mapped | Action 02 |
 | `0x0E` (14) | `+0x46` (35) | `0x90252DF0` | `3` (`0x03`) | Mapped | Action 03 |
 | `0x0F` (15) | `+0x4A` (37) | `0x90252DF4` | `4` (`0x04`) | Mapped | Action 04 |
-| `0x10` (16) | `+0x4E` (39) | `0x90252DF8` | `5` (`0x05`) | Mapped | Nav Right |
-| `0x11` (17) | `+0x52` (41) | `0x90252DFC` | `6` (`0x06`) | Mapped | Nav Left |
-| `0x12` (18) | `+0x56` (43) | `0x90252E00` | `7` (`0x07`) | Mapped | Nav Up |
-| `0x13` (19) | `+0x5A` (45) | `0x90252E04` | `8` (`0x08`) | Mapped | Nav Down |
+| `0x10` (16) | `+0x4E` (39) | `0x90252DF8` | `5` (`0x05`) | Mapped | Shared method |
+| `0x11` (17) | `+0x52` (41) | `0x90252DFC` | `6` (`0x06`) | Mapped | Shared method |
+| `0x12` (18) | `+0x56` (43) | `0x90252E00` | `7` (`0x07`) | Mapped | Shared method |
+| `0x13` (19) | `+0x5A` (45) | `0x90252E04` | `8` (`0x08`) | Mapped | Shared method |
 | `0x14` (20) | `+0x5E` (47) | `0x90252E08` | `9` (`0x09`) | Mapped | Action 09 |
 | `0x15` (21) | `+0x62` (49) | `0x90252E0C` | `10` (`0x0A`) | Mapped | Action 10 |
 | `0x16` (22) | `+0x66` (51) | `0x90252E10` | `11` (`0x0B`) | Mapped | Action 11 |
@@ -193,10 +193,10 @@ Out-of-bounds entries branch to `0x90254E70` (returns 1).
 | `2` (`0x02`) | `0x90254E76` | `+0x128` | `0x90076E70` | Secondary Action 02 | **UNPROVEN** |
 | `3` (`0x03`) | `0x90254E44` | `+0x120` | `0x90076E6C` | Alternate Action 03 | **UNPROVEN** |
 | `4` (`0x04`) | `0x90254E4C` | `+0x124` | `0x90076E6E` | Alternate Action 04 | **UNPROVEN** |
-| `5` (`0x05`) | `0x90254E86` | `+0x130` | `0x90077512` | Nav Right / Enter Sublevel | **INFERENCE** |
-| `6` (`0x06`) | `0x90254E8E` | `+0x134` | `0x90077540` | Nav Left / Return Level | **INFERENCE** |
-| `7` (`0x07`) | `0x90254E96` | `+0x138` | `0x90077548` | Nav Up | **INFERENCE** |
-| `8` (`0x08`) | `0x90254E9E` | `+0x13C` | `0x90077550` | Nav Down | **INFERENCE** |
+| `5` (`0x05`) | `0x90254E86` | `+0x130` | `0x90077512` | Shared method / Enter Sublevel | **UNPROVEN** |
+| `6` (`0x06`) | `0x90254E8E` | `+0x134` | `0x90077540` | Shared method / Return Level | **UNPROVEN** |
+| `7` (`0x07`) | `0x90254E96` | `+0x138` | `0x90077548` | Shared method | **UNPROVEN** |
+| `8` (`0x08`) | `0x90254E9E` | `+0x13C` | `0x90077550` | Shared method | **UNPROVEN** |
 | `9` (`0x09`) | `0x90254EA6` | `+0x140` | `0x900776EC` | Action 09 (Tab / Mode) | **UNPROVEN** |
 | `10` (`0x0A`) | `0x90254EAE` | `+0x144` | `0x900776EE` | Action 10 (Tab / Mode) | **UNPROVEN** |
 | `11` (`0x0B`) | `0x90254EB6` | `+0x148` | `0x900776F0` | Action 11 | **UNPROVEN** |
@@ -222,19 +222,19 @@ Out-of-bounds entries branch to `0x90254E70` (returns 1).
 
 ## 5. CJAPFButtonEventParam Architecture & Lifetime Trace
 
-The parameter object and the post-dispatch virtual call are observed, but the available slice does not prove that the call targets this object or frees it:
+The pointer in r4 survives the dispatch call. Its lifetime remains open.
 
 ### Class Definition & VTable
 - **RTTI Descriptor**: `0x91504930` (`21CJAPFButtonEventParam`, inherits `10CJAPFParam` at `0x9150493C`).
 - **VTable**: `0x9152BD0C`
-  - Slot `+0x00`: `0x9012B856` (getter/field accessor)
+  - Slot `+0x00`: `0x9012B856` (tail transfer through slot +4)
   - Slot `+0x04`: `0x9012B868` (virtual destructor)
   - Slot `+0x08`: `0x9012B882` (deleting destructor)
 - **Object Layout**:
   - `+0x00`: `vtable` (`0x9152BD0C`)
   - `+0x04`: base class field
   - `+0x08`: event category flag
-  - `+0x0C`: event value / key payload (`record.value_1`)
+  - `+0x0C`: boolean field, see [both record paths](menu-event-state.md)
 
 ### Lifecycle Trace
 1. **Factory call sites**:
@@ -249,8 +249,8 @@ The parameter object and the post-dispatch virtual call are observed, but the av
    The provider's type, the meaning of `0x2E`, and any pool/heap ownership are
    unproven; names such as “heap allocation” are intentionally avoided.
 2. **Transfer**:
-   Passed as argument `r2` into `CMENUController::InvokeButtonDispatch` (`0x90032AF8`).
-   Forwarded unchanged to active view virtual method `OnEvent` (slot `+0x10`) $\rightarrow$ `OnButtonEvent` (slot `+0x40`) $\rightarrow$ `DispatchButtonAction` (slot `+0x44`).
+   Passed as argument `r2` into `CMENUController::InvokeButtonDispatch` (`0x90032AFA`).
+   Forwarded to the active view at +0x10. The common path for mapped IDs reaches +0x40 with a non-null parameter.
 3. **Observed post-dispatch virtual call**:
    Immediately after the dispatch call, code at `0x90032C80..0x90032C86` executes:
    ```arm
@@ -269,11 +269,11 @@ The parameter object and the post-dispatch virtual call are observed, but the av
 |---|---|---|---|
 | TBB1 Table Layout | 59 entries, maps 0..58 to logical IDs | **PROVEN** | Byte anchor at `0x90252DAA`, bounds `0x90252D9E` |
 | TBB2 Table Layout | 100 entries, routes 40 IDs to 0x9025A8D2 | **PROVEN** | Byte anchor at `0x9025A86E`, bounds `0x9025A860` |
-| TBB3 Table Layout | 29 entries, routes IDs 1..28 to vtable slots | **PROVEN** | Byte anchor at `0x90254E1C`, bounds `0x90254E14` |
+| TBB3 Table Layout | 29 entries, 26 slot loads and 3 bypasses | **PROVEN** | Byte anchor at `0x90254E1C`, bounds `0x90254E14` |
 | VTable Target Handlers | All slots +0x120..+0x184 mapped to ROM | **PROVEN** | CMENUTopMenuView vtable `0x9151D874` |
-| Post-dispatch virtual call | `blx [vtable + 0]` at `0x90032C86` | **PROVEN** | Code bytes at `0x90032C80..0x90032C86`; target/object identity unproven |
+| Post-dispatch virtual call | `blx [vtable + 0]` at `0x90032C86` | **PROVEN** | Code bytes at `0x90032C80..0x90032C86`; lifetime effect unproven |
 | GPIO Type-2 Decoupling | Routes via 0x10319D2C, not UI TBB | **PROVEN** | Disassembly of `0x9011DD5C` and `0x9011E2B4` |
-| Directional Navigation Roles | Slots +0x130..+0x13C as Right/Left/Up/Down | **INFERENCE** | Menu cursor traversal routines at 0x90077512 |
+| Directional Navigation Roles | Slots +0x134 through +0x13C all forward to +0x130 | **UNPROVEN** | No distinct direction argument in these stubs |
 | Confirm Selection Role | Slot +0x12C as OK / Confirm | **INFERENCE** | Menu item execution tree at 0x90076FF4 |
 | Menu Back / Exit Role | Slot +0x17C as Menu Toggle | **INFERENCE** | Menu hierarchy exit at 0x90077CBC |
 | Physical Switch Pin Wiring | Mapping of raw codes 0..58 to GPIO pins | **UNPROVEN** | Not discoverable from ROM disassembly alone |

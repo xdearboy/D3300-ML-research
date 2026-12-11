@@ -26,7 +26,7 @@
         },
         "0x60": {
           "target": "0x90032AF2",
-          "name": "InvokeButtonDispatch"
+          "name": "Slot_60"
         },
         "0x64": {
           "target": "0x90032CA4",
@@ -76,11 +76,11 @@
           "tbb": "0x90254E18"
         },
         "0x54": {
-          "target": "0x9025A770",
+          "target": "0x9025AF34",
           "name": "PreActionHook"
         },
         "0xC4": {
-          "target": "0x9025A85A",
+          "target": "0x9025B62A",
           "name": "PreEventHook"
         },
         "0x128": {
@@ -95,22 +95,22 @@
         "0x130": {
           "target": "0x90077512",
           "name": "Slot_130",
-          "inferred_role": "Nav Right (INFERENCE)"
+          "inferred_role": "Physical meaning unresolved"
         },
         "0x134": {
           "target": "0x90077540",
           "name": "Slot_134",
-          "inferred_role": "Nav Left (INFERENCE)"
+          "inferred_role": "Physical meaning unresolved"
         },
         "0x138": {
           "target": "0x90077548",
           "name": "Slot_138",
-          "inferred_role": "Nav Up (INFERENCE)"
+          "inferred_role": "Physical meaning unresolved"
         },
         "0x13C": {
           "target": "0x90077550",
           "name": "Slot_13C",
-          "inferred_role": "Nav Down (INFERENCE)"
+          "inferred_role": "Physical meaning unresolved"
         },
         "0x140": {
           "target": "0x900776EC",
@@ -121,7 +121,7 @@
           "name": "OnAction10"
         },
         "0x17C": {
-          "target": "0x90077CBD",
+          "target": "0x90077CBC",
           "name": "Slot_17C",
           "inferred_role": "Menu Toggle / Back (INFERENCE)"
         },
@@ -148,7 +148,7 @@
         },
         "0x10": {
           "logical_id": 5,
-          "inferred_role": "Nav Right (INFERENCE)"
+          "inferred_role": "Physical meaning unresolved"
         }
       }
     },
@@ -174,26 +174,26 @@
         "5": {
           "slot_offset": "0x130",
           "target": "0x90077512",
-          "inferred_semantic": "Nav Right (INFERENCE)"
+          "inferred_semantic": "Physical meaning unresolved"
         },
         "6": {
           "slot_offset": "0x134",
           "target": "0x90077540",
-          "inferred_semantic": "Nav Left (INFERENCE)"
+          "inferred_semantic": "Physical meaning unresolved"
         },
         "7": {
           "slot_offset": "0x138",
           "target": "0x90077548",
-          "inferred_semantic": "Nav Up (INFERENCE)"
+          "inferred_semantic": "Physical meaning unresolved"
         },
         "8": {
           "slot_offset": "0x13C",
           "target": "0x90077550",
-          "inferred_semantic": "Nav Down (INFERENCE)"
+          "inferred_semantic": "Physical meaning unresolved"
         },
         "27": {
           "slot_offset": "0x17C",
-          "target": "0x90077CBD",
+          "target": "0x90077CBC",
           "inferred_semantic": "Menu Toggle / Back (INFERENCE)"
         }
       }

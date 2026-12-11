@@ -44,7 +44,7 @@ Entry container:
 
 ## 2. Event Pump & Dispatch Call Chain
 
-The verified execution path from queue retrieval to virtual method execution:
+This example takes the +0x44 branch. See [the four state-dependent routes](menu-event-state.md) for the other paths.
 
 ```text
 1. Queue Consumer Loop: CMENUController::ProcessEventQueue (slot +0x64 at 0x90032CA4)
@@ -60,15 +60,15 @@ The verified execution path from queue retrieval to virtual method execution:
    │ Maps raw input codes:
    │   0x0C -> 0x01 [inferred role: Confirm / Item Action]
    │   0x0B -> 0x1B [inferred role: Menu Toggle / Back]
-   │   0x10 -> 0x05 [inferred role: Navigation Right]
+   │   0x10 -> 0x05 [shared +0x130 path]
    │
    ▼
 4. Param Object Construction: 0x9012B82A
-   │ Instantiates CJAPFButtonEventParam (RTTI 0x9152BD0C)
-   │ Populates param + 0x0C = record.value_1
+   │ Instantiates CJAPFButtonEventParam (vtable 0x9152BD0C)
+   │ For translator return 0, accepts value_1 in {0,1} as param+0x0C
    │
    ▼
-5. Screen Lookup & Router: 0x90032AFA (called by CMENUController slot +0x60)
+5. Screen Lookup & Router: 0x90032AFA (called at 0x90032C7C)
    │ Calls 0x90031D2A -> 0x9003FF50
    │
    ▼
@@ -87,13 +87,13 @@ The verified execution path from queue retrieval to virtual method execution:
    ▼
 8. Screen Entry Handler: CMENUTopMenuView slot +0x10 (0x9025A85E)
    │ TBB at 0x9025A86E (100 entries)
-   │ Codes 1..28 (0x01..0x1C) branch to 0x9025A8D2
+   │ IDs 1..28 and 33..44 branch to 0x9025A8D2
    │ Verifies param != NULL, calls slot +0xC4 pre-handler
    │ Tail-calls slot +0x40 (0x9025AD54)
    │
    ▼
 9. Screen Event Router: CMENUTopMenuView slot +0x40 (0x9025AD54)
-   │ Calls slot +0x54 (pre-action hook)
+   │ For nonzero param+0x0C and S <= 1, calls slot +0x54
    │ Calls slot +0x44 (0x90254DD4) with (this, logical_id, param)
    │
    ▼
@@ -102,13 +102,13 @@ The verified execution path from queue retrieval to virtual method execution:
     │ Dispatches to dedicated virtual methods:
     │   Code  1 (0x01): Slot +0x12C = 0x90076FF4 [inferred role: Confirm / Item Action]
     │   Code  2 (0x02): Slot +0x128 = 0x90076E70 (Action 2)
-    │   Code  5 (0x05): Slot +0x130 = 0x90077512 [inferred role: Nav Right]
-    │   Code  6 (0x06): Slot +0x134 = 0x90077540 [inferred role: Nav Left]
-    │   Code  7 (0x07): Slot +0x138 = 0x90077548 [inferred role: Nav Up]
-    │   Code  8 (0x08): Slot +0x13C = 0x90077550 [inferred role: Nav Down]
+    │   Code  5 (0x05): Slot +0x130 = 0x90077512 [shared +0x130 path]
+    │   Code  6 (0x06): Slot +0x134 = 0x90077540 [shared +0x130 path]
+    │   Code  7 (0x07): Slot +0x138 = 0x90077548 [shared +0x130 path]
+    │   Code  8 (0x08): Slot +0x13C = 0x90077550 [shared +0x130 path]
     │   Code  9 (0x09): Slot +0x140 = 0x900776EC (Action 9)
     │   Code 10 (0x0A): Slot +0x144 = 0x900776EE (Action 10)
-    │   Code 27 (0x1B): Slot +0x17C = 0x90077CBD [inferred role: Menu Toggle / Back]
+    │   Code 27 (0x1B): Slot +0x17C = 0x90077CBC [inferred role: Menu Toggle / Back]
     │   Code 28 (0x1C): Slot +0x180 = 0x90255AE6 (Action 28)
 ```
 

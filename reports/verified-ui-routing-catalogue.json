@@ -3,7 +3,7 @@
     "firmware": "b860_102.bin",
     "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
     "rom_base": "0x90020000",
-    "description": "Exhaustive static catalogue of UI event translation, active view routing, vtable dispatch, and CJAPFButtonEventParam lifecycle."
+    "description": "C 1.02 menu translation and conditional view routes. Handler addresses are even Thumb instruction addresses. Logical IDs do not label physical keys."
   },
   "tbb1_logical_translation": {
     "branch_instruction": "0x90252DA6",
@@ -1403,6 +1403,8 @@
     "range_check_instruction": "0x90254E14 (cmp r5, #0x1D)",
     "entry_count": 29,
     "default_unhandled_target": "0x90254E70",
+    "view_slot": "+0x44",
+    "router": "0x90254DD4",
     "entries": [
       {
         "logical_id": 0,
@@ -1411,274 +1413,205 @@
         "target_pc": "0x90254E70",
         "vtable_slot_offset": null,
         "top_menu_view_handler": null,
-        "name": "OnActionBypass00",
-        "semantic_role": "Bypass / Ignored (PROVEN)",
-        "rationale": "Branches directly to 0x90254E70 returning 1",
-        "confidence": "PROVEN"
+        "immediate_bx_lr": null
       },
       {
         "logical_id": 1,
         "logical_id_hex": "0x01",
         "byte_offset": 49,
         "target_pc": "0x90254E7E",
-        "vtable_slot_offset": "+0x212C",
-        "top_menu_view_handler": "0x902566FE",
-        "name": "OnActionConfirm",
-        "semantic_role": "Confirm / Select / OK (INFERENCE)",
-        "rationale": "Primary item selection handler in menu navigation tree",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x12C",
+        "top_menu_view_handler": "0x90076FF4",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 2,
         "logical_id_hex": "0x02",
         "byte_offset": 45,
         "target_pc": "0x90254E76",
-        "vtable_slot_offset": "+0x2128",
-        "top_menu_view_handler": "0x902566CA",
-        "name": "OnAction02",
-        "semantic_role": "Action 02 (UNPROVEN)",
-        "rationale": "Secondary selection action",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x128",
+        "top_menu_view_handler": "0x90076E70",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 3,
         "logical_id_hex": "0x03",
         "byte_offset": 20,
         "target_pc": "0x90254E44",
-        "vtable_slot_offset": "+0x2120",
-        "top_menu_view_handler": "0x90256442",
-        "name": "OnAction03",
-        "semantic_role": "Action 03 (UNPROVEN)",
-        "rationale": "Alternate view interaction",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x120",
+        "top_menu_view_handler": "0x90076E6C",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 4,
         "logical_id_hex": "0x04",
         "byte_offset": 24,
         "target_pc": "0x90254E4C",
-        "vtable_slot_offset": "+0x2124",
-        "top_menu_view_handler": "0x90256696",
-        "name": "OnAction04",
-        "semantic_role": "Action 04 (UNPROVEN)",
-        "rationale": "Alternate view interaction",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x124",
+        "top_menu_view_handler": "0x90076E6E",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 5,
         "logical_id_hex": "0x05",
         "byte_offset": 53,
         "target_pc": "0x90254E86",
-        "vtable_slot_offset": "+0x2130",
-        "top_menu_view_handler": "0x90256702",
-        "name": "OnActionNavRight",
-        "semantic_role": "Navigation Right / Enter Sublevel (INFERENCE)",
-        "rationale": "Traverses deeper into menu hierarchy at 0x90077512",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x130",
+        "top_menu_view_handler": "0x90077512",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 6,
         "logical_id_hex": "0x06",
         "byte_offset": 57,
         "target_pc": "0x90254E8E",
-        "vtable_slot_offset": "+0x2134",
-        "top_menu_view_handler": "0x9007F43E",
-        "name": "OnActionNavLeft",
-        "semantic_role": "Navigation Left / Return Level (INFERENCE)",
-        "rationale": "Delegates to slot +0x130 with left navigation context",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x134",
+        "top_menu_view_handler": "0x90077540",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 7,
         "logical_id_hex": "0x07",
         "byte_offset": 61,
         "target_pc": "0x90254E96",
-        "vtable_slot_offset": "+0x2138",
-        "top_menu_view_handler": "0x90256768",
-        "name": "OnActionNavUp",
-        "semantic_role": "Navigation Up (INFERENCE)",
-        "rationale": "Delegates to slot +0x130 with vertical up navigation context",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x138",
+        "top_menu_view_handler": "0x90077548",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 8,
         "logical_id_hex": "0x08",
         "byte_offset": 65,
         "target_pc": "0x90254E9E",
-        "vtable_slot_offset": "+0x213C",
-        "top_menu_view_handler": "0x9025676A",
-        "name": "OnActionNavDown",
-        "semantic_role": "Navigation Down (INFERENCE)",
-        "rationale": "Delegates to slot +0x130 with vertical down navigation context",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x13C",
+        "top_menu_view_handler": "0x90077550",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 9,
         "logical_id_hex": "0x09",
         "byte_offset": 69,
         "target_pc": "0x90254EA6",
-        "vtable_slot_offset": "+0x2140",
-        "top_menu_view_handler": "0x902567EE",
-        "name": "OnAction09",
-        "semantic_role": "Action 09 (UNPROVEN)",
-        "rationale": "Tab switch / mode toggle",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x140",
+        "top_menu_view_handler": "0x900776EC",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 10,
         "logical_id_hex": "0x0A",
         "byte_offset": 73,
         "target_pc": "0x90254EAE",
-        "vtable_slot_offset": "+0x2144",
-        "top_menu_view_handler": "0x902567F0",
-        "name": "OnAction10",
-        "semantic_role": "Action 10 (UNPROVEN)",
-        "rationale": "Tab switch / mode toggle",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x144",
+        "top_menu_view_handler": "0x900776EE",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 11,
         "logical_id_hex": "0x0B",
         "byte_offset": 77,
         "target_pc": "0x90254EB6",
-        "vtable_slot_offset": "+0x2148",
-        "top_menu_view_handler": "0x90256866",
-        "name": "OnAction11",
-        "semantic_role": "Action 11 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x148",
+        "top_menu_view_handler": "0x900776F0",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 12,
         "logical_id_hex": "0x0C",
         "byte_offset": 81,
         "target_pc": "0x90254EBE",
-        "vtable_slot_offset": "+0x214C",
-        "top_menu_view_handler": "0x90256868",
-        "name": "OnAction12",
-        "semantic_role": "Action 12 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x14C",
+        "top_menu_view_handler": "0x900777DE",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 13,
         "logical_id_hex": "0x0D",
         "byte_offset": 85,
         "target_pc": "0x90254EC6",
-        "vtable_slot_offset": "+0x2150",
-        "top_menu_view_handler": "0x9025686A",
-        "name": "OnAction13",
-        "semantic_role": "Action 13 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x150",
+        "top_menu_view_handler": "0x9007786A",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 14,
         "logical_id_hex": "0x0E",
         "byte_offset": 89,
         "target_pc": "0x90254ECE",
-        "vtable_slot_offset": "+0x2154",
-        "top_menu_view_handler": "0x9025686C",
-        "name": "OnAction14",
-        "semantic_role": "Action 14 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x154",
+        "top_menu_view_handler": "0x90255992",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 15,
         "logical_id_hex": "0x0F",
         "byte_offset": 93,
         "target_pc": "0x90254ED6",
-        "vtable_slot_offset": "+0x2158",
-        "top_menu_view_handler": "0x90256940",
-        "name": "OnAction15",
-        "semantic_role": "Action 15 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x158",
+        "top_menu_view_handler": "0x900777E2",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 16,
         "logical_id_hex": "0x10",
         "byte_offset": 97,
         "target_pc": "0x90254EDE",
-        "vtable_slot_offset": "+0x215C",
-        "top_menu_view_handler": "0x90256942",
-        "name": "OnAction16",
-        "semantic_role": "Action 16 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x15C",
+        "top_menu_view_handler": "0x900777E6",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 17,
         "logical_id_hex": "0x11",
         "byte_offset": 101,
         "target_pc": "0x90254EE6",
-        "vtable_slot_offset": "+0x2160",
-        "top_menu_view_handler": "0x9025694A",
-        "name": "OnAction17",
-        "semantic_role": "Action 17 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x160",
+        "top_menu_view_handler": "0x90077892",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 18,
         "logical_id_hex": "0x12",
         "byte_offset": 105,
         "target_pc": "0x90254EEE",
-        "vtable_slot_offset": "+0x2164",
-        "top_menu_view_handler": "0x90256958",
-        "name": "OnAction18",
-        "semantic_role": "Action 18 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x164",
+        "top_menu_view_handler": "0x900778BA",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 19,
         "logical_id_hex": "0x13",
         "byte_offset": 109,
         "target_pc": "0x90254EF6",
-        "vtable_slot_offset": "+0x2168",
-        "top_menu_view_handler": "0x9025695A",
-        "name": "OnAction19",
-        "semantic_role": "Action 19 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x168",
+        "top_menu_view_handler": "0x9007796E",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 20,
         "logical_id_hex": "0x14",
         "byte_offset": 113,
         "target_pc": "0x90254EFE",
-        "vtable_slot_offset": "+0x216C",
-        "top_menu_view_handler": "0x9025695C",
-        "name": "OnAction20",
-        "semantic_role": "Action 20 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x16C",
+        "top_menu_view_handler": "0x90077866",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 21,
         "logical_id_hex": "0x15",
         "byte_offset": 117,
         "target_pc": "0x90254F06",
-        "vtable_slot_offset": "+0x2170",
-        "top_menu_view_handler": "0x9025695E",
-        "name": "OnAction21",
-        "semantic_role": "Action 21 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x170",
+        "top_menu_view_handler": "0x90077C7E",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 22,
         "logical_id_hex": "0x16",
         "byte_offset": 137,
         "target_pc": "0x90254F2E",
-        "vtable_slot_offset": "+0x2184",
-        "top_menu_view_handler": "0x902569A6",
-        "name": "OnAction22",
-        "semantic_role": "Action 22 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x184",
+        "top_menu_view_handler": "0x90077CF0",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 23,
@@ -1687,10 +1620,7 @@
         "target_pc": "0x90254E70",
         "vtable_slot_offset": null,
         "top_menu_view_handler": null,
-        "name": "OnActionBypass23",
-        "semantic_role": "Bypass / Ignored (PROVEN)",
-        "rationale": "Branches directly to 0x90254E70 returning 1",
-        "confidence": "PROVEN"
+        "immediate_bx_lr": null
       },
       {
         "logical_id": 24,
@@ -1699,58 +1629,43 @@
         "target_pc": "0x90254E70",
         "vtable_slot_offset": null,
         "top_menu_view_handler": null,
-        "name": "OnActionBypass24",
-        "semantic_role": "Bypass / Ignored (PROVEN)",
-        "rationale": "Branches directly to 0x90254E70 returning 1",
-        "confidence": "PROVEN"
+        "immediate_bx_lr": null
       },
       {
         "logical_id": 25,
         "logical_id_hex": "0x19",
         "byte_offset": 121,
         "target_pc": "0x90254F0E",
-        "vtable_slot_offset": "+0x2174",
-        "top_menu_view_handler": "0x90256960",
-        "name": "OnAction25",
-        "semantic_role": "Action 25 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x174",
+        "top_menu_view_handler": "0x9007774E",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 26,
         "logical_id_hex": "0x1A",
         "byte_offset": 125,
         "target_pc": "0x90254F16",
-        "vtable_slot_offset": "+0x2178",
-        "top_menu_view_handler": "0x90256962",
-        "name": "OnAction26",
-        "semantic_role": "Action 26 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x178",
+        "top_menu_view_handler": "0x90077796",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 27,
         "logical_id_hex": "0x1B",
         "byte_offset": 129,
         "target_pc": "0x90254F1E",
-        "vtable_slot_offset": "+0x217C",
-        "top_menu_view_handler": "0x902569A2",
-        "name": "OnActionMenuBack",
-        "semantic_role": "Menu Toggle / Back (INFERENCE)",
-        "rationale": "Exits active menu page or toggles menu display state",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x17C",
+        "top_menu_view_handler": "0x90077CBC",
+        "immediate_bx_lr": false
       },
       {
         "logical_id": 28,
         "logical_id_hex": "0x1C",
         "byte_offset": 133,
         "target_pc": "0x90254F26",
-        "vtable_slot_offset": "+0x2180",
-        "top_menu_view_handler": "0x902569A4",
-        "name": "OnAction28",
-        "semantic_role": "Action 28 (UNPROVEN)",
-        "rationale": "Sub-action handler",
-        "confidence": "PROVEN"
+        "vtable_slot_offset": "+0x180",
+        "top_menu_view_handler": "0x90255AE6",
+        "immediate_bx_lr": false
       }
     ]
   },
@@ -1780,7 +1695,7 @@
       },
       "+0x60": {
         "target": "0x90032AF2",
-        "name": "InvokeButtonDispatch",
+        "name": "Slot_60",
         "confidence": "PROVEN"
       },
       "+0x64": {
@@ -1820,6 +1735,19 @@
         "target": "0x9025B62A",
         "name": "PreEventHook",
         "confidence": "PROVEN"
+      },
+      "+0x48": {
+        "target": "0x90254F36",
+        "confidence": "PROVEN",
+        "tbb_table": "0x90254F64"
+      },
+      "+0x4C": {
+        "target": "0x90076DC6",
+        "confidence": "PROVEN"
+      },
+      "+0x50": {
+        "target": "0x902550CC",
+        "confidence": "PROVEN"
       }
     }
   },
@@ -1832,35 +1760,311 @@
     "factory": "0x9012B82A",
     "destructor": "0x9012B868",
     "deleting_destructor": "0x9012B882",
-  "factory_callsites": [
+    "factory_callsites": [
       "0x90032C18",
       "0x90032C46"
     ],
     "post_dispatch_indirect_callsite": "0x90032C80..0x90032C86",
     "lifetime_scope": "UNPROVEN",
     "async_safety": "UNPROVEN",
-  "factory_details": "0x9012B82A calls helper 0x900F01FC with r0=0, tests the returned pointer, and calls initializer 0x9012B810 on its success path. 0x900F01FC selector-zero path loads immediate 0x2E before calling another provider. This does not establish an allocation pool ABI, selector meaning, or object lifetime.",
-  "lifetime_details": "The post-dispatch slice loads r0 from r4, loads vtable slot +0x00, and calls it. This does not by itself establish that r4 is CJAPFButtonEventParam, that the slot is a destructor, or that memory is released.",
-    "confidence": "PROVEN_INSTRUCTION_SEQUENCE_ONLY"
+    "factory_details": "0x9012B82A calls helper 0x900F01FC with r0=0, tests the returned pointer, and calls initializer 0x9012B810 on its success path. 0x900F01FC selector-zero path loads immediate 0x2E before calling another provider. This does not establish an allocation pool ABI, selector meaning, or object lifetime.",
+    "lifetime_details": "Both successful factory paths retain the pointer in r4. After 0x90032AFA, 0x90032C86 dispatches slot 0 on that pointer. With vtable 0x9152BD0C unchanged, 0x9012B856 tail-calls slot 4. Deallocation and lifetime remain unproven.",
+    "confidence": "PROVEN_INSTRUCTION_SEQUENCE_ONLY",
+    "record_paths": {
+      "return_0": "Only value_1 equal to 0 or 1 reaches dispatch. +0x0C receives that value.",
+      "return_1": "Raw 0x2B maps to ID 22. +0x0C receives (value_2 != 0), +0x18 receives (value_1 != 0), +0x1C receives value_2."
+    }
   },
   "semantic_evidence_boundary": {
     "proven_facts": [
       "TBB1 at 0x90252DAA decodes 59 raw codes into 40 logical IDs (1..28 and 33..44) and routes unmapped codes to 0x90252E56.",
-      "TBB2 at 0x9025A86E routes all 40 logical IDs to target 0x9025A8D2 which calls slot +0xC4 and then slot +0x40.",
-      "TBB3 at 0x90254E1C routes logical IDs 1..28 to distinct vtable slots +0x120..+0x184 on active view.",
-      "CMENUTopMenuView vtable (0x9151D874) populates all slots +0x120..+0x184 with concrete ROM functions.",
-      "A factory call and a post-dispatch indirect call are present in the examined ProcessEventQueue slice; their object identity and lifetime effect remain unproven.",
+      "For non-null parameters the 40 IDs select +0xC4 then +0x40.",
+      "At +0x40, param+0x0C and the second result word of query 5 select +0x44, +0x48, +0x4C or +0x50.",
+      "The +0x44 table has 26 method routes. IDs 0, 23 and 24 bypass the virtual call.",
+      "The +0x48 table has 25 method routes. IDs 0, 22, 23 and 24 bypass the virtual call. Only ID 16 selects a method that does not start with bx lr.",
+      "The parameter pointer is retained in r4 across dispatch under the normal callee-save convention.",
       "GPIO Type-2 transport (0x9011DD5C / 0x9011E756) is decoupled from this queue and routes via dynamic RAM table 0x10319D2C."
     ],
     "inferences": [
       "Slot +0x12C (Logical ID 0x01) functions as Confirm / OK / Action selection based on menu execution hierarchy.",
-      "Slots +0x130, +0x134, +0x138, +0x13C (Logical IDs 0x05..0x08) function as 4-way Navigation (Right, Left, Up, Down).",
       "Slot +0x17C (Logical ID 0x1B) functions as Menu Toggle / Back based on menu page transition routines."
     ],
     "unproven_boundaries": [
       "Physical switch/pin mapping for raw input codes 0..58 is UNPROVEN from firmware disassembly alone.",
       "Vendor semantics of action slots +0x140..+0x178 and +0x180..+0x184 remain UNPROVEN.",
-      "The multi-byte meaning of record.value_1 in CJAPFButtonEventParam offset +0x0C is UNPROVEN."
+      "The physical meanings of the two record words and IDs 5 through 8 remain unknown. IDs 6 through 8 delegate to the same slot as ID 5."
+    ]
+  },
+  "tbb4_view_action_router": {
+    "branch_instruction": "0x90254F60",
+    "table_base": "0x90254F64",
+    "range_check_instruction": "0x90254F5C (cmp r5, #0x1D)",
+    "entry_count": 29,
+    "default_unhandled_target": "0x90254F96",
+    "view_slot": "+0x48",
+    "router": "0x90254F36",
+    "entries": [
+      {
+        "logical_id": 0,
+        "logical_id_hex": "0x00",
+        "byte_offset": 25,
+        "target_pc": "0x90254F96",
+        "vtable_slot_offset": null,
+        "top_menu_view_handler": null,
+        "immediate_bx_lr": null
+      },
+      {
+        "logical_id": 1,
+        "logical_id_hex": "0x01",
+        "byte_offset": 31,
+        "target_pc": "0x90254FA2",
+        "vtable_slot_offset": "+0x194",
+        "top_menu_view_handler": "0x90255B26",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 2,
+        "logical_id_hex": "0x02",
+        "byte_offset": 27,
+        "target_pc": "0x90254F9A",
+        "vtable_slot_offset": "+0x190",
+        "top_menu_view_handler": "0x90255B24",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 3,
+        "logical_id_hex": "0x03",
+        "byte_offset": 15,
+        "target_pc": "0x90254F82",
+        "vtable_slot_offset": "+0x188",
+        "top_menu_view_handler": "0x90255B20",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 4,
+        "logical_id_hex": "0x04",
+        "byte_offset": 19,
+        "target_pc": "0x90254F8A",
+        "vtable_slot_offset": "+0x18C",
+        "top_menu_view_handler": "0x90255B22",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 5,
+        "logical_id_hex": "0x05",
+        "byte_offset": 35,
+        "target_pc": "0x90254FAA",
+        "vtable_slot_offset": "+0x198",
+        "top_menu_view_handler": "0x90255B28",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 6,
+        "logical_id_hex": "0x06",
+        "byte_offset": 39,
+        "target_pc": "0x90254FB2",
+        "vtable_slot_offset": "+0x19C",
+        "top_menu_view_handler": "0x90255B2A",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 7,
+        "logical_id_hex": "0x07",
+        "byte_offset": 43,
+        "target_pc": "0x90254FBA",
+        "vtable_slot_offset": "+0x1A0",
+        "top_menu_view_handler": "0x90255B2C",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 8,
+        "logical_id_hex": "0x08",
+        "byte_offset": 47,
+        "target_pc": "0x90254FC2",
+        "vtable_slot_offset": "+0x1A4",
+        "top_menu_view_handler": "0x90255B2E",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 9,
+        "logical_id_hex": "0x09",
+        "byte_offset": 51,
+        "target_pc": "0x90254FCA",
+        "vtable_slot_offset": "+0x1A8",
+        "top_menu_view_handler": "0x90255B30",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 10,
+        "logical_id_hex": "0x0A",
+        "byte_offset": 55,
+        "target_pc": "0x90254FD2",
+        "vtable_slot_offset": "+0x1AC",
+        "top_menu_view_handler": "0x90255B32",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 11,
+        "logical_id_hex": "0x0B",
+        "byte_offset": 59,
+        "target_pc": "0x90254FDA",
+        "vtable_slot_offset": "+0x1B0",
+        "top_menu_view_handler": "0x90255B34",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 12,
+        "logical_id_hex": "0x0C",
+        "byte_offset": 63,
+        "target_pc": "0x90254FE2",
+        "vtable_slot_offset": "+0x1B4",
+        "top_menu_view_handler": "0x90255B36",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 13,
+        "logical_id_hex": "0x0D",
+        "byte_offset": 67,
+        "target_pc": "0x90254FEA",
+        "vtable_slot_offset": "+0x1B8",
+        "top_menu_view_handler": "0x90255B38",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 14,
+        "logical_id_hex": "0x0E",
+        "byte_offset": 71,
+        "target_pc": "0x90254FF2",
+        "vtable_slot_offset": "+0x1BC",
+        "top_menu_view_handler": "0x90255B3A",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 15,
+        "logical_id_hex": "0x0F",
+        "byte_offset": 75,
+        "target_pc": "0x90254FFA",
+        "vtable_slot_offset": "+0x1C0",
+        "top_menu_view_handler": "0x90255B3C",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 16,
+        "logical_id_hex": "0x10",
+        "byte_offset": 79,
+        "target_pc": "0x90255002",
+        "vtable_slot_offset": "+0x1C4",
+        "top_menu_view_handler": "0x90255B3E",
+        "immediate_bx_lr": false
+      },
+      {
+        "logical_id": 17,
+        "logical_id_hex": "0x11",
+        "byte_offset": 83,
+        "target_pc": "0x9025500A",
+        "vtable_slot_offset": "+0x1C8",
+        "top_menu_view_handler": "0x90255B5E",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 18,
+        "logical_id_hex": "0x12",
+        "byte_offset": 87,
+        "target_pc": "0x90255012",
+        "vtable_slot_offset": "+0x1CC",
+        "top_menu_view_handler": "0x90255B60",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 19,
+        "logical_id_hex": "0x13",
+        "byte_offset": 91,
+        "target_pc": "0x9025501A",
+        "vtable_slot_offset": "+0x1D0",
+        "top_menu_view_handler": "0x90255B62",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 20,
+        "logical_id_hex": "0x14",
+        "byte_offset": 95,
+        "target_pc": "0x90255022",
+        "vtable_slot_offset": "+0x1D4",
+        "top_menu_view_handler": "0x90255B64",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 21,
+        "logical_id_hex": "0x15",
+        "byte_offset": 99,
+        "target_pc": "0x9025502A",
+        "vtable_slot_offset": "+0x1D8",
+        "top_menu_view_handler": "0x90255B66",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 22,
+        "logical_id_hex": "0x16",
+        "byte_offset": 25,
+        "target_pc": "0x90254F96",
+        "vtable_slot_offset": null,
+        "top_menu_view_handler": null,
+        "immediate_bx_lr": null
+      },
+      {
+        "logical_id": 23,
+        "logical_id_hex": "0x17",
+        "byte_offset": 25,
+        "target_pc": "0x90254F96",
+        "vtable_slot_offset": null,
+        "top_menu_view_handler": null,
+        "immediate_bx_lr": null
+      },
+      {
+        "logical_id": 24,
+        "logical_id_hex": "0x18",
+        "byte_offset": 25,
+        "target_pc": "0x90254F96",
+        "vtable_slot_offset": null,
+        "top_menu_view_handler": null,
+        "immediate_bx_lr": null
+      },
+      {
+        "logical_id": 25,
+        "logical_id_hex": "0x19",
+        "byte_offset": 103,
+        "target_pc": "0x90255032",
+        "vtable_slot_offset": "+0x1DC",
+        "top_menu_view_handler": "0x90255B68",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 26,
+        "logical_id_hex": "0x1A",
+        "byte_offset": 107,
+        "target_pc": "0x9025503A",
+        "vtable_slot_offset": "+0x1E0",
+        "top_menu_view_handler": "0x90255B6A",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 27,
+        "logical_id_hex": "0x1B",
+        "byte_offset": 111,
+        "target_pc": "0x90255042",
+        "vtable_slot_offset": "+0x1E4",
+        "top_menu_view_handler": "0x90255B6C",
+        "immediate_bx_lr": true
+      },
+      {
+        "logical_id": 28,
+        "logical_id_hex": "0x1C",
+        "byte_offset": 115,
+        "target_pc": "0x9025504A",
+        "vtable_slot_offset": "+0x1E8",
+        "top_menu_view_handler": "0x90255B6E",
+        "immediate_bx_lr": true
+      }
     ]
   }
 }

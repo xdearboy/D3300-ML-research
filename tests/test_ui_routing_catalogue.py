@@ -109,7 +109,7 @@ class UIRoutingCatalogueTest(unittest.TestCase):
         self.assertEqual(disp_hw[3], 0x4790, "Must call blx r2 (PreEventHook)")
 
     def test_04_tbb3_bounds_and_slot_router(self):
-        """TBB Table 3 at 0x90254E1C must route logical IDs 1..28 to vtable slots +0x120..+0x184."""
+        """TBB at 0x90254E1C has 26 method routes and three bypasses."""
         # Range check: cmp r5, #0x1D (0x2D1D) at 0x90254E14
         check_hw = self.read_halfwords(0x90254E14, 1)[0]
         self.assertEqual(check_hw, 0x2D1D, "Must check cmp r5, #0x1D")

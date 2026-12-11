@@ -78,6 +78,6 @@ test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_t
 audit-fast:
 	@test -n "$(D3300_FIRMWARE)" || (echo "D3300_FIRMWARE=/path/to/b860_102.bin is required" >&2; exit 2)
 	PYTHONPATH=tools python3 tools/d3300_fast_audit.py "$(D3300_FIRMWARE)"
-	D3300_FIRMWARE="$(D3300_FIRMWARE)" python3 -m unittest -q tests.test_input_chain tests.test_registration_callsites tests.test_persistent_dispatcher tests.test_b_routes $(if $(D3300_A_FIRMWARE),tests.test_a_architecture) $(if $(D3300_ZWORD),tests.test_ui_elf)
+	D3300_FIRMWARE="$(D3300_FIRMWARE)" python3 -m unittest -q tests.test_input_chain tests.test_registration_callsites tests.test_persistent_dispatcher tests.test_b_routes tests.test_menu_routes $(if $(D3300_A_FIRMWARE),tests.test_a_architecture) $(if $(D3300_ZWORD),tests.test_ui_elf)
 clean:
 	rm -rf build
