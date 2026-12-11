@@ -12,7 +12,7 @@ All findings were obtained via static analysis of the decoded B-firmware image w
 
 ### 2.1 File Candidates
 The camera firmware update subsystem searches the SD card root directory (`/sd0/`) for three candidate image files:
-- `/sd0/A.BIN` (Literal address: `0x90136ECC`): A-firmware / bootloader / power management supervisor.
+- `/sd0/A.BIN` (literal at `0x90136ECC`). The filename alone cannot identify the processor's hardware responsibilities. See [A-image disassembly](verified-a-firmware-architecture.md).
 - `/sd0/B.BIN` (Literal address: `0x90136ED8`): B-firmware / main operating system image.
 - `/sd0/C.BIN` (Literal address: `0x90136EE4`): Distortion control / lens database package.
 
