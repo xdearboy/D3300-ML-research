@@ -1,3 +1,5 @@
+#include <errno.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -5,6 +7,7 @@
 #include "../core/dml.h"
 #include "../core/dml_menu.h"
 #include "../core/dml_nikon_adapter.h"
+#include "../core/dml_nikon_menu_contract.h"
 #include "../core/dml_draw_buffer.h"
 #include "../core/dml_camera_status.h"
 #include "../core/dml_camera_status_hw.h"
@@ -388,6 +391,63 @@ static void interactive_run(DmlRuntime *runtime, DmlMenu *menu) {
     }
 }
 
+static int parse_word(const char *arg, uint32_t *value) {
+    if (*arg < '0' || *arg > '9') {
+        return 0;
+    }
+    int base = arg[0] == '0' && (arg[1] == 'x' || arg[1] == 'X') ? 16 : 10;
+    char *end;
+    errno = 0;
+    unsigned long n = strtoul(arg, &end, base);
+    if (errno || *end || n > UINT32_MAX) {
+        return 0;
+    }
+    *value = (uint32_t)n;
+    return 1;
+}
+
+static int trace_menu(int argc, char **argv) {
+    static const char *const results[] = {
+        [DML_MENU_UNMAPPED] = "unmapped",
+        [DML_MENU_FILTERED] = "filtered",
+        [DML_MENU_TABLE_BYPASS] = "table_bypass",
+        [DML_MENU_TABLE_METHOD] = "table_method",
+        [DML_MENU_RUNTIME_BRANCH] = "runtime_branch"
+    };
+    DmlNikonButtonRecord record = {0};
+    DmlMenuTrace trace;
+    uint32_t code, state;
+    if (argc != 6 || !parse_word(argv[2], &code) || code > UINT16_MAX ||
+        !parse_word(argv[3], &record.value_1) || !parse_word(argv[4], &record.value_2) ||
+        !parse_word(argv[5], &state)) {
+        fprintf(stderr, "usage: %s --trace-menu CODE VALUE_1 VALUE_2 STATE_WORD\n", argv[0]);
+        return 2;
+    }
+    record.code = (uint16_t)code;
+    if (!dml_nikon_menu_trace(&record, state, &trace)) {
+        return 1;
+    }
+    printf("{\"model\":\"CMENUTopMenuView\",\"code\":%" PRIu32
+           ",\"state_word\":%" PRIu32 ",\"result\":\"%s\"", code, state, results[trace.result]);
+    if (trace.logical_id) {
+        printf(",\"logical_id\":%u", (unsigned)trace.logical_id);
+    }
+    if (trace.view_slot) {
+        printf(",\"param_0c\":%" PRIu32 ",\"param_18\":%" PRIu32 ",\"param_1c\":%" PRIu32
+               ",\"view_slot\":\"+0x%X\"", trace.param_0c, trace.param_18, trace.param_1c,
+               (unsigned)trace.view_slot);
+    }
+    if (trace.table_method.rom_target) {
+        printf(",\"if_table_reached\":{\"slot\":\"+0x%X\",\"pc\":\"0x%08" PRIX32 "\"}",
+               (unsigned)trace.table_method.vtable_slot_offset, trace.table_method.rom_target);
+    }
+    if (trace.alternative_slot) {
+        printf(",\"if_slot_100_returns_zero\":\"+0x%X\"", (unsigned)trace.alternative_slot);
+    }
+    puts("}");
+    return 0;
+}
+
 int main(int argc, char **argv) {
     int interactive = 0;
     const char *screenshot_path = NULL;
@@ -398,6 +458,9 @@ int main(int argc, char **argv) {
     int font_choice = -1;
     int fuji_choice = -1;
 
+    if (argc > 1 && strcmp(argv[1], "--trace-menu") == 0) {
+        return trace_menu(argc, argv);
+    }
     if (argc == 2 && strcmp(argv[1], "--interactive") == 0) {
         interactive = 1;
     } else if (argc == 3 && strcmp(argv[1], "--screenshot") == 0) {
@@ -437,7 +500,7 @@ int main(int argc, char **argv) {
             return 1;
         }
     } else if (argc != 1) {
-        fprintf(stderr, "usage: %s [--interactive] [--screenshot <path.bmp>] [--screenshot-info <path.bmp>] [--screenshot-hold <path.bmp>] [--screenshot-assist <path.bmp>] [--screenshot-tab <0..4> <path.bmp>] [--screenshot-font <0..2> <path.bmp>] [--screenshot-fuji <1..5> <path.bmp>] [--export-fuji-profiles <dir>]\n", argv[0]);
+        fprintf(stderr, "usage: %s [--interactive] [--trace-menu CODE VALUE_1 VALUE_2 STATE_WORD] [--screenshot <path.bmp>] [--screenshot-info <path.bmp>] [--screenshot-hold <path.bmp>] [--screenshot-assist <path.bmp>] [--screenshot-tab <0..4> <path.bmp>] [--screenshot-font <0..2> <path.bmp>] [--screenshot-fuji <1..5> <path.bmp>] [--export-fuji-profiles <dir>]\n", argv[0]);
         return 2;
     }
 

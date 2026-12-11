@@ -28,3 +28,47 @@ int dml_nikon_menu_logical_event(
     out_event->logical_id = logical_id;
     return 1;
 }
+
+int dml_nikon_menu_trace(const DmlNikonButtonRecord *record, uint32_t state_word,
+                         DmlMenuTrace *out) {
+    if (!record || !out) {
+        return 0;
+    }
+    DmlNikonMenuLogicalEvent event;
+    *out = (DmlMenuTrace){0};
+    if (!dml_nikon_menu_logical_event(record, &event)) {
+        out->result = DML_MENU_UNMAPPED;
+        return 1;
+    }
+    out->logical_id = event.logical_id;
+    if (event.raw_code == 0x2Bu) {
+        /* The only translator result 1. See 0x90032C4E..0x90032C72. */
+        out->param_0c = record->value_2 != 0u;
+        out->param_18 = record->value_1 != 0u;
+        out->param_1c = record->value_2;
+    } else {
+        if (record->value_1 > 1u) {
+            out->result = DML_MENU_FILTERED;
+            return 1;
+        }
+        out->param_0c = record->value_1;
+        out->param_18 = 1u;
+    }
+    if (out->param_0c) {
+        out->view_slot = state_word <= 1u ? 0x44u : 0x4Cu;
+    } else {
+        out->view_slot = state_word == 0u ? 0x48u : 0x50u;
+    }
+    if (out->view_slot == 0x4Cu || out->view_slot == 0x50u) {
+        out->result = DML_MENU_RUNTIME_BRANCH;
+        return 1;
+    }
+    out->result = dml_ui_table_lookup(out->view_slot, event.logical_id, &out->table_method)
+        ? DML_MENU_TABLE_METHOD : DML_MENU_TABLE_BYPASS;
+    if (out->view_slot == 0x44u &&
+        (event.logical_id == 1u || event.logical_id == 9u || event.logical_id == 10u)) {
+        out->alternative_slot = 0x114u;
+        out->result = DML_MENU_RUNTIME_BRANCH;
+    }
+    return 1;
+}
