@@ -46,6 +46,8 @@ D3300_A_FIRMWARE=/path/to/a860_010101.bin D3300_FIRMWARE=/path/to/b860_102.bin m
 
 Для [повторной проверки через Zword](reports/zword-ui-check.md) задайте `D3300_ZWORD` с путём к его CLI и `D3300_FIRMWARE` с путём к B. Временный ELF с локальными именами и хранилище анализа удаляются после теста.
 
+Для быстрой проверки запустите `make audit-fast D3300_FIRMWARE=/path/to/b860_102.bin`. Одиннадцать анализаторов используют кэш по хешам образа и кода. Тесты событий и меню выполняются каждый раз. Переменные `D3300_A_FIRMWARE` и `D3300_ZWORD` добавляют соответствующие проверки. Полный вывод доступен через `python3 tools/d3300_fast_audit.py "$D3300_FIRMWARE" --verbose`, принудительный пересчёт через `--force`.
+
 ```bash
 ./build/d3300_sim --interactive
 ./build/d3300_sim --screenshot-info info_screen.bmp
