@@ -108,6 +108,7 @@ class AArchitecture(unittest.TestCase):
             0x3C020000, 0x9042FFE8, 0x10400003, 0, 0x0FF007C2, 0x34040005))
         self.assertEqual(self.words(0x1F08, 6), (
             0x27BDFFF8, 0xAFBF0004, 0x3C0BBFC0, 0x8D6B47FC, 0x0160F809, 0))
+        self.assertEqual(self.image[0x47F8], 0)  # Actual ROM value skips 0x278C.
         self.assertEqual(self.words(0x47FC, 1), (0xBFC0492C,))
         self.assertEqual(self.words(0x49D4, 16), (
             0x34020001, 0x5182FFE0, 0x34020004, 0x34020002, 0x5182FFE1, 0x34060000,
