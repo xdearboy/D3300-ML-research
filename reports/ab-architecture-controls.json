@@ -1,0 +1,48 @@
+{
+  "scope": "Published header snippets only; no firmware execution or device interaction",
+  "source": "https://github.com/LuoStickmin/D750-QEMU/blob/e95bb235efb3928a1004de2715a98546aa4c3b4c/evidence/m1/tracks/cross-model-d3300.txt#L1-L14",
+  "cases": [
+    {
+      "model": "D750",
+      "component": "a1010",
+      "size": 786432,
+      "publishedDigestChars": 32,
+      "mipsBE": false,
+      "mipsLE": false,
+      "armVectorPatternLE": false
+    },
+    {
+      "model": "D3300",
+      "component": "a860",
+      "size": 786432,
+      "publishedDigestChars": 32,
+      "mipsBE": true,
+      "mipsLE": false,
+      "armVectorPatternLE": false
+    },
+    {
+      "model": "D750",
+      "component": "b1010",
+      "size": 20324448,
+      "publishedDigestChars": 32,
+      "mipsBE": false,
+      "mipsLE": false,
+      "armVectorPatternLE": true
+    },
+    {
+      "model": "D3300",
+      "component": "b860",
+      "size": 23854984,
+      "publishedDigestChars": 32,
+      "mipsBE": false,
+      "mipsLE": false,
+      "armVectorPatternLE": true
+    }
+  ],
+  "conclusion": "The header checks distinguish instruction encodings, but do not establish transport.",
+  "unresolved": [
+    "A to B",
+    "B to A",
+    "physical button provenance"
+  ]
+}
