@@ -61,3 +61,31 @@ class AArchitecture(unittest.TestCase):
                 self.assertEqual(self.words(offset - 8, 4), (
                     0x8FB10000 | (saved_s0 + 4), 0x8FB00000 | saved_s0,
                     0x03E00008, 0x27BD0000 | frame))
+
+    def test_alternate_path_record_loops(self):
+        # TX three-operand MULT and two MTLO / MADD / MFLO loops.
+        self.assertEqual(self.words(0x4E4C, 9), (
+            0x34020028, 0x01828818, 0x3C03FFFF, 0x24633C04, 0x02231021,
+            0x00402821, 0x25900001, 0x77F00B5E, 0x02002021))
+        self.assertEqual(self.words(0x4EEC, 3), (0x2D82000D, 0x5440FFD6, 0x01809021))
+        cursor = 0xFFFF3C04 + 13 * 0x28
+        for offset, size, callee in [(0x4F04, 14, 0x3E10), (0x4F44, 2, 0x3F24)]:
+            self.assertEqual(self.words(offset, 13), (
+                0x24420000 | (cursor & 65535), 0x00400013, 0x34020008, 0x71820000,
+                0x00001012, 0x00402821, 0x25900001, 0x77F00000 | (callee >> 2),
+                0x02002021, 0x320C00FF, 0x2D820000 | size, 0x5440FFF4, 0x3C02FFFF))
+            cursor += 8 * size
+        self.assertEqual(cursor, 0xFFFF3E8C)
+
+    def test_metadata_copy_on_alternate_path(self):
+        self.assertEqual(self.words(0x4FC4, 6), (
+            0x34060008, 0x3C05BFC0, 0x24A57FB0, 0x3C04FFFF, 0x77F0026D, 0x24843F1C))
+        self.assertEqual(self.image[0x09B4:0x09E4], bytes.fromhex(
+            "64a1670567e667a467d067674ffff000230a67054d0167664e01a340c0406767"
+            "4ffff7ff2b166744f00010006421e8a0"))
+        self.assertEqual(self.image[0x7FB0:0x7FB8], bytes.fromhex("0101010015081014"))
+        self.assertTrue(self.image[0x7FB8:].startswith(b"D3300  Firmware A Copyright Nikon Corp."))
+        self.assertEqual(self.words(0x4FDC, 14), (
+            0x3C02FFFF, 0x24423F24, 0x3C03FFFF, 0x24634BF8, 0x244B0003, 0x806A0000,
+            0x000A5600, 0x000A5603, 0xA04A0000, 0x24420001, 0x144BFFFA, 0x24630001,
+            0x0FF0140D, 0))
