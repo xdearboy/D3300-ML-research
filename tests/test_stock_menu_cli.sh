@@ -77,3 +77,50 @@ Options | Monitor brightness: 4 (saved: 0)
 Options | Monitor brightness: 5 (saved: 0)
 Options | Monitor brightness: 5 (saved: 0)
 Items | Setup > Monitor brightness'
+
+check 'iererrxq' 'top INFO toggles; rear i and OK do not toggle it' 'Shooting | brightness 0
+INFO | ISO 100
+Shooting | brightness 0
+INFO | ISO 100
+Shooting | brightness 0'
+
+check 'ridswesseiirq' 'rear i opens quick settings; OK commits ISO' 'Shooting | brightness 0
+INFO | ISO 100
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 200 (saved: 100)
+ISO options | 400 (saved: 100)
+Quick settings | > ISO sensitivity: 400
+INFO | ISO 400
+Quick settings | > ISO sensitivity: 400'
+
+check 'riesxriesaeiwq' 'half-press and left discard; ISO clamps at 100' 'Shooting | brightness 0
+INFO | ISO 100
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 200 (saved: 100)
+Shooting | brightness 0
+INFO | ISO 100
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 200 (saved: 100)
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 100 (saved: 100)'
+
+check 'rmirxq' 'MENU from INFO; info controls do not enter settings from menu' 'Shooting | brightness 0
+INFO | ISO 100
+Items | Shooting > Image quality
+Shooting | brightness 0'
+
+check 'riesssssmeirq' 'ISO clamps at 1600; MENU drops pending change' 'Shooting | brightness 0
+INFO | ISO 100
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 200 (saved: 100)
+ISO options | 400 (saved: 100)
+ISO options | 800 (saved: 100)
+ISO options | 1600 (saved: 100)
+ISO options | 1600 (saved: 100)
+Shooting | brightness 0
+INFO | ISO 100'
