@@ -1,0 +1,74 @@
+{
+  "releases": {
+    "C 1.01": {
+      "input_filename": "D3300_0101.bin",
+      "input_bytes": 24641548,
+      "input_sha256": "ee3ed7b44a9d5f764719dca5bb3238ee4e037a0cdee584d322f2d4295654a295",
+      "upstream_patchcontrol_md5": "24361a3d4466ae01b84ab62100973ef8",
+      "entries": [
+        {
+          "name": "a860_010101.bin",
+          "length": 786434,
+          "sha256": "686b727ecc0ec7296772f3cdb0cee48086c60836ea2073e9f6e17e755c36c807"
+        },
+        {
+          "name": "b860_101a.bin",
+          "length": 23854986,
+          "sha256": "f1007011d53f9679d8447ddc5d02c2b8ddc42b6a342c75427b15ead39d3d0149"
+        }
+      ]
+    },
+    "C 1.02": {
+      "input_filename": "D3300_0102.bin",
+      "input_bytes": 24641548,
+      "input_sha256": "0484d43a471c64c2adcb0016868fcd937183e4f0b61ec964f6f23a62ad50152a",
+      "upstream_patchcontrol_md5": "e0d3977af7baacb4c9554bb4dbe17202",
+      "entries": [
+        {
+          "name": "a860_010101.bin",
+          "length": 786434,
+          "sha256": "686b727ecc0ec7296772f3cdb0cee48086c60836ea2073e9f6e17e755c36c807"
+        },
+        {
+          "name": "b860_102.bin",
+          "length": 23854986,
+          "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+        }
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "role": "A",
+      "identical_bytes": true,
+      "same_size": true,
+      "different_aligned_bytes": 0
+    },
+    {
+      "role": "B",
+      "identical_bytes": false,
+      "same_size": true,
+      "different_aligned_bytes": 758754
+    }
+  ],
+  "stock_version_signatures": [
+    {
+      "role": "setup_version_display",
+      "window_bytes": 48,
+      "same_offset_equal": true,
+      "exact_occurrences_in_old_b": 1
+    },
+    {
+      "role": "camera_version_object",
+      "window_bytes": 48,
+      "same_offset_equal": true,
+      "exact_occurrences_in_old_b": 1
+    },
+    {
+      "role": "version_bytes_consumer",
+      "window_bytes": 48,
+      "same_offset_equal": true,
+      "exact_occurrences_in_old_b": 1
+    }
+  ]
+}
