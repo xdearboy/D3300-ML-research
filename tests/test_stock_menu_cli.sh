@@ -115,7 +115,7 @@ INFO | ISO 100, EV 0.0
 Items | Shooting > Image quality
 Shooting | brightness 0'
 
-check 'riesssssmeirq' 'ISO clamps at 1600; MENU drops pending change' 'Shooting | brightness 0
+check 'riesssssmsmxriq' 'ISO clamps at 1600; MENU opens without saving the draft' 'Shooting | brightness 0
 INFO | ISO 100, EV 0.0
 Quick settings | > ISO sensitivity: 100
 ISO options | 100 (saved: 100)
@@ -124,8 +124,11 @@ ISO options | 400 (saved: 100)
 ISO options | 800 (saved: 100)
 ISO options | 1600 (saved: 100)
 ISO options | 1600 (saved: 100)
+Items | Shooting > Image quality
+Items | Shooting > Image size
 Shooting | brightness 0
-INFO | ISO 100, EV 0.0'
+INFO | ISO 100, EV 0.0
+Quick settings | > ISO sensitivity: 100'
 
 check 'riseweweseiq' 'select exposure compensation, then set ISO independently' 'Shooting | brightness 0
 INFO | ISO 100, EV 0.0
@@ -161,3 +164,19 @@ ISO options | 100 (saved: 100)
 ISO options | 200 (saved: 100)
 Quick settings | > ISO sensitivity: 100
 INFO | ISO 100, EV 0.0'
+
+check 'rismasddwxrieiq' 'MENU opens from quick settings; half-press cancels and preserves quick focus' 'Shooting | brightness 0
+INFO | ISO 100, EV 0.0
+Quick settings | > ISO sensitivity: 100
+Quick settings | > Exposure compensation: 0.0
+Items | Shooting > Image quality
+Tabs | Shooting
+Tabs | Setup
+Items | Setup > Monitor brightness
+Options | Monitor brightness: 0 (saved: 0)
+Options | Monitor brightness: 1 (saved: 0)
+Shooting | brightness 0
+INFO | ISO 100, EV 0.0
+Quick settings | > Exposure compensation: 0.0
+Exposure compensation options | 0.0 (saved: 0.0)
+Quick settings | > Exposure compensation: 0.0'

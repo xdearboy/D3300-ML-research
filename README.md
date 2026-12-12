@@ -61,7 +61,9 @@ settings; on the INFO screen, `i` (rear i) opens Quick settings. Use `w/s`
 to select ISO sensitivity or Exposure compensation, then `e` to open its
 options. In options, `w/s` change the preview value, `e` saves it, and `i`
 or `a` goes back without saving. `x` simulates a shutter half-press and
-drops any unconfirmed edit. From a fresh start, try `r i s e s e i` to
+drops any unconfirmed edit. In this preview, `m` opens the regular menu
+from Quick settings or its options without saving a draft. From a fresh
+start, try `r i s e s e i` to
 set +0.3 EV without touching ISO. These are local demo settings and
 terminal bindings, not camera events or a Live View implementation.
 See the [Nikon D3300 User's Manual, pp. 8–10](https://download.nikonimglib.com/archive2/6vPLA00z1MH502OwUWK14lIo8m81/D3300_SG%28En%2902.pdf#page=26)

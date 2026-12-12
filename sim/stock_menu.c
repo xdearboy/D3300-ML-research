@@ -49,7 +49,8 @@ static int bounded(int value, int min, int max) {
 
 static bool apply(struct Menu *m, int key) {
     if (key == 'm' || key == 'x') {
-        if (key == 'm' && (m->pane == SHOOTING || m->pane == INFO_DISPLAY)) {
+        if (key == 'm' && (m->pane == SHOOTING || m->pane == INFO_DISPLAY ||
+                           m->pane == QUICK_SETTINGS || m->pane == QUICK_OPTIONS)) {
             m->pane = items[m->tab][0] ? ITEMS : TABS;
         } else if (m->pane != SHOOTING) {
             m->pane = SHOOTING;
