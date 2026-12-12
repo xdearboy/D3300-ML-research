@@ -46,6 +46,16 @@ make clean && make test
 make test-host-ui
 ```
 
+To try the separate stock-style menu preview (no firmware files or camera
+connection), run `make run-stock-menu`. Press `m a s d` to open the menu,
+move to its tabs, select Setup, and enter its item list. A second `d` opens
+Monitor brightness; `w/s` change the preview value, `e` confirms it and
+`x` simulates a shutter half-press. Input may require Enter in a standard
+terminal. Brightness exists only in this process. Other displayed items
+are navigation examples, not implemented settings. The existing project
+simulator and its key bindings are unchanged.
+
+
 Это семь тестовых программ: клавиши, меню, рендеринг, экран информации, оверлеи и тестовые файлы Picture Control. Цель не собирает полный симулятор, не читает образы прошивки и не подключается к камере. Результат не подтверждает физические коды кнопок, обмен A↔B или импорт профилей на D3300.
 
 Для проверки инструкций обоих компонентов укажите пути к локальным декодированным файлам.
