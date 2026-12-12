@@ -106,3 +106,37 @@ class VersionObjects(unittest.TestCase):
         self.assertEqual(bl(d, 0x901698D8), 0x90169866)
         check(d, 0x901698DC, bytes.fromhex("38b1 0094 0123 3a46 3146 2846"))
         self.assertEqual(bl(d, 0x901698E8), 0x9016976C)
+
+    def test_six_raw_bytes_are_saved_separately(self):
+        d = self.data
+
+        def literal(pc):
+            op = int.from_bytes(at(d, pc, 2), "little")
+            self.assertEqual(op & 0xF800, 0x4800)
+            return word(d, ((pc + 4) & ~3) + 4 * (op & 255))
+
+        self.assertEqual(literal(0x9003267C), 0x1035C914)
+        self.assertEqual(bl(d, 0x9003267E), 0x9004074C)
+        self.assertEqual(literal(0x90040758), 0x91542D00)
+        check(d, 0x9004075A, bytes.fromhex("0026 07f5b86c 07f5db61 c0f824c0 01f12c02 0760"))
+        self.assertEqual(literal(0x90032692), 0x1035C914)
+        check(d, 0x9003269A, bytes.fromhex("6168 01b1 2431"))
+        self.assertEqual(bl(d, 0x900326A0), 0x9012B804)
+        self.assertEqual(literal(0x9012B7CA), 0x101274C4)
+        self.assertEqual(literal(0x9012B7F8), 0x101274C4)
+        check(d, 0x9012B7FA, bytes.fromhex("0830 2060 10bd 0068 7047 0160 7047"))
+        for pc, dest in [(0x900FD50E, 0x9012B7C8), (0x900FD512, 0x9012B800),
+                         (0x900FD520, 0x9013B9D8)]:
+            self.assertEqual(bl(d, pc), dest)
+        check(d, 0x900FD516, bytes.fromhex("c4f8500c 20b1 0146 4046"))
+        self.assertEqual(literal(0x9013B9D8) - 0x30, 0x10491128)
+        check(d, 0x9013B9DA, bytes.fromhex("3038 c162"))  # +0x2C
+        receiver_table = 0x91542D00 + 0x5C0
+        self.assertEqual(word(d, receiver_table - 8), 0xFFFFFFDC)  # -0x24
+        self.assertEqual(word(d, receiver_table + 0x48), 0x90045BA5)
+        check(d, word(d, word(d, receiver_table - 4) + 4), b"27CSTGCInformationManagerImpl\0")
+        check(d, 0x90045BA4, bytes.fromhex("2438 3de7"))
+        check(d, 0x90045A2A, bytes.fromhex("0868 0025 4ff07047 fc28 00d8 0546"))
+        check(d, 0x90045A38, bytes.fromhex("102a 04f58056 73d2 dfe802f0"))
+        self.assertEqual(0x90045A44 + 2 * at(d, 0x90045A44 + 0xB, 1)[0], 0x90045B2A)
+        check(d, 0x90045B2A, bytes.fromhex("41f23800 091d 2a46 2044 2ef2e8ef 7563 31e0"))
