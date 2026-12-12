@@ -7,7 +7,7 @@ CORE_HEADERS = core/dml.h core/dml_menu.h core/dml_nikon_adapter.h core/dml_niko
 
 .PHONY: all run test audit-fast clean
 all: build/d3300_sim
-build/d3300_sim: $(CORE_SOURCES) $(CORE_HEADERS) sim/main.c
+build/d3300_sim: $(CORE_SOURCES) $(CORE_HEADERS) sim/main.c sim/keyboard.h
 	mkdir -p build
 	$(CC) $(CFLAGS) $(CORE_SOURCES) sim/main.c $(LDFLAGS) -o $@
 build/test_menu: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_menu.c
@@ -57,7 +57,10 @@ build/test_nikon_menu_contract: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_nikon
 	$(CC) $(CFLAGS) $(CORE_SOURCES) tests/test_nikon_menu_contract.c $(LDFLAGS) -o $@
 run: all
 	./build/d3300_sim
-test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_tkernel build/test_payload build/test_info_screen build/test_camera_status_hw build/test_menu_screen build/test_fuji_film_sim build/test_photo_assist build/test_mvp_pipeline build/test_mvp_scenario build/test_relay_snapshot build/test_ui_logical_event build/test_nikon_menu_contract
+build/test_sim_keyboard: tests/test_sim_keyboard.c sim/keyboard.h
+	mkdir -p build
+	$(CC) $(CFLAGS) tests/test_sim_keyboard.c -o $@
+test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_tkernel build/test_payload build/test_info_screen build/test_camera_status_hw build/test_menu_screen build/test_fuji_film_sim build/test_photo_assist build/test_mvp_pipeline build/test_mvp_scenario build/test_relay_snapshot build/test_ui_logical_event build/test_nikon_menu_contract build/test_sim_keyboard
 	./build/d3300_sim
 	./build/test_menu
 	./build/test_adapter
@@ -74,6 +77,7 @@ test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_t
 	./build/test_relay_snapshot
 	./build/test_ui_logical_event
 	./build/test_nikon_menu_contract
+	./build/test_sim_keyboard
 	python3 -m unittest discover -s tests -v
 audit-fast: build/d3300_sim
 	@test -n "$(D3300_FIRMWARE)" || (echo "D3300_FIRMWARE=/path/to/b860_102.bin is required" >&2; exit 2)

@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include "keyboard.h"
 #include "../core/dml.h"
 #include "../core/dml_menu.h"
 #include "../core/dml_nikon_adapter.h"
@@ -303,7 +304,8 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
         render_display(menu);
         return;
     }
-    if (key == 'a') {
+    const DmlSimHorizontalKey horizontal = dml_sim_horizontal_key(key, menu && menu->visible);
+    if (horizontal == DML_SIM_KEY_NEXT_FOCUS) {
         g_hw_raw.active_focus_point = (g_hw_raw.active_focus_point + 1) % 11;
         dml_camera_status_read_hw(&g_camera_status, &g_hw_raw);
         printf("[hw status] Active Focus Point: %u/10\n", g_camera_status.active_focus_point);
@@ -312,14 +314,14 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
     }
 
     if (menu && menu->visible) {
-        if (key == 'a' || key == 'h' || key == '<') {
+        if (horizontal == DML_SIM_KEY_PREV_TAB) {
             DmlNikonButtonRecord rec = {.code = DML_NIKON_BTN_CODE_LEFT_CANDIDATE, .value_1 = 1};
             relay_button(rec.code, millis);
             render_display(menu);
             print_terminal_menu(menu);
             return;
         }
-        if (key == 'd' || key == 'l' || key == '>') {
+        if (horizontal == DML_SIM_KEY_NEXT_TAB) {
             DmlNikonButtonRecord rec = {.code = DML_NIKON_BTN_CODE_RIGHT_CANDIDATE, .value_1 = 1};
             relay_button(rec.code, millis);
             render_display(menu);
@@ -348,8 +350,6 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
         case 'w': record.code = DML_NIKON_BTN_CODE_UP_CANDIDATE; record.value_1 = 1; break;
         case 's': record.code = DML_NIKON_BTN_CODE_DOWN_CANDIDATE; record.value_1 = 1; break;
         case 'e':
-        case '\n':
-        case '\r':
             record.code = DML_NIKON_BTN_CODE_OK_CANDIDATE; record.value_1 = 1; break;
         default:  record.code = (uint16_t)key; record.value_1 = 1; break;
     }
@@ -372,7 +372,7 @@ static void handle_key(DmlRuntime *runtime, DmlMenu *menu, uint32_t millis, int 
 static void interactive_run(DmlRuntime *runtime, DmlMenu *menu) {
     uint32_t millis = 0;
     int key;
-    puts("m menu, H hold menu, i info, w/s nav, a/d tabs, e select, [/] shutter, -/= aperture, ,/. iso, f flash, b battery, t tick, p screenshot, q quit");
+    puts("m menu, H hold menu, i info, w/s nav, a/d tabs, a focus outside menu, e select, [/] shutter speed, -/= aperture, ,/. iso, f flash, b battery, t tick, p screenshot, q quit");
     while ((key = getchar()) != EOF && key != 'q') {
         if (key == 't') {
             millis += 500;
