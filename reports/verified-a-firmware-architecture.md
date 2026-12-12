@@ -76,8 +76,9 @@ The proposed code/data split at offset `0x10000` fails a direct call check.
 
 GNU objdump tags compact targets with bit 0. The instruction bytes begin
 at the even address `0xBFC11208`. The exchange call, comparisons, shared
-store and compact return support MIPS16 decoding. The store's destination
-is unresolved. Further MIPS32 epilogues restore registers and end with
+store and compact return support MIPS16 decoding. The [TX interpretation of the destination](a-compact-selector.md)
+resolves the literal conditionally. The generic MIPS16 decoder differs at
+`0xBFC11232`. Further MIPS32 epilogues restore registers and end with
 `jr ra` and a stack adjustment in the delay slot at offsets
 `0x15628` (+16) and `0x61B18` (+88). No uniform ISA or data classification
 is justified across this region. Neither CPU model nor ownership of power,
