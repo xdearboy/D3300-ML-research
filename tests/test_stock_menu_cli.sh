@@ -79,28 +79,30 @@ Options | Monitor brightness: 5 (saved: 0)
 Items | Setup > Monitor brightness'
 
 check 'iererrxq' 'top INFO toggles; rear i and OK do not toggle it' 'Shooting | brightness 0
-INFO | ISO 100
+INFO | ISO 100, EV 0.0
 Shooting | brightness 0
-INFO | ISO 100
+INFO | ISO 100, EV 0.0
 Shooting | brightness 0'
 
 check 'ridswesseiirq' 'rear i opens quick settings; OK commits ISO' 'Shooting | brightness 0
-INFO | ISO 100
+INFO | ISO 100, EV 0.0
+Quick settings | > ISO sensitivity: 100
+Quick settings | > Exposure compensation: 0.0
 Quick settings | > ISO sensitivity: 100
 ISO options | 100 (saved: 100)
 ISO options | 200 (saved: 100)
 ISO options | 400 (saved: 100)
 Quick settings | > ISO sensitivity: 400
-INFO | ISO 400
+INFO | ISO 400, EV 0.0
 Quick settings | > ISO sensitivity: 400'
 
-check 'riesxriesaeiwq' 'half-press and left discard; ISO clamps at 100' 'Shooting | brightness 0
-INFO | ISO 100
+check 'riesxriesaewq' 'half-press and left discard; ISO clamps at 100' 'Shooting | brightness 0
+INFO | ISO 100, EV 0.0
 Quick settings | > ISO sensitivity: 100
 ISO options | 100 (saved: 100)
 ISO options | 200 (saved: 100)
 Shooting | brightness 0
-INFO | ISO 100
+INFO | ISO 100, EV 0.0
 Quick settings | > ISO sensitivity: 100
 ISO options | 100 (saved: 100)
 ISO options | 200 (saved: 100)
@@ -109,12 +111,12 @@ ISO options | 100 (saved: 100)
 ISO options | 100 (saved: 100)'
 
 check 'rmirxq' 'MENU from INFO; info controls do not enter settings from menu' 'Shooting | brightness 0
-INFO | ISO 100
+INFO | ISO 100, EV 0.0
 Items | Shooting > Image quality
 Shooting | brightness 0'
 
 check 'riesssssmeirq' 'ISO clamps at 1600; MENU drops pending change' 'Shooting | brightness 0
-INFO | ISO 100
+INFO | ISO 100, EV 0.0
 Quick settings | > ISO sensitivity: 100
 ISO options | 100 (saved: 100)
 ISO options | 200 (saved: 100)
@@ -123,4 +125,39 @@ ISO options | 800 (saved: 100)
 ISO options | 1600 (saved: 100)
 ISO options | 1600 (saved: 100)
 Shooting | brightness 0
-INFO | ISO 100'
+INFO | ISO 100, EV 0.0'
+
+check 'riseweweseiq' 'select exposure compensation, then set ISO independently' 'Shooting | brightness 0
+INFO | ISO 100, EV 0.0
+Quick settings | > ISO sensitivity: 100
+Quick settings | > Exposure compensation: 0.0
+Exposure compensation options | 0.0 (saved: 0.0)
+Exposure compensation options | -0.3 (saved: 0.0)
+Quick settings | > Exposure compensation: -0.3
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 200 (saved: 100)
+Quick settings | > ISO sensitivity: 200
+INFO | ISO 200, EV -0.3'
+
+check 'risesiewxriiq' 'rear i and half-press discard pending exposure compensation' 'Shooting | brightness 0
+INFO | ISO 100, EV 0.0
+Quick settings | > ISO sensitivity: 100
+Quick settings | > Exposure compensation: 0.0
+Exposure compensation options | 0.0 (saved: 0.0)
+Exposure compensation options | +0.3 (saved: 0.0)
+Quick settings | > Exposure compensation: 0.0
+Exposure compensation options | 0.0 (saved: 0.0)
+Exposure compensation options | -0.3 (saved: 0.0)
+Shooting | brightness 0
+INFO | ISO 100, EV 0.0
+Quick settings | > Exposure compensation: 0.0
+INFO | ISO 100, EV 0.0'
+
+check 'riesiiq' 'rear i backs out of ISO without saving it' 'Shooting | brightness 0
+INFO | ISO 100, EV 0.0
+Quick settings | > ISO sensitivity: 100
+ISO options | 100 (saved: 100)
+ISO options | 200 (saved: 100)
+Quick settings | > ISO sensitivity: 100
+INFO | ISO 100, EV 0.0'

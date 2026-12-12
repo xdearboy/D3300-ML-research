@@ -57,12 +57,15 @@ are navigation examples, not implemented settings. The existing project
 simulator and its key bindings are unchanged.
 
 For viewfinder-style information, `r` (top INFO) shows or hides current
-settings; on the INFO screen, `i` (rear i) opens Quick settings. Try
-`r i e s e i` to change the example ISO from 100 to 200 and see the saved
-value on the INFO screen. In ISO options, `a` or shutter half-press cancels
-the edit, and `e` confirms it. These are terminal bindings and local demo
-values, not camera events or a Live View implementation. See the [Nikon
-D3300 User's Manual, pp. 8–10](https://download.nikonimglib.com/archive2/6vPLA00z1MH502OwUWK14lIo8m81/D3300_SG%28En%2902.pdf#page=26).
+settings; on the INFO screen, `i` (rear i) opens Quick settings. Use `w/s`
+to select ISO sensitivity or Exposure compensation, then `e` to open its
+options. In options, `w/s` change the preview value, `e` saves it, and `i`
+or `a` goes back without saving. `x` simulates a shutter half-press and
+drops any unconfirmed edit. From a fresh start, try `r i s e s e i` to
+set +0.3 EV without touching ISO. These are local demo settings and
+terminal bindings, not camera events or a Live View implementation.
+See the [Nikon D3300 User's Manual, pp. 8–10](https://download.nikonimglib.com/archive2/6vPLA00z1MH502OwUWK14lIo8m81/D3300_SG%28En%2902.pdf#page=26)
+and [Exposure Compensation, p. 74](https://download.nikonimglib.com/archive2/6vPLA00z1MH502OwUWK14lIo8m81/D3300_SG%28En%2902.pdf#page=92).
 
 
 Это семь тестовых программ: клавиши, меню, рендеринг, экран информации, оверлеи и тестовые файлы Picture Control. Цель не собирает полный симулятор, не читает образы прошивки и не подключается к камере. Результат не подтверждает физические коды кнопок, обмен A↔B или импорт профилей на D3300.

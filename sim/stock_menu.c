@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-enum Pane { SHOOTING, INFO_DISPLAY, QUICK_SETTINGS, ISO_OPTIONS, TABS, ITEMS, OPTIONS };
+enum Pane { SHOOTING, INFO_DISPLAY, QUICK_SETTINGS, QUICK_OPTIONS, TABS, ITEMS, OPTIONS };
 enum Tab { PLAYBACK, SHOOTING_MENU, SETUP, RETOUCH, RECENT, TAB_COUNT };
 
 static const char *const tabs[TAB_COUNT] = {
@@ -16,7 +16,21 @@ static const char *const items[TAB_COUNT][2] = {
     {NULL, NULL},
 };
 
-static const int iso_values[] = {100, 200, 400, 800, 1600};
+enum QuickItem { QUICK_ISO, QUICK_EV, QUICK_COUNT };
+
+static const char *const iso_values[] = {"100", "200", "400", "800", "1600"};
+static const char *const ev_values[] = {"-1.0", "-0.7", "-0.3", "0.0", "+0.3", "+0.7", "+1.0"};
+enum { EV_ZERO = 3 };
+
+static const struct {
+    const char *label;
+    const char *options;
+    const char *const *values;
+    int count;
+} quick_items[QUICK_COUNT] = {
+    [QUICK_ISO] = {"ISO sensitivity", "ISO options", iso_values, sizeof iso_values / sizeof *iso_values},
+    [QUICK_EV] = {"Exposure compensation", "Exposure compensation options", ev_values, sizeof ev_values / sizeof *ev_values},
+};
 
 struct Menu {
     enum Pane pane;
@@ -24,8 +38,9 @@ struct Menu {
     int item;
     int brightness;
     int pending;
-    int iso;
-    int pending_iso;
+    enum QuickItem quick_item;
+    int quick_values[QUICK_COUNT];
+    int pending_quick;
 };
 
 static int bounded(int value, int min, int max) {
@@ -39,7 +54,6 @@ static bool apply(struct Menu *m, int key) {
         } else if (m->pane != SHOOTING) {
             m->pane = SHOOTING;
             m->pending = m->brightness;
-            m->pending_iso = m->iso;
         } else {
             return false;
         }
@@ -62,21 +76,25 @@ static bool apply(struct Menu *m, int key) {
             }
             return true;
         case QUICK_SETTINGS:
-            if (key == 'e') {
-                m->pending_iso = m->iso;
-                m->pane = ISO_OPTIONS;
+            if (delta) {
+                int next = bounded((int)m->quick_item + delta, 0, QUICK_COUNT - 1);
+                if (next == (int)m->quick_item) return false;
+                m->quick_item = (enum QuickItem)next;
+            } else if (key == 'e') {
+                m->pending_quick = m->quick_values[m->quick_item];
+                m->pane = QUICK_OPTIONS;
             } else if (key == 'i') {
                 m->pane = INFO_DISPLAY;
             } else {
                 return false;
             }
             return true;
-        case ISO_OPTIONS:
+        case QUICK_OPTIONS:
             if (delta) {
-                int last = sizeof iso_values / sizeof iso_values[0] - 1;
-                m->pending_iso = bounded(m->pending_iso + delta, 0, last);
-            } else if (key == 'e' || key == 'a') {
-                if (key == 'e') m->iso = m->pending_iso;
+                int last = quick_items[m->quick_item].count - 1;
+                m->pending_quick = bounded(m->pending_quick + delta, 0, last);
+            } else if (key == 'e' || key == 'a' || key == 'i') {
+                if (key == 'e') m->quick_values[m->quick_item] = m->pending_quick;
                 m->pane = QUICK_SETTINGS;
             } else {
                 return false;
@@ -123,18 +141,22 @@ static bool apply(struct Menu *m, int key) {
 }
 
 static void show(const struct Menu *m) {
+    enum QuickItem current = m->quick_item;
+    const char *value = quick_items[current].values[m->quick_values[current]];
     switch (m->pane) {
         case SHOOTING:
             printf("Shooting | brightness %d\n", m->brightness);
             break;
         case INFO_DISPLAY:
-            printf("INFO | ISO %d\n", iso_values[m->iso]);
+            printf("INFO | ISO %s, EV %s\n",
+                   iso_values[m->quick_values[QUICK_ISO]], ev_values[m->quick_values[QUICK_EV]]);
             break;
         case QUICK_SETTINGS:
-            printf("Quick settings | > ISO sensitivity: %d\n", iso_values[m->iso]);
+            printf("Quick settings | > %s: %s\n", quick_items[current].label, value);
             break;
-        case ISO_OPTIONS:
-            printf("ISO options | %d (saved: %d)\n", iso_values[m->pending_iso], iso_values[m->iso]);
+        case QUICK_OPTIONS:
+            printf("%s | %s (saved: %s)\n", quick_items[current].options,
+                   quick_items[current].values[m->pending_quick], value);
             break;
         case TABS:
             printf("Tabs | %s\n", tabs[m->tab]);
@@ -150,7 +172,11 @@ static void show(const struct Menu *m) {
 }
 
 int main(void) {
-    struct Menu menu = { .pane = SHOOTING, .tab = SHOOTING_MENU };
+    struct Menu menu = {
+        .pane = SHOOTING,
+        .tab = SHOOTING_MENU,
+        .quick_values = {[QUICK_EV] = EV_ZERO},
+    };
     puts("D3300 stock menu preview (host only; no firmware)");
     puts("m MENU, r top INFO, i rear i, a/d left/right, w/s up/down, e OK, x half-press, q quit");
     show(&menu);
