@@ -1,54 +1,29 @@
-# D3300 physical input evidence — boundary note
+# D3300 physical input evidence
 
-Date checked: 2026-11-25. This note supplements the static C 1.02 analysis;
-it is **not** firmware evidence and does not change any ROM-derived mapping.
+Checked against stock C 1.02 and publicly documented hardware on 2026-12-12.
+The firmware paths below identify candidate functions, not physical wiring.
 
-## Observed in public photographs
+## Independently observed
 
-1. The rear-cover photograph in the eBay listing below visibly shows distinct
-   physical controls labelled `MENU` (left column) and `OK` (centre of the
-   multi-selector). This is consistent with Nikon's official D3300 product
-   download page, which provides the camera's operating manuals.
-2. A separate listing photographs a flexible printed circuit (FPC), visibly
-   marked `CINDY089809`, with multiple exposed traces, contact pads and
-   connector fingers. The photograph alone establishes neither a net list nor
-   a pin numbering convention.
+- The [Nikon reference manual](https://download.nikonimglib.com/archive2/E7vrv00ZwHJt02sHgtZ15XIHOb30/D3300RM_%28En%2903.pdf) distinguishes MENU, OK, top INFO, and rear i (PDF pp. 21, 23). In ordinary Live View, top INFO cycles display overlays while rear i opens settings; available settings depend on the display mode (pp. 170–171).
+- The [Full Spectrum UK teardown photograph](https://fullspectrumuk.com/wp-content/uploads/2025/07/converting-nikon-D3300-to-astro-005.jpg) shows a Toshiba TMP19A44FEXBG on one photographed D3300. The [Toshiba datasheet, rev. 1.4, section 2.2](https://toshiba-semicon-storage.com/info/TMP19A44FEXBG_datasheet_ja_20130319.pdf?did=2462&prodName=TMP19A44FEXBG#page=17) lists the package ball coordinates below. They are neither Nikon net names nor ribbon connector pin numbers. Alternate KEY functions do not imply that Nikon uses a key matrix.
+- The [rear-cover photograph](https://i.ebayimg.com/images/g/DgYAAOSwCyZfzi9~/s-l1600.webp) and [separate FPC photograph](https://i.ebayimg.com/images/g/vksAAOSwjn9ZjXB8/s-l1600.jpg) show the flex and exposed traces, but not a continuous path from switch to package. The previously noted `CINDY089809` is a seller watermark, not a component identifier; it also appears on [unrelated sensor imagery](https://www.ebay.com/itm/253089802337).
+- The [Nikon US Self Service Repair catalogue](https://ssr.downloadcenter.nikonimglib.com/en_US/) and its public [category](https://ssr.downloadcenter.nikonimglib.com/en_US/0/product_data.xml) and [search](https://ssr.downloadcenter.nikonimglib.com/en_US/1/product_data.xml) indexes do not list D3300. This rules out that catalogue as a source on the check date, not the existence of a schematic elsewhere.
 
-Sources (retrieved 2026-11-25):
+## Candidates, not a physical keymap
 
-* Nikon's [D3300 download centre](https://downloadcenter.nikonimglib.com/en/products/21/D3300.html)
-  (official operating manuals and firmware distribution).
-* [Rear-cover photograph](https://www.ebay.com/itm/295974086230) and its
-  [full-resolution image](https://i.ebayimg.com/images/g/CwAAAOSwzNNkNhEl/s-l1200.jpg).
-* [Rear-button FPC listing](https://www.ebay.com/itm/405376585422) and its
-  [full-resolution image](https://i.ebayimg.com/images/g/vksAAOSwjn9ZjXB8/s-l1600.jpg).
+| Case | A GPIO / package ball | B raw event | Firmware behavior |
+| --- | --- | --- | --- |
+| MENU | PG3 / K15 | 0x05 | [Menu activation](b-menu-candidate-comparison.md) |
+| OK | PG0 / L14 | 0x15 | [Confirmation and focus-center behavior](a-b-confirm-discriminators.md) |
+| Top INFO | PG6 / J15 | 0x01 | [Display cycle](b-info-buttons.md) |
+| Rear i | PC0 / M1 | 0x0A | [Settings activation](b-info-buttons.md) |
+| Alternative considered for MENU | PE3 / C8 | 0x0B | [Different behavior in the same Info/Live View states](b-menu-candidate-comparison.md) |
 
-The marketplace photographs are secondary visual evidence, not Nikon circuit
-documentation. They are deliberately linked rather than copied into this
-repository.
-
-## Explicit non-conclusions
-
-The photographs do **not** establish any of the following:
-
-* an FPC connector pin to `MENU` or `OK` trace assignment;
-* a switch-matrix row/column topology or electrical polarity;
-* correspondence between either physical control and raw queue values `0x0B`
-  or `0x0C`;
-* correspondence between either physical control and GPIO pin 8 / the
-  type-2 path at `0x9011DDA8`;
-* a safe observation or injection point in the camera.
-
-Consequently, the ROM result remains the authoritative boundary: `0x0B ->
-0x1B` and `0x0C -> 0x01` are verified **logical** translations only. Mapping
-those logical IDs to the physical button legends requires one of: a legitimate
-schematic/net list, an unambiguous high-resolution two-sided traced FPC with
-connector pin numbering, or authorised live observation. None is introduced
-by this note.
-
-## Next safe evidence to seek
-
-Prefer a Nikon-published service document or a clearly identified replacement
-part drawing that labels both connector pins and switch nets. If no such
-document is public, keep the physical mapping unassigned; do not extrapolate
-it from button placement or trace proximity.
+Physical validation: **0/4** candidates confirmed or refuted. Stock footage can
+test whether a labelled button produces the expected screen behavior, not
+whether it reaches a particular ball. For electrical attribution, require
+revision-matched board documentation or an independent, already available
+correlated record that identifies both the switch and input. Preserve
+alternative sources when analyzing firmware routes; matching UI behavior alone
+does not exclude aliases.
