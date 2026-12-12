@@ -32,14 +32,15 @@ class SwitchMapCLI(unittest.TestCase):
                                  os.environ["D3300_FIRMWARE"]], check=True,
                                 capture_output=True, text=True)
         rows = list(csv.DictReader(io.StringIO(result.stdout)))
-        self.assertEqual(len(rows), 12)
+        self.assertEqual(len(rows), 13)
         pairs = {(row["packet_byte"], row["packet_bit"]):
                  (row["a_ram"], row["a_bit"], row["b_event"]) for row in rows}
-        self.assertEqual(len(pairs), 12)
+        self.assertEqual(len(pairs), 13)
         self.assertEqual(pairs["0", "7"], ("0xFFFF4862", "2", "0xC"))
         self.assertEqual(pairs["1", "6"], ("0xFFFF48C8", "4", "0x16"))
         self.assertEqual(pairs["1", "4"], ("0xFFFF48C8", "1", "0x17"))
-        self.assertEqual(pairs["1", "2"], ("0xFFFF48C8", "2", ""))
+        self.assertEqual(pairs["1", "2"], ("0xFFFF48C8", "2", "0x18"))
+        self.assertEqual(pairs["2", "6"], ("0xFFFF48C8", "5", "0x19"))
         self.assertEqual(pairs["9", "3"], ("0xFFFF48C8", "7", "0xB"))
 
 

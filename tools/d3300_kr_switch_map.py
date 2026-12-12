@@ -25,6 +25,8 @@ B_SITES = (
     (0, 0, 0x9019AB58, 0x9019AB72, 0x9019AD66),
     (1, 6, 0x9019AB80, 0x9019AB9A, 0x9019ABA0),
     (1, 4, 0x9019ABAC, 0x9019ABC6, 0x9019ABCC),
+    (1, 2, 0x9019ABD8, 0x9019AC04, 0x9019AD66),
+    (2, 6, 0x9019AC12, 0x9019AC2C, 0x9019AD66),
     (9, 3, 0x9019AF20, 0x9019AF3A, 0x9019AD66),
 )
 
@@ -65,6 +67,13 @@ def b_fields(data):
             branch, = struct.unpack("<H", at(data, 0x9019AB76, 2))
             if branch != 0xE0F5 or at(data, 0x9019AD64, 2) != bytes.fromhex("2046"):
                 raise ValueError("Unexpected shared event call path for byte 0 bit 0")
+        if (byte, bit) in ((1, 2), (2, 6)):
+            tail = arg + 4
+            bridge = branch_target(tail, struct.unpack("<H", at(data, tail, 2))[0])
+            if (bridge != call - 2
+                    or at(data, extract - 8, 8) != bytes.fromhex("daf80010 d8f80020")
+                    or at(data, arg + 2, 2) != bytes.fromhex("6a46")):
+                raise ValueError(f"Unexpected shared event path at {arg:#x}")
         if (byte, bit) == (9, 3):
             base = 0x9019AA08
             trampoline = base + 2 * at(data, base + byte, 1)[0]
@@ -89,8 +98,8 @@ def rows(a, b):
         raise ValueError("Unexpected base address for A byte 9 source")
     primary = range(0xBFC3A1AC, 0xBFC3A204, 8)
     pairs = [(pc, tx_pair(a_at(a, pc, 8), {0x65DC: src, 0x65DB: alt})) for pc in primary]
-    pc = 0xBFC3A3DA
-    pairs.append((pc, tx_pair(a_at(a, pc, 8), {0x65DB: alt + 4})))
+    for pc, register in ((0xBFC3A236, 0x65DA), (0xBFC3A3DA, 0x65DB)):
+        pairs.append((pc, tx_pair(a_at(a, pc, 8), {register: alt + 4})))
     for pc, (address, src_bit, byte, bit) in pairs:
         if (byte, bit) in seen or byte >= size:
             raise ValueError(f"Unexpected bit destination at {pc:#x}")
