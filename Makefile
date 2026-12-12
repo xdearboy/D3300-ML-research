@@ -80,6 +80,8 @@ audit-fast: build/d3300_sim
 	PYTHONPATH=tools python3 tools/d3300_fast_audit.py "$(D3300_FIRMWARE)"
 	D3300_FIRMWARE="$(D3300_FIRMWARE)" python3 -m unittest -q tests.test_input_chain tests.test_registration_callsites tests.test_persistent_dispatcher tests.test_b_routes tests.test_menu_routes \
 		tests.test_menu_factory tests.test_menu_render_path tests.test_gui_message_paths tests.test_menu_trace_cli \
-		$(if $(D3300_A_FIRMWARE),tests.test_a_architecture) $(if $(D3300_ZWORD),tests.test_ui_elf)
+		tests.test_b_input_source tests.test_b_status_transport tests.test_b_versions \
+		$(if $(D3300_A_FIRMWARE),tests.test_a_architecture tests.test_a_startup tests.test_a_compact_selector) \
+		$(if $(D3300_ZWORD),tests.test_ui_elf)
 clean:
 	rm -rf build
