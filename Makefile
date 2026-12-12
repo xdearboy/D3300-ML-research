@@ -5,7 +5,7 @@ LDFLAGS ?= -lm
 CORE_SOURCES = core/dml.c core/dml_menu.c core/dml_nikon_adapter.c core/dml_nikon_menu_contract.c core/dml_nikon_relay_snapshot.c core/dml_ui_logical_event.c core/dml_draw_buffer.c core/dml_fonts_data.c core/dml_tkernel.c core/dml_camera_status.c core/dml_camera_status_hw.c core/dml_info_screen.c core/dml_menu_screen.c payload/dml_payload.c modules/intervalometer.c modules/fuji_film_sim.c modules/photo_assist.c
 CORE_HEADERS = core/dml.h core/dml_menu.h core/dml_nikon_adapter.h core/dml_nikon_menu_contract.h core/dml_nikon_relay_snapshot.h core/dml_ui_logical_event.h core/dml_draw_buffer.h core/dml_fonts_data.h core/dml_tkernel.h core/dml_camera_status.h core/dml_camera_status_hw.h core/dml_info_screen.h core/dml_menu_screen.h payload/dml_payload.h modules/intervalometer.h modules/fuji_film_sim.h modules/photo_assist.h
 
-.PHONY: all run run-stock-menu test test-host-ui test-stock-menu audit-fast clean
+.PHONY: all run run-stock-menu demo-film-curve test test-host-ui test-stock-menu audit-fast clean
 all: build/d3300_sim
 build/d3300_sim: $(CORE_SOURCES) $(CORE_HEADERS) sim/main.c sim/keyboard.h
 	mkdir -p build
@@ -64,6 +64,15 @@ build/d3300_stock_menu: sim/stock_menu.c
 
 run-stock-menu: build/d3300_stock_menu
 	./build/d3300_stock_menu
+
+demo-film-curve: build/classic-chrome-curve.svg
+
+build/d3300_film_curve_demo: sim/film_curve_demo.c modules/fuji_film_sim.c modules/fuji_film_sim.h
+	mkdir -p build
+	$(CC) $(CFLAGS) sim/film_curve_demo.c modules/fuji_film_sim.c $(LDFLAGS) -o $@
+
+build/classic-chrome-curve.svg: build/d3300_film_curve_demo
+	./$< > $@.tmp && mv $@.tmp $@
 
 test-stock-menu: build/d3300_stock_menu
 	sh tests/test_stock_menu_cli.sh ./build/d3300_stock_menu

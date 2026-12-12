@@ -111,6 +111,11 @@ python3 tools/d3300_menu_factory.py "$D3300_FIRMWARE" --id 8
 python3 tools/d3300_menu_factory.py "$D3300_FIRMWARE" --find PicCtrl
 ```
 
+Посмотреть кривую Classic Chrome отдельно от симулятора можно командой
+`make demo-film-curve`. Откройте `build/classic-chrome-curve.svg` в браузере:
+сверху линейная шкала серого, снизу та же шкала после LUT проекта. Это
+синтетическая проверка яркости, не цветовой профиль камеры и не её вывод.
+
 Экспорт Picture Control предназначен только для записи в тестовый каталог:
 
 ```bash
