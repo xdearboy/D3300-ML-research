@@ -10,7 +10,7 @@ Initialization code at `0x9013BDF8` loads the literal at `0x9013BED4`, which is 
 
 ## Snapshot ring
 
-Constructor `0x9019CC64` clears object fields `+0x2B0`, `+0x2B4` and `+0x2B8`, installs the vtable and initializes an embedded synchronization object at `+0x2BC`.
+Constructor `0x9019CC64` clears object fields `+0x2B0`, `+0x2B4` and `+0x2B8`, installs the vtable and installs the embedded group vtable at `+0x2BC`. It clears `+0x2C0` and `+0x2C4` relative to the original object. The [registration routine](b-status-transport.md) subsequently supplies the CINFOManager pointer at `+0x2C0` on the observed path.
 
 Vtable method `0x9019CCBA` builds a ring:
 
