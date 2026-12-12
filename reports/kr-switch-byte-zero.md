@@ -62,3 +62,5 @@
 Проверка по обоим локальным stock-образам:
 `python3 -m unittest -q tests.test_kr_switch_byte_zero` с переменными
 `D3300_A_FIRMWARE` и `D3300_FIRMWARE`. Ничего не выполняется на камере.
+
+[Инструменты TX19A и выгрузка карты в CSV](tx19-toolkit.md).
