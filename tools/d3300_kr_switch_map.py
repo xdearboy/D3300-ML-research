@@ -9,7 +9,7 @@ import struct
 import sys
 
 from d3300_menu_factory import bl
-from d3300_menu_routes import at
+from d3300_menu_routes import at, branch_target
 
 
 A_BASE = 0xBFC00000
@@ -25,6 +25,7 @@ B_SITES = (
     (0, 0, 0x9019AB58, 0x9019AB72, 0x9019AD66),
     (1, 6, 0x9019AB80, 0x9019AB9A, 0x9019ABA0),
     (1, 4, 0x9019ABAC, 0x9019ABC6, 0x9019ABCC),
+    (9, 3, 0x9019AF20, 0x9019AF3A, 0x9019AD66),
 )
 
 
@@ -55,7 +56,7 @@ def b_fields(data):
         for addr in (extract, extract+4):
             first, second = struct.unpack("<2H", at(data, addr, 4))
             lsb = ((second >> 12) & 7) * 4 + ((second >> 6) & 3)
-            if first & 0xFFF0 != 0xF3C0 or second & 31 or lsb != byte * 8 + bit:
+            if first & 0xFFF0 != 0xF3C0 or second & 31 or lsb != (byte % 4) * 8 + bit:
                 raise ValueError(f"Unexpected Thumb UBFX at {addr:#x}")
         movs, = struct.unpack("<H", at(data, arg, 2))
         if movs >> 8 != 0x21 or bl(data, call) != 0x9019A98A:
@@ -64,6 +65,14 @@ def b_fields(data):
             branch, = struct.unpack("<H", at(data, 0x9019AB76, 2))
             if branch != 0xE0F5 or at(data, 0x9019AD64, 2) != bytes.fromhex("2046"):
                 raise ValueError("Unexpected shared event call path for byte 0 bit 0")
+        if (byte, bit) == (9, 3):
+            base = 0x9019AA08
+            trampoline = base + 2 * at(data, base + byte, 1)[0]
+            target = branch_target(trampoline, struct.unpack("<H", at(data, trampoline, 2))[0])
+            tail = branch_target(0x9019AF3E, struct.unpack("<H", at(data, 0x9019AF3E, 2))[0])
+            if (target != extract - 8 or tail != call - 2
+                    or at(data, target, 8) != bytes.fromhex("daf80810 d8f80820")):
+                raise ValueError("Unexpected branch path for byte 9 bit 3")
         yield (byte, bit), (movs & 255, call)
 
 
@@ -76,8 +85,13 @@ def rows(a, b):
         raise ValueError("Unexpected A transmit descriptor for Kr 0x11")
     events = dict(b_fields(b))
     seen = set()
-    for pc in range(0xBFC3A1AC, 0xBFC3A204, 8):
-        address, src_bit, byte, bit = tx_pair(a_at(a, pc, 8), {0x65DC: src, 0x65DB: alt})
+    if a_at(a, 0xBFC3A206, 6) != bytes.fromhex("6759 4a04 65ea"):
+        raise ValueError("Unexpected base address for A byte 9 source")
+    primary = range(0xBFC3A1AC, 0xBFC3A204, 8)
+    pairs = [(pc, tx_pair(a_at(a, pc, 8), {0x65DC: src, 0x65DB: alt})) for pc in primary]
+    pc = 0xBFC3A3DA
+    pairs.append((pc, tx_pair(a_at(a, pc, 8), {0x65DB: alt + 4})))
+    for pc, (address, src_bit, byte, bit) in pairs:
         if (byte, bit) in seen or byte >= size:
             raise ValueError(f"Unexpected bit destination at {pc:#x}")
         seen.add((byte, bit))
