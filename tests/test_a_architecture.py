@@ -89,3 +89,29 @@ class AArchitecture(unittest.TestCase):
             0x3C02FFFF, 0x24423F24, 0x3C03FFFF, 0x24634BF8, 0x244B0003, 0x806A0000,
             0x000A5600, 0x000A5603, 0xA04A0000, 0x24420001, 0x144BFFFA, 0x24630001,
             0x0FF0140D, 0))
+
+    def test_four_copies_of_the_same_metadata_sequence(self):
+        size = 0x50
+        block = self.image[0x4FC4:0x4FC4 + size]
+        # Repeat the check on word boundaries across the entire A image.
+        candidates = []
+        for offset in range(0, len(self.image) - size + 1, 4):
+            if self.image[offset:offset + size] == block:
+                candidates.append(offset)
+        self.assertEqual(candidates, [0x4B48, 0x4BD4, 0x4DB8, 0x4FC4])
+        for offset in candidates:
+            self.assertEqual(self.words(offset + size - 4, 1), (0,))
+
+    def test_conditional_entry_to_first_metadata_copy(self):
+        self.assertEqual(self.words(0x2768, 11), (
+            0x3C02BFC0, 0x904247F8, 0x34030001, 0x14430007, 0,
+            0x3C020000, 0x9042FFE8, 0x10400003, 0, 0x0FF007C2, 0x34040005))
+        self.assertEqual(self.words(0x1F08, 6), (
+            0x27BDFFF8, 0xAFBF0004, 0x3C0BBFC0, 0x8D6B47FC, 0x0160F809, 0))
+        self.assertEqual(self.words(0x47FC, 1), (0xBFC0492C,))
+        self.assertEqual(self.words(0x49D4, 16), (
+            0x34020001, 0x5182FFE0, 0x34020004, 0x34020002, 0x5182FFE1, 0x34060000,
+            0x34020003, 0x5182FFE4, 0x34020005, 0x34020004, 0x5182FFEC, 0x34020006,
+            0x34020005, 0x5182FFEF, 0x34020007, 0x0BF012AF))
+        self.assertEqual(self.words(0x49C8, 3), (0x3C03FFFF, 0x0BF01284, 0xAC623C00))
+        self.assertEqual(self.words(0x4A10, 2), (0x0BF012AF, 0x340C0000))
