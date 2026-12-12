@@ -79,3 +79,22 @@ class MenuCandidates(unittest.TestCase):
         }.items():
             data = bytes.fromhex(expected)
             self.assertEqual(a[pc:pc+len(data)], data, f"{pc:#x}")
+
+    def test_resume_gate_reads_property_64(self):
+        b = self.b
+        self.assertEqual(word(b, 0x9151D6D8 + 0x28), 0x90252D81)
+        check(b, 0x90252140, bytes.fromhex("0168 896a 8847 00b1 0224"))
+        check(b, 0x90252D82, bytes.fromhex("0021 0422 6b46 0091 6421"))
+        check(b, 0x90252D90, bytes.fromhex("0098 0128 01d0 0120 08bd 0020 08bd"))
+
+    def test_pg3_sets_a_pending_bit_and_pe3_uses_only_the_stable_bit(self):
+        a = stock("D3300_A_FIRMWARE", "a860_010101.bin")
+        for pc, expected in {
+            0x398F6: "fa0d 65d8 fae1",
+            0x3990E: "f90d",
+            0x3A37A: "9200 a261 c067 40e7 6b00 c261 674e 65da f800 f0006102",
+            0x3A392: "fae0",
+            0x3A3D8: "676f 65db fde0 65d8 fb69",
+        }.items():
+            data = bytes.fromhex(expected)
+            self.assertEqual(a[pc:pc+len(data)], data, f"{pc:#x}")
