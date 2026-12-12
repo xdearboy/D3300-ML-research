@@ -5,7 +5,7 @@ LDFLAGS ?= -lm
 CORE_SOURCES = core/dml.c core/dml_menu.c core/dml_nikon_adapter.c core/dml_nikon_menu_contract.c core/dml_nikon_relay_snapshot.c core/dml_ui_logical_event.c core/dml_draw_buffer.c core/dml_fonts_data.c core/dml_tkernel.c core/dml_camera_status.c core/dml_camera_status_hw.c core/dml_info_screen.c core/dml_menu_screen.c payload/dml_payload.c modules/intervalometer.c modules/fuji_film_sim.c modules/photo_assist.c
 CORE_HEADERS = core/dml.h core/dml_menu.h core/dml_nikon_adapter.h core/dml_nikon_menu_contract.h core/dml_nikon_relay_snapshot.h core/dml_ui_logical_event.h core/dml_draw_buffer.h core/dml_fonts_data.h core/dml_tkernel.h core/dml_camera_status.h core/dml_camera_status_hw.h core/dml_info_screen.h core/dml_menu_screen.h payload/dml_payload.h modules/intervalometer.h modules/fuji_film_sim.h modules/photo_assist.h
 
-.PHONY: all run test audit-fast clean
+.PHONY: all run test test-host-ui audit-fast clean
 all: build/d3300_sim
 build/d3300_sim: $(CORE_SOURCES) $(CORE_HEADERS) sim/main.c sim/keyboard.h
 	mkdir -p build
@@ -60,6 +60,21 @@ run: all
 build/test_sim_keyboard: tests/test_sim_keyboard.c sim/keyboard.h
 	mkdir -p build
 	$(CC) $(CFLAGS) tests/test_sim_keyboard.c -o $@
+
+HOST_UI_SOURCES = core/dml.c core/dml_menu.c core/dml_draw_buffer.c core/dml_fonts_data.c \
+	core/dml_camera_status.c core/dml_info_screen.c core/dml_menu_screen.c \
+	modules/intervalometer.c modules/fuji_film_sim.c modules/photo_assist.c
+HOST_UI_HEADERS = $(wildcard core/*.h modules/*.h)
+HOST_UI_CASES = menu draw_buffer info_screen menu_screen fuji_film_sim photo_assist
+HOST_UI_TESTS = $(addprefix build/host-ui/test_,$(HOST_UI_CASES)) build/test_sim_keyboard
+
+build/host-ui/test_%: tests/test_%.c $(HOST_UI_SOURCES) $(HOST_UI_HEADERS)
+	mkdir -p build/host-ui
+	$(CC) $(CFLAGS) $(HOST_UI_SOURCES) $< $(LDFLAGS) -o $@
+
+test-host-ui: $(HOST_UI_TESTS)
+	@set -e; for bin in $(HOST_UI_TESTS); do "./$$bin"; printf 'PASS %s\n' "$$bin"; done
+
 test: all build/test_menu build/test_adapter build/test_draw_buffer build/test_tkernel build/test_payload build/test_info_screen build/test_camera_status_hw build/test_menu_screen build/test_fuji_film_sim build/test_photo_assist build/test_mvp_pipeline build/test_mvp_scenario build/test_relay_snapshot build/test_ui_logical_event build/test_nikon_menu_contract build/test_sim_keyboard
 	./build/d3300_sim
 	./build/test_menu
