@@ -116,6 +116,26 @@ python3 tools/d3300_menu_factory.py "$D3300_FIRMWARE" --find PicCtrl
 сверху линейная шкала серого, снизу та же шкала после LUT проекта. Это
 синтетическая проверка яркости, не цветовой профиль камеры и не её вывод.
 
+Для сравнения на своей фотографии экспортируйте RAW как 8-битный RGB JPEG
+или PNG (лучше sRGB), затем запустите:
+
+```bash
+python3 -m venv build/film-preview-venv
+build/film-preview-venv/bin/python -m pip install 'Pillow>=10.1'
+make demo-film-curve
+build/film-preview-venv/bin/python tools/d3300_film_preview.py ~/Pictures/photo.jpg -o build/photo-preview
+```
+
+В новом каталоге `before-after.png` содержит сравнение, `after.png` —
+результат в полном разрешении после учёта ориентации EXIF. Исходник не
+меняется, существующий каталог не перезаписывается. Для синтетической
+шкалы вместо пути задайте `--demo`. Проверки: `PATH="$PWD/build/film-preview-venv/bin:$PATH" make test-film-preview`.
+
+Инструмент работает локально, приводит встроенный ICC к sRGB (без профиля
+предполагает sRGB) и применяет ту же 8-битную LUT к R, G и B. Это только
+тоновой эксперимент: не эмуляция Fujifilm, не результат Nikon Picture
+Control, не конвертер NEF. Выходные PNG не содержат EXIF/GPS исходника.
+
 Экспорт Picture Control предназначен только для записи в тестовый каталог:
 
 ```bash
