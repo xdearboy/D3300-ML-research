@@ -115,3 +115,69 @@ class MenuRouteEvidence(unittest.TestCase):
         self.anchor(0x90255E3C, "97050008")
         self.direct(0x90255B4E, 0x90255696)
         self.direct(0x90255B58, 0x9025516A, "b")
+
+    def test_all_translated_ids_reach_the_same_first_view_case(self):
+        translated = self.report["tbb1_logical_translation"]["entries"]
+        ids = {row["logical_id"] for row in translated} - {None}
+        self.assertEqual(ids, set(range(1, 29)) | set(range(33, 45)))
+        self.assertEqual(routes.method(self.data, 0x10), 0x9025A85E)
+        self.anchor(0x9025A85E, "70b5 6429 0446 0e46 1546 73d2 dfe801f0")
+        table = routes.at(self.data, 0x9025A86E, 100)
+        self.assertEqual({0x9025A86E + 2 * table[i] for i in ids}, {0x9025A8D2})
+        # Non-null parameter, +C4 with r1=0, then +40 with the saved ID and parameter.
+        self.anchor(0x9025A8D2, "002d 3dd0 2068 0021 d0f8c420 2046 9047 2068 036c 1be0")
+        self.anchor(0x9025A920, "2a46 3146 11e0")
+        self.anchor(0x9025A94A, "2046 bde87040 1847")
+
+    def test_id_14_calls_the_two_view_helper_with_zero(self):
+        self.assertEqual(self.report["tbb1_logical_translation"]["entries"][0x28]["logical_id"], 14)
+        entry = self.tables["tbb3_view_action_router"]["entries"][14]
+        self.assertEqual(entry["top_menu_view_handler"], "0x90255992")
+        self.anchor(0x90255992, "0120 7047")  # result 1
+        self.anchor(0x90254E52, "3946 2046 9047 50b1 0122 2946 2046 06f0c1f9 0146 2068 d0f8ec21 2046 9047")
+        self.direct(0x90254E60, 0x9025B1E6)
+        # 14 > 12, then no match for 21, 15, 16, 18 or 19. Keep R0=0.
+        self.anchor(0x9025B1E6, "0c29 4ff00000 45d0 09dc")
+        self.anchor(0x9025B204, "1529 36d0 09dc 0f29 23d0 1029 27d0 1229 17d0 1329 00d1 1320 7047")
+        self.assertEqual(routes.method(self.data, 0x1EC), 0x90256442)
+
+    def test_state_dependent_paths_outside_the_tables(self):
+        for offset, pc in [(0x4C, 0x90076DC6), (0x50, 0x902550CC), (0x5C, 0x9025AFAC),
+                           (0x60, 0x90255152), (0xB0, 0x9025B48A), (0x108, 0x90076E28),
+                           (0x110, 0x90255674), (0x11C, 0x902558E4), (0x27C, 0x90256AE0)]:
+            self.assertEqual(routes.method(self.data, offset), pc)
+        self.anchor(0x9025AD78, "016e2046884720b1032d09d0042d07d00de0206832462946c36d2046984730b1"
+                              "206832462946436d2046984702e02046fff78afc2068c36c")
+        self.anchor(0x9025AFAC, "0020 7047")
+        self.anchor(0x90255156, "fff730fe e149 8842 00d1 0124 2046 10bd")
+        for site in [0x90255156, 0x9025507E, 0x902550FA]:
+            self.direct(site, 0x90254DBA)
+        for literal in [0x902550C8, 0x902554E0]:
+            self.anchor(literal, "97050008")
+        # +4C early exits and ID 22's independent query 0x2C.
+        self.anchor(0x90076DCA, "806a0d46164600280dd02046a3f02bff012804d12046a3f02cffc02802d0162d02d015e00020f8bd")
+        self.anchor(0x9011AC30, "016b0020002900d001207047016b11b1d0f89c00704700207047")
+        self.anchor(0x90076DF2, "0020042200902c21206a6b46e5f10cfb009848b10a2807d020680021d0f8b020204690470120f8bd")
+        self.direct(0x90076DFE, 0x9025C41A)
+        self.direct(0x90076E24, 0x9025506E, "b")
+        self.anchor(0x9025507E, "fff79cfe1149884208d1206832462946d0f87c322046984701207cbd")
+        self.anchor(0x902550A4, "6946204605f03afe0098b0f5402f03d12046fff7ccff01252846")
+        self.direct(0x902550A8, 0x9025AD20)
+        # +50 compares the stored ID first and clears it via +11C.
+        self.anchor(0x902550D2, "806a0d46174600281bd020680026d0f8101120468847a84205d12068d0f81c11204688470ce02046"
+                              "fff75efef849884208d120683a462946d0f87c32204698470120ade63046abe6")
+        self.anchor(0x90255674, "d0f8a0007047")
+        self.anchor(0x902558EC, "0020c4f8a00010bd")
+
+    def test_slot_27c_filters_ids_before_gui_calls(self):
+        self.anchor(0x90256AE4, "d0680d46b8b1032d01d0042d1dd12068d0f8081120468847002816d001222946204604f06efb"
+                              "01462068d0f8ec212046bde870401047102907d12046fef7b9fd2046bde87040fef71ebb")
+        self.anchor(0x90076E28, "806a7047")
+        self.direct(0x90256B06, 0x9025B1E6)
+        self.anchor(0x9025B1F0, "0b2913d2dfe801f0")
+        table = routes.at(self.data, 0x9025B1F8, 11)
+        for i in [3, 4]:
+            self.anchor(0x9025B1F8 + 2 * table[i], f"{i+2:02x}20 7047")
+        self.direct(0x90256B20, 0x90255696)
+        self.direct(0x90256B2A, 0x9025516A, "b")
+        self.anchor(0x9025516A, "70b50546806a4ff0704430b1016800231a46cc6c1946a0470446e86a28b1016800231a46cd6c1946a8472046")
