@@ -101,3 +101,12 @@ class UiElfTest(unittest.TestCase):
                             self.assertIn("r2", insns[site]["text"])
                     if pc == 0x9005FF36:
                         self.assertIn(0x90255E56, graph["call_targets"])
+                    if pc == 0x90074826:
+                        self.assertTrue({0x9025C41A, 0x90275C1C, 0x90159E38}
+                                        .issubset(graph["call_targets"]))
+                    if pc == 0x9017A89C:
+                        self.assertEqual(insns[0x9017A8E0]["text"].split(), ["blx", "r3"])
+                    if pc == 0x9019B362:
+                        self.assertTrue(insns[0x9019B374]["text"].startswith("b"))
+                    if pc == 0x9019B378:
+                        self.assertEqual(insns[0x9019B3E0]["text"].split(), ["blx", "r3"])
