@@ -66,3 +66,43 @@ class VersionObjects(unittest.TestCase):
             "00eb47008df8012140aa8df80201a06a01684b6840f206519847"))
         check(d, 0x9019B3EA, bytes.fromhex(
             "6779414601a83a46d9f08aeb00970023e06a0b2201688f6c6946b847"))
+
+    def test_setup_view_formats_both_properties(self):
+        d = self.data
+        table = 0x915305FC
+        check(d, word(d, word(d, table - 4) + 4), b"22CMENUSetUpFirmwareView\0")
+        self.assertEqual(word(d, 0x90073E8C), table)
+        check(d, 0x90073AA6, bytes.fromhex("f949 0024 01f53d75 01f53572 c0f8a850 01f53873 0160"))
+        self.assertEqual(word(d, table + 0x2C8), 0x90074827)
+        check(d, 0x9007482A, bytes.fromhex("0546 87b0 8846 1746"))
+        check(d, 0x90074848, bytes.fromhex(
+            "0596 0422 286a 05ab 4ff4c661 e7f1e1fd a8f1f040 4ff07049 b838 0ad0 0128 44d0"))
+        check(d, 0x9007487A, bytes.fromhex("2078 0028 6cd0 0428 6ad0 0328 68d0 0728 66d0"))
+        check(d, 0x9007488C, bytes.fromhex("0128 06d0 0528 04d0 0928 02d0"))
+        check(d, 0x900748F2, bytes.fromhex("2078 0128 30d0 0528 2ed0 0328 08d0 0728 06d0 98b1 0428 11d0 0928 0fd0"))
+        check(d, 0x9007489E, bytes.fromhex("0598 b0bb"))
+        check(d, 0x900748A6, bytes.fromhex("0496 0422 286a 04ab 40f20651"))
+        self.assertEqual(bl(d, 0x900748B2), 0x9025C41A)
+        check(d, 0x900748B6, bytes.fromhex(
+            "049c 0a21 e0b2 b1f1aceb 240a 0d46 0a21 e0b2 b1f1a6eb"
+            "0646 200a 0490 8846 c0b2 0a21 b1f19eeb"))
+        check(d, 0x900748E6, bytes.fromhex("0721 7ca2 3846"))
+        self.assertEqual(bl(d, 0x900748EC), 0x90275C1C)
+        check(d, 0x90074ADC, b"%d.%d%d%d%d\0")
+        self.assertEqual(word(d, 0x90226018), 0xE51FF004)
+        self.assertEqual(word(d, 0x9022601C), 0x1003A8F4)
+        check(d, 0x915C4C4C, bytes.fromhex("0020b0e3 203171e0 baffff3a a03271e0"))
+        check(d, 0x90074936, bytes.fromhex(
+            "00f2a2f8 0096 0a22 0196 6b46 0296 40f20551 286a e7f166fd 01a9 3846"))
+        self.assertEqual(bl(d, 0x9007494A), 0x9025C41A)
+        self.assertEqual(bl(d, 0x90074952), 0x90159E38)
+        self.assertEqual(bl(d, 0x9025C43C), 0x90274A7E)
+        check(d, 0x9025C440, bytes.fromhex("0168 2346 3246 0f68 2946 b847"))
+
+    def test_506_uses_manager_update_path(self):
+        d = self.data
+        self.assertEqual(bl(d, 0x901661EA), 0x901698CA)
+        check(d, 0x901661E6, bytes.fromhex("3a46 3146"))
+        self.assertEqual(bl(d, 0x901698D8), 0x90169866)
+        check(d, 0x901698DC, bytes.fromhex("38b1 0094 0123 3a46 3146 2846"))
+        self.assertEqual(bl(d, 0x901698E8), 0x9016976C)
