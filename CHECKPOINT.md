@@ -320,3 +320,14 @@ forcing center changes the first X to 105/35. Optional new crops use
 those actual local transforms and stock glyph alpha, with only final
 composition on the host. First boot, full INFO and LCD remain open.
 [Real placement and full measurement](reports/d3300-c102-info-lens-align.md).
+
+## Milestone 33: actual warning reaches hardware-backed draw
+
+Native B constructs the OpenVG context, paint, glyph cache/font and the
+stock 480×40 render image; its guarded clear produces 59 queue words, not
+pixels. Leaving hardware unmodeled makes the first stock submission
+trap on 0xA1100020. A separate captured-ready fixture confirms address and
+count registers without executing the queue. Unchanged native layout
+selects the real U+041E HIF glyph in the type-5 OpenVG branch. It stops
+at the real GPU glyph entry, not at a composited or displayed frame.
+[Captured clear, original glyph call and missing device contract](reports/d3300-c102-info-lens-draw.md).

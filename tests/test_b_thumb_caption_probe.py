@@ -361,6 +361,22 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual([x["center_control"]["glyph_origins_16_16"][0][0] for x in actual["cases"]],
                          [105<<16, 35<<16])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.getenv("D3300_VERIFY_HIF_FULL") == "1",
+                         "requires the locally built ARM/VFP Unicorn engine")
+    def test_unicorn_stock_info_lens_draw(self):
+        from d3300_unicorn_info_lens_draw import verify as verify_draw
+
+        actual = verify_draw(self.stock)
+        expected = json.loads((ROOT / "reports/verified-info-lens-draw.json").read_text())
+        self.assertEqual(actual, expected)
+        image = actual["stock_image"]
+        self.assertEqual(len(image["queued_words"]), 59)
+        self.assertEqual(image["ram"], "0x2DD06000")
+        self.assertNotEqual(image["ram"], actual["target"])
+        self.assertEqual(image["independent_captured_submission"]["unmodeled_status"], "0xA1100020")
+        self.assertEqual(actual["first_glyph_route"]["text_unit"], 0x041E)
+        self.assertFalse(actual["limits"]["pixels_produced"])
+
 
 if __name__ == "__main__":
     unittest.main()

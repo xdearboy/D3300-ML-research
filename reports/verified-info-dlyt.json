@@ -1,0 +1,30 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "host_expirations": 1,
+  "delay_argument": 10,
+  "delay_unit": null,
+  "callback": "0x9028D362",
+  "signal": 1,
+  "task": "FTIMMSGG",
+  "posted_message": "0x10010401",
+  "timer_key": 204,
+  "active_refusal": "0xF000000C",
+  "no_callback_posts": 0,
+  "jfbs_key": 84,
+  "system_and_ui": {
+    "field": 2,
+    "44": 1,
+    "order": "preinit",
+    "OPNO42": 1,
+    "OPNO25": 0,
+    "controller_modes": [
+      9,
+      1
+    ],
+    "foreground_stop": "0x901FAE8E",
+    "steps": 41174,
+    "pc_sha256_le32": "dc30f8986fc415dbfb66c86b3694d709bc615a13c4cd41acfec9f019c56fab48"
+  }
+}

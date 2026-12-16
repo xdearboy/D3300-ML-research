@@ -83,7 +83,7 @@ def stock_parameters(data, widget, frame, scale):
                         "alignment": align_steps, "descriptor_dims": dims_steps}}
 
 
-def measure(data, font, case, parameters, *, align=None):
+def paragraph(data, font, case, parameters, *, align=None):
     text = case["text"].encode("utf-16-le")
     f = LineFixture(data, font, text, case["scale_16_16"])
     raw = ((0x902F8AD4, 0x902F8B24), (0x902F8C28, 0x902F9076), (0x90225DEC, 0x90225DF0),
@@ -126,10 +126,17 @@ def measure(data, font, case, parameters, *, align=None):
     for region in f.mem.regions:
         if "w" in region.mode:
             region.data[:] = cpu.mem_read(region.base, len(region.data))
+    return f, ws, extents, len(copy)
+
+
+def measure(data, font, case, parameters, *, align=None):
+    f, ws, extents, copy_steps = paragraph(data, font, case, parameters, align=align)
     f.put(LINE_SP, extents+4)
     args = (CONTEXT, PARAM, POSITION, extents)
+    regs = [*args]+[0]*9+[LINE_SP, RETURN|1]
     matrices = []
-    cpu, arm, full = run(0x902F8C28, RETURN, args, snapshot=(0x902F8FBE, CONTEXT+32, 24, matrices))
+    cpu, arm, full = run_cpu(f.mem, regs, 0x902F8C28, RETURN, ws, limit=LINE_LIMIT, vfp=True,
+                             wall_seconds=SECONDS, snapshot=(0x902F8FBE, CONTEXT+32, 24, matrices))
     assert_equal((cpu.reg_read(arm.UC_ARM_REG_R0), cpu.reg_read(arm.UC_ARM_REG_SP)), (0, LINE_SP),
                  "the full stock paragraph measurement returns")
     assert_equal(full.count(0x902F8FBE), len(case["text"]), "all locale units reach native placement")
@@ -143,7 +150,7 @@ def measure(data, font, case, parameters, *, align=None):
                  ({11 << 16}, False), "one left-to-right line with the native baseline")
     bounds = struct.unpack("<5i", cpu.mem_read(extents, 20))
     return {"native_first_matrix_16_16": list(values[0]), "native_measured_16_16": list(bounds),
-            "glyph_origins_16_16": origins, "text_copy_instructions": len(copy),
+            "glyph_origins_16_16": origins, "text_copy_instructions": copy_steps,
             "full_measure_instructions": len(full), "placed_utf16_units": full.count(0x902F8FBE)}
 
 

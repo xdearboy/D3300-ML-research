@@ -157,7 +157,7 @@ def native(data, width, height, bpp, pair):
                     "constructor_tail_steps": len(record_trace), "surface_query_steps": len(attr_trace)}
 
 
-def bind(data, desc, bpp, pair, index, *, single=False, detached=False, command_state=False):
+def bind(data, desc, bpp, pair, index, *, single=False, detached=False, command_state=False, context=VG_CTX):
     windows = ((0x91648C3C, 0x91648C60), (0x91648CF4, 0x91648D34), (0x91648D4C, 0x91648D64),
                (0x9165A72C, 0x9165A73C), (0x9165A7D8, 0x9165A96C),
                (0x9162361C, 0x91623674), (0x9161EACC, 0x9161EE5C if command_state else 0x9161EBC8))
@@ -169,13 +169,13 @@ def bind(data, desc, bpp, pair, index, *, single=False, detached=False, command_
     struct.pack_into("<I", desc, 84, index)
     if single:
         struct.pack_into("<I", desc, 56, 0x3085)
-    ctx = struct.pack("<3I", 0, 0 if detached else VG_CTX, CFG)
+    ctx = struct.pack("<3I", 0, 0 if detached else context, CFG)
     cfg = bytearray(120)
     struct.pack_into("<I", cfg, 4, bpp)
     mem.map(CTX, ctx, "r")
     mem.map(CFG, cfg, "r")
     mem.map(SURFACE, desc, "r")
-    mem.map(VG_CTX+1108, bytes(4), "rw")
+    mem.map(context+1108, bytes(4), "rw")
     mem.map(EGL, struct.pack("<I", VG_API), "r")
     mem.map(MAKE_GL, reset_word(data, MAKE_GL), "r")
     mem.map(MAKE_VG, reset_word(data, MAKE_VG), "r")
@@ -190,11 +190,11 @@ def bind(data, desc, bpp, pair, index, *, single=False, detached=False, command_
     stop = 0x91648CB0 if detached else windows[-1][1]
     cpu, _, trace = rom_run(mem, regs, windows[0][0], stop, ticks)
     state = {addr: bytes(cpu.mem_read(addr, n))
-             for addr, n in ((VG, 12), (GPU, state_size), (BLOCK, 48), (FRONT, 20), (BACK, 20), (VG_CTX+1108, 4))}
+             for addr, n in ((VG, 12), (GPU, state_size), (BLOCK, 48), (FRONT, 20), (BACK, 20), (context+1108, 4))}
     if detached:
         assert all(not any(payload) for payload in state.values()), "detached context leaves binding untouched"
         return state, {"steps": len(trace), "result": "no GPU address installed"}
-    assert_equal(struct.unpack("<3I", state[VG]), (0, 1, VG_CTX), "stock VG current-context marker")
+    assert_equal(struct.unpack("<3I", state[VG]), (0, 1, context), "stock VG current-context marker")
     assert_equal(struct.unpack("<5I", state[FRONT]), (*size, pitch, bpp, pair[0]), "primary descriptor")
     assert_equal(struct.unpack("<5I", state[BACK]),
                  (0,)*5 if single else (*size, pitch, bpp, pair[1]), "second descriptor availability")
