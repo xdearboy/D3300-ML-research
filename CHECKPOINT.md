@@ -1,6 +1,6 @@
 # D3300 C1.02: INFO initializer and power-on path
 
-Input is known stock component B, SHA-256 `c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff`, mapped at `0x90020000`. Work is static. No firmware, extracted resources or firmware modification goes in this branch.
+Input is known stock component B, SHA-256 `c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff`, mapped at `0x90020000`. Evidence is from offline static inspection and bounded CPU emulation. No firmware, extracted resources or firmware modification goes in this branch.
 
 ## Milestone 1: baseline table source
 
@@ -93,3 +93,12 @@ python3 -B -m unittest -v tests.test_b_thumb_caption_probe
 ## Milestone 9: verified stock raster output
 
 The [software framebuffer check](reports/d3300-c102-hif-raster.md) runs the original HIF glyph-to-path, transform, edge scanner and type-3 compositor into a strict 64×64 host buffer. I, L and Cyrillic т match the independent reference at every pixel, including antialiased borders. The released Unicorn 2.1.4 passes the narrow staged row check, while the full scan needs the pinned upstream ROM-independent ARM Thumb memory-hook fix. No change was applied to the firmware and the full-scan guard remains active. Physical LCD refresh and natural cold-start frame ordering remain open.
+
+## Milestone 10: stock display source-buffer submission
+
+Unchanged `CDPCNLCDCtrl` slot +0x6C and `DispChangeSrcBuf` execute together in
+Unicorn. In the guarded fixture they stage a buffer and cookie, then reach
+the stock T-Kernel event veneer. That is a display-driver queue boundary,
+not scanout. The earlier GUI creation callback precedes event-0 descriptor
+dispatch; its relation to the proven LCD submission remains open.
+[Exact path, controls and repro](reports/d3300-c102-display-queue.md).

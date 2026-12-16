@@ -1,0 +1,310 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "engine": "Unicorn A32/Thumb-2",
+  "static": {
+    "display_driver": {
+      "rom": "0x9003BE12",
+      "file_offset": "0x0001BE12",
+      "name": "DispChangeSrcBuf"
+    },
+    "lcd_controller": {
+      "class": "CDPCNLCDCtrl",
+      "vtable": {
+        "rom": "0x91516A40",
+        "file_offset": "0x014F6A40"
+      },
+      "rtti": {
+        "rom": "0x91500D78",
+        "file_offset": "0x014E0D78"
+      },
+      "name": {
+        "rom": "0x91508D20",
+        "file_offset": "0x014E8D20"
+      },
+      "slots": [
+        {
+          "rom": "0x91516AA8",
+          "file_offset": "0x014F6AA8",
+          "words": [
+            "0x902D442D"
+          ],
+          "observed": "CDPCNLCDCtrl +0x68"
+        },
+        {
+          "rom": "0x91516AAC",
+          "file_offset": "0x014F6AAC",
+          "words": [
+            "0x902D44D3"
+          ],
+          "observed": "CDPCNLCDCtrl +0x6c"
+        }
+      ]
+    },
+    "controller_to_driver_calls": [
+      {
+        "rom": "0x902D44FA",
+        "file_offset": "0x002B44FA"
+      },
+      {
+        "rom": "0x902D1FB4",
+        "file_offset": "0x002B1FB4"
+      },
+      {
+        "rom": "0x902D1CF4",
+        "file_offset": "0x002B1CF4"
+      }
+    ],
+    "svc_instruction": {
+      "rom": "0x915C10C8",
+      "file_offset": "0x015A10C8",
+      "runtime": "0x10036D70"
+    },
+    "gui_creation_boundary": {
+      "callback": {
+        "rom": "0x9012B37C",
+        "file_offset": "0x0010B37C"
+      },
+      "later_descriptor_call": {
+        "rom": "0x9012B384",
+        "file_offset": "0x0010B384"
+      },
+      "initializer": {
+        "rom": "0x91632F1C",
+        "file_offset": "0x01612F1C",
+        "runtime": "0x100A8BBC"
+      },
+      "descriptor_registry": "0x103851C8",
+      "descriptor_pointer_field": "0x103851CC",
+      "dispatcher": {
+        "rom": "0x91632C48",
+        "file_offset": "0x01612C48"
+      },
+      "initial_event": 0,
+      "dynamic_action_call": {
+        "rom": "0x91632CC8",
+        "file_offset": "0x01612CC8"
+      },
+      "scope": "Initialization and event dispatch; not an observed composed-buffer present."
+    }
+  },
+  "controller": {
+    "return": "0xF000000C",
+    "instructions": 293,
+    "services": [
+      {
+        "function": "0x802B0300",
+        "args": [
+          "0x00000023",
+          "0x00000001",
+          "0xFFFFFFFF"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x00000000"
+      },
+      {
+        "function": "0x80340200",
+        "args": [
+          "0x00000031",
+          "0x00000008"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x20008000"
+      },
+      {
+        "function": "0x802A0200",
+        "args": [
+          "0x00000023",
+          "0x00000001"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x20008000"
+      }
+    ],
+    "staged_record": {
+      "address": "0x1031AA80",
+      "buffer": "0x20008000",
+      "cookie": "0x1230ABCD",
+      "row_start": "0x20008000",
+      "row_end": "0x2000BFFF"
+    },
+    "controller_path": [
+      "0x902D44D2",
+      "0x902D1F6E",
+      "0x902D1B80",
+      "0x9003BE12"
+    ],
+    "pending_source_flag": "0x00000000",
+    "registered_source": "0x20008000"
+  },
+  "normal": {
+    "return": "0x00000000",
+    "instructions": 155,
+    "services": [
+      {
+        "function": "0x802B0300",
+        "args": [
+          "0x00000023",
+          "0x00000001",
+          "0xFFFFFFFF"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x00000000"
+      },
+      {
+        "function": "0x80340200",
+        "args": [
+          "0x00000031",
+          "0x00000008"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x20008000"
+      },
+      {
+        "function": "0x802A0200",
+        "args": [
+          "0x00000023",
+          "0x00000001"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x20008000"
+      }
+    ],
+    "staged_record": {
+      "address": "0x1031AA80",
+      "buffer": "0x20008000",
+      "cookie": "0x1230ABCD",
+      "row_start": "0x20008000",
+      "row_end": "0x2000BFFF"
+    }
+  },
+  "driver_down": {
+    "return": "0xFFFFFFFA",
+    "instructions": 12,
+    "services": [],
+    "staged_record": {
+      "address": "0x1031AA80",
+      "buffer": "0x00000000",
+      "cookie": "0x00000000",
+      "row_start": "0x00000000",
+      "row_end": "0x00000000"
+    }
+  },
+  "empty_source": {
+    "return": "0xFFFFFFFF",
+    "instructions": 17,
+    "services": [],
+    "staged_record": {
+      "address": "0x1031AA80",
+      "buffer": "0x00000000",
+      "cookie": "0x00000000",
+      "row_start": "0x00000000",
+      "row_end": "0x00000000"
+    }
+  },
+  "wake_failure": {
+    "return": "0xFFFFFFFE",
+    "instructions": 156,
+    "services": [
+      {
+        "function": "0x802B0300",
+        "args": [
+          "0x00000023",
+          "0x00000001",
+          "0xFFFFFFFF"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x00000000"
+      },
+      {
+        "function": "0x80340200",
+        "args": [
+          "0x00000031",
+          "0x00000008"
+        ],
+        "modeled_return": "0xFFFFFFFF",
+        "queued_pointer": "0x20008000"
+      },
+      {
+        "function": "0x802A0200",
+        "args": [
+          "0x00000023",
+          "0x00000001"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x20008000"
+      }
+    ],
+    "staged_record": {
+      "address": "0x1031AA80",
+      "buffer": "0x20008000",
+      "cookie": "0x1230ABCD",
+      "row_start": "0x20008000",
+      "row_end": "0x2000BFFF"
+    }
+  },
+  "controller_wake_failure": {
+    "return": "0xF000000C",
+    "instructions": 294,
+    "services": [
+      {
+        "function": "0x802B0300",
+        "args": [
+          "0x00000023",
+          "0x00000001",
+          "0xFFFFFFFF"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x00000000"
+      },
+      {
+        "function": "0x80340200",
+        "args": [
+          "0x00000031",
+          "0x00000008"
+        ],
+        "modeled_return": "0xFFFFFFFF",
+        "queued_pointer": "0x20008000"
+      },
+      {
+        "function": "0x802A0200",
+        "args": [
+          "0x00000023",
+          "0x00000001"
+        ],
+        "modeled_return": "0x00000000",
+        "queued_pointer": "0x20008000"
+      }
+    ],
+    "staged_record": {
+      "address": "0x1031AA80",
+      "buffer": "0x20008000",
+      "cookie": "0x1230ABCD",
+      "row_start": "0x20008000",
+      "row_end": "0x2000BFFF"
+    },
+    "controller_path": [
+      "0x902D44D2",
+      "0x902D1F6E",
+      "0x902D1B80",
+      "0x9003BE12"
+    ],
+    "pending_source_flag": "0x00000000",
+    "registered_source": "0x20008000"
+  },
+  "negative_controls": {
+    "unknown_frame": "not a declared synthetic framebuffer 0xF1000000",
+    "unknown_profile": "unmapped/protected memory at 0xF1000000 (1 bytes), PC=0x9003BD78",
+    "no_kernel_model": "unexpected interrupt 2",
+    "instruction_cap": "instruction/time cap reached at 0x9003BE18, expected 0x20010000"
+  },
+  "limits": {
+    "instructions": 512,
+    "seconds": 0.25,
+    "stock": "driver stage, set-event call and status propagation",
+    "modeled": "caller buffer and handles; kernel service returns only",
+    "unknown": "ordinary INFO linkage to this driver, post-wake scheduling and physical first frame"
+  }
+}

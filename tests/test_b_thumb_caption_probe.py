@@ -98,6 +98,13 @@ class StockProbeTests(unittest.TestCase):
         expected = json.loads((ROOT / "reports/verified-unicorn-hif-row.json").read_text())
         self.assertEqual(row_proof(self.stock, check_layout(self.stock)), expected)
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_lcd_driver_queue(self):
+        from d3300_unicorn_display_queue import verify as verify_display
+
+        expected = json.loads((ROOT / "reports/verified-unicorn-display-queue.json").read_text())
+        self.assertEqual(verify_display(self.stock), expected)
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):

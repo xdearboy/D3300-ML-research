@@ -15,8 +15,8 @@ from d3300_thumb_caption_probe import (
 
 
 def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
-            windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT):
-    """Strict Unicorn binding shared by the seeded loop and full-caller experiments."""
+            windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None):
+    """Strict ARM/Thumb Unicorn binding; interrupts fail closed without a caller model."""
     try:
         import unicorn as u
         from unicorn import arm_const as a
@@ -54,7 +54,7 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
 
     def code_hook(_uc, address, size, _arg) -> None:
         if size not in (2, 4) or address & 1 or not any(lo <= address < address + size <= hi for lo, hi in windows):
-            stop(f"execute outside declared Thumb slice at {h(address)}")
+            stop(f"execute outside declared CPU slice at {h(address)}")
             return
         trace.append(address)
 
@@ -69,7 +69,13 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
         return False
 
     def interrupt_hook(_uc, number, _arg) -> None:
-        stop(f"unexpected interrupt {number}")
+        if interrupt is None:
+            stop(f"unexpected interrupt {number}")
+            return
+        try:
+            interrupt(_uc, a, number)
+        except (ProbeFault, ValueError) as exc:
+            stop(str(exc))
 
     uc.hook_add(u.UC_HOOK_CODE, code_hook)
     uc.hook_add(u.UC_HOOK_MEM_READ | u.UC_HOOK_MEM_WRITE, memory_hook)
