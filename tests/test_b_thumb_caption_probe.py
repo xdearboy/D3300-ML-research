@@ -196,6 +196,17 @@ class StockProbeTests(unittest.TestCase):
             self.assertNotEqual(row["bind"]["active_target"], row["flip"]["new_target"])
         self.assertEqual(actual["controls"]["nonaligned_width"]["bind"]["geometry"], [641, 480, 2592, 32])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_gpu_flip_commands(self):
+        from d3300_unicorn_info_gpu_flip import verify as verify_flip
+
+        expected = json.loads((ROOT / "reports/verified-info-gpu-flip.json").read_text())
+        actual = verify_flip(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual([row["synthetic_registers"]["0x54"] for row in actual["flips"]], [23, 23])
+        self.assertEqual(actual["negative_clean_targets"]["synthetic_registers"]["0x54"], 7)
+        self.assertTrue(actual["negative_busy"]["stopped_in_poll"])
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):

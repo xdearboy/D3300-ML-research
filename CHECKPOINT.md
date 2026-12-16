@@ -182,3 +182,13 @@ source query reports the prior address instead. The two warm CPU spans
 around GPU command emission do not prove that the GPU rendered either
 buffer or that a cold camera reached this path.
 [Exact stock entry points and controls](reports/d3300-c102-info-gpu-binding.md).
+
+## Milestone 19: real target and flip words submitted to a guarded device model
+
+The stock no-depth CPU flip emits 24 words containing the two real INFO
+addresses, computed pitch, and selectors for the flip. Original code sends
+the offset and count-minus-one to an explicit capture aperture. With dirty
+target state cleared, only eight words are staged; the busy control never
+writes registers. The stop is immediately before the completion wait,
+not a claim that a GPU consumed commands.
+[Command-ring words, selectors and boundaries](reports/d3300-c102-info-gpu-flip.md).

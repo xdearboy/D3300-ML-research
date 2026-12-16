@@ -1,0 +1,54 @@
+{
+  "input_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "selected_initializer": {
+    "index": 49,
+    "entry": "0x900FA622",
+    "steps": 3038,
+    "source": "0x9146DA48",
+    "cell": "0x103DE79C",
+    "initial": 1
+  },
+  "routes": {
+    "STMA_header": {
+      "initialized": {
+        "stop": "0x901FAE8E",
+        "steps": 255
+      },
+      "host_zero_control": {
+        "stop": "0x901F9E9C",
+        "steps": 247
+      }
+    },
+    "foreground_mode_11": {
+      "initialized": {
+        "stop": "0x901FAE8E",
+        "steps": 170
+      },
+      "host_zero_control": {
+        "stop": "0x901F9E9C",
+        "steps": 164
+      }
+    }
+  },
+  "menu_calls": {
+    "CMENUTopMenuView": {
+      "call": "0x900776B4",
+      "0x080000A2": "0x90077696",
+      "0x080000A3": "0x900776D2"
+    },
+    "CMENULclzMyMenuExtendView": {
+      "call": "0x900799A8",
+      "0x080000A2": "0x9007998A",
+      "0x080000A3": "0x900799C6"
+    },
+    "CMENUGuideSetTopView": {
+      "call": "0x90082A5E",
+      "0x080000A2": "0x90082A40",
+      "0x080000A3": "0x90082A7C"
+    }
+  },
+  "limits": [
+    "One constructor, selected factory continuation, modeled mutex returns.",
+    "Separate inputs, not an observed power-up or persisted setting."
+  ]
+}

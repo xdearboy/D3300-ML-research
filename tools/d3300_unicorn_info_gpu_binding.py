@@ -157,10 +157,10 @@ def native(data, width, height, bpp, pair):
                     "constructor_tail_steps": len(record_trace), "surface_query_steps": len(attr_trace)}
 
 
-def bind(data, desc, bpp, pair, index, *, single=False, detached=False):
+def bind(data, desc, bpp, pair, index, *, single=False, detached=False, command_state=False):
     windows = ((0x91648C3C, 0x91648C60), (0x91648CF4, 0x91648D34), (0x91648D4C, 0x91648D64),
                (0x9165A72C, 0x9165A73C), (0x9165A7D8, 0x9165A96C),
-               (0x9162361C, 0x91623674), (0x9161EACC, 0x9161EBC8))
+               (0x9162361C, 0x91623674), (0x9161EACC, 0x9161EE5C if command_state else 0x9161EBC8))
     mem, ticks = setup(data, windows, (0x91649078, 0x9164907C, 0x91649094,
                                       0x9165AB68, 0x9165AB6C, 0x9165AB70, 0x91623E2C, 0x9161DD98))
     size = list(struct.unpack_from("<2I", desc, 28))
@@ -180,7 +180,8 @@ def bind(data, desc, bpp, pair, index, *, single=False, detached=False):
     mem.map(MAKE_GL, reset_word(data, MAKE_GL), "r")
     mem.map(MAKE_VG, reset_word(data, MAKE_VG), "r")
     mem.map(VG, bytes(12), "rw")
-    mem.map(GPU, bytes(160), "rw")
+    state_size = 168 if command_state else 160
+    mem.map(GPU, bytes(state_size), "rw")
     mem.map(BLOCK, bytes(48), "rw")
     mem.map(FRONT, bytes(20), "rw")
     mem.map(BACK, bytes(20), "rw")
@@ -189,7 +190,7 @@ def bind(data, desc, bpp, pair, index, *, single=False, detached=False):
     stop = 0x91648CB0 if detached else windows[-1][1]
     cpu, _, trace = rom_run(mem, regs, windows[0][0], stop, ticks)
     state = {addr: bytes(cpu.mem_read(addr, n))
-             for addr, n in ((VG, 12), (GPU, 160), (BLOCK, 48), (FRONT, 20), (BACK, 20), (VG_CTX+1108, 4))}
+             for addr, n in ((VG, 12), (GPU, state_size), (BLOCK, 48), (FRONT, 20), (BACK, 20), (VG_CTX+1108, 4))}
     if detached:
         assert all(not any(payload) for payload in state.values()), "detached context leaves binding untouched"
         return state, {"steps": len(trace), "result": "no GPU address installed"}

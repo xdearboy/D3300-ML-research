@@ -1,0 +1,289 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock": {
+    "entry": {
+      "rom": "0x9163DFF0",
+      "file_offset": "0x0161DFF0"
+    },
+    "stop": {
+      "rom": "0x91618FE0",
+      "file_offset": "0x015F8FE0"
+    },
+    "division": {
+      "call": {
+        "rom": "0x9161BDDC",
+        "file_offset": "0x015FBDDC"
+      },
+      "target": {
+        "rom": "0x915C4C54",
+        "file_offset": "0x015A4C54"
+      },
+      "actual_rom": {
+        "rom": "0x915C4C4C",
+        "file_offset": "0x015A4C4C"
+      },
+      "runtime": "0x1003A8F4"
+    },
+    "flush": {
+      "call": {
+        "rom": "0x9161E490",
+        "file_offset": "0x015FE490"
+      },
+      "target": {
+        "rom": "0x9161BDC4",
+        "file_offset": "0x015FBDC4"
+      }
+    },
+    "target_accesses": [
+      {
+        "rom": "0x9161BDFC",
+        "file_offset": "0x015FBDFC"
+      },
+      {
+        "rom": "0x9161BE10",
+        "file_offset": "0x015FBE10"
+      },
+      {
+        "rom": "0x9161BE28",
+        "file_offset": "0x015FBE28"
+      }
+    ],
+    "target_commands": [
+      {
+        "call": {
+          "rom": "0x9161BE08",
+          "file_offset": "0x015FBE08"
+        },
+        "target": {
+          "rom": "0x9161F3BC",
+          "file_offset": "0x015FF3BC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161BE20",
+          "file_offset": "0x015FBE20"
+        },
+        "target": {
+          "rom": "0x9161F3BC",
+          "file_offset": "0x015FF3BC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161BE30",
+          "file_offset": "0x015FBE30"
+        },
+        "target": {
+          "rom": "0x9161F3BC",
+          "file_offset": "0x015FF3BC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161BE40",
+          "file_offset": "0x015FBE40"
+        },
+        "target": {
+          "rom": "0x9161F3BC",
+          "file_offset": "0x015FF3BC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161BE50",
+          "file_offset": "0x015FBE50"
+        },
+        "target": {
+          "rom": "0x9161F3BC",
+          "file_offset": "0x015FF3BC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161E510",
+          "file_offset": "0x015FE510"
+        },
+        "target": {
+          "rom": "0x9161F3BC",
+          "file_offset": "0x015FF3BC"
+        }
+      }
+    ],
+    "append_store": {
+      "rom": "0x9164F424",
+      "file_offset": "0x0162F424"
+    },
+    "submit_tail": [
+      {
+        "call": {
+          "rom": "0x9161E4EC",
+          "file_offset": "0x015FE4EC"
+        },
+        "target": {
+          "rom": "0x91618F90",
+          "file_offset": "0x015F8F90"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91618FB4",
+          "file_offset": "0x015F8FB4"
+        },
+        "target": {
+          "rom": "0x9164F74C",
+          "file_offset": "0x0162F74C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91618FCC",
+          "file_offset": "0x015F8FCC"
+        },
+        "target": {
+          "rom": "0x9164F6D0",
+          "file_offset": "0x0162F6D0"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91618FDC",
+          "file_offset": "0x015F8FDC"
+        },
+        "target": {
+          "rom": "0x9164F6D0",
+          "file_offset": "0x0162F6D0"
+        }
+      }
+    ]
+  },
+  "ring_capacity": 2048,
+  "flips": [
+    {
+      "instructions": 833,
+      "pre_index": 0,
+      "new_index": 1,
+      "native_pitch": 2560,
+      "commands": [
+        "0x48318001",
+        "0x00000001",
+        "0x48000001",
+        "0x2F911400",
+        "0x48001001",
+        "0x2FA62C00",
+        "0x48008001",
+        "0x02800004",
+        "0x48009001",
+        "0x02800004",
+        "0x48392001",
+        "0x00000002",
+        "0x48330001",
+        "0x00000003",
+        "0x480C0001",
+        "0x00000000",
+        "0x46041001",
+        "0x00000000",
+        "0x48021001",
+        "0x00000001",
+        "0x46041001",
+        "0x00000000",
+        "0x48022001",
+        "0x00000001"
+      ],
+      "base_and_pitch_emitted": true,
+      "active_target": "0x2FA62C00",
+      "source_query": "0x2F911400",
+      "synthetic_registers": {
+        "0x0C": "0x01000000",
+        "0x10": "0x01000000",
+        "0x50": "0x00000080",
+        "0x54": 23
+      },
+      "stop_before": "0x91618FE0"
+    },
+    {
+      "instructions": 834,
+      "pre_index": 1,
+      "new_index": 0,
+      "native_pitch": 2560,
+      "commands": [
+        "0x48318001",
+        "0x00000001",
+        "0x48001001",
+        "0x2FA62C00",
+        "0x48000001",
+        "0x2F911400",
+        "0x48008001",
+        "0x02800004",
+        "0x48009001",
+        "0x02800004",
+        "0x48392001",
+        "0x00000002",
+        "0x48330001",
+        "0x00000003",
+        "0x480C0001",
+        "0x00000000",
+        "0x46041001",
+        "0x00000000",
+        "0x48021001",
+        "0x00010000",
+        "0x46041001",
+        "0x00000000",
+        "0x48022001",
+        "0x00000001"
+      ],
+      "base_and_pitch_emitted": true,
+      "active_target": "0x2F911400",
+      "source_query": "0x2FA62C00",
+      "synthetic_registers": {
+        "0x0C": "0x01000000",
+        "0x10": "0x01000000",
+        "0x50": "0x00000080",
+        "0x54": 23
+      },
+      "stop_before": "0x91618FE0"
+    }
+  ],
+  "negative_clean_targets": {
+    "instructions": 342,
+    "pre_index": 0,
+    "new_index": 1,
+    "native_pitch": 2560,
+    "commands": [
+      "0x46041001",
+      "0x00000000",
+      "0x48021001",
+      "0x00000001",
+      "0x46041001",
+      "0x00000000",
+      "0x48022001",
+      "0x00000001"
+    ],
+    "base_and_pitch_emitted": false,
+    "active_target": "0x2FA62C00",
+    "source_query": "0x2F911400",
+    "synthetic_registers": {
+      "0x0C": "0x01000000",
+      "0x10": "0x01000000",
+      "0x50": "0x00000080",
+      "0x54": 7
+    },
+    "stop_before": "0x91618FE0"
+  },
+  "negative_busy": {
+    "result": "busy device does not issue register writes",
+    "poll_site": {
+      "rom": "0x9164F754",
+      "file_offset": "0x0162F754"
+    },
+    "stopped_in_poll": true
+  },
+  "caps": {
+    "instructions": 1536,
+    "seconds": 0.25
+  },
+  "limits": "Warm no-depth/stencil stock CPU spans and explicit ready status/write sinks. Stops before completion wait; no command interpretation, GPU pixels, or physical accesses."
+}
