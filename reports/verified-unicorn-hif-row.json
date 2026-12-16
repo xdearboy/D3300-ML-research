@@ -1,0 +1,20 @@
+{
+  "input": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "coverage": "explicit host conversion of stock path to XOR edge bitsets",
+  "viewport": [
+    64,
+    64
+  ],
+  "glyph": "I",
+  "row": 20,
+  "nonzero_pixels": 8,
+  "row_sha256": "92b6a7653406f66fb9ffe0a84a8bec3f72269a8b1a1294428dd42dbc752122f8",
+  "instructions": {
+    "lookup": 433,
+    "outline_to_path": 1028,
+    "transform": 89,
+    "stock_row_blend": 362
+  },
+  "frame_writer": "0x915C9432",
+  "whole_stock_scan": false
+}

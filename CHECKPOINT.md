@@ -89,3 +89,7 @@ The [HIF outline ledger](reports/verified-unicorn-hif-glyph.json) records the or
 python3 -B tools/d3300_unicorn_hif_glyph.py "$D3300_B_FIRMWARE" | diff -u reports/verified-unicorn-hif-glyph.json -
 python3 -B -m unittest -v tests.test_b_thumb_caption_probe
 ```
+
+## Milestone 9: verified stock raster output
+
+The [software framebuffer check](reports/d3300-c102-hif-raster.md) runs the original HIF glyph-to-path, transform, edge scanner and type-3 compositor into a strict 64×64 host buffer. I, L and Cyrillic т match the independent reference at every pixel, including antialiased borders. The released Unicorn 2.1.4 passes the narrow staged row check, while the full scan needs the pinned upstream ROM-independent ARM Thumb memory-hook fix. No change was applied to the firmware and the full-scan guard remains active. Physical LCD refresh and natural cold-start frame ordering remain open.

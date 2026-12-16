@@ -90,6 +90,23 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual(observed["glyphs"][-1]["contour_ends"], [17, 41])
         self.assertEqual(len(observed["negative_controls"]), 3)
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_hif_row_compositor(self):
+        from d3300_unicorn_hif_glyph import check_layout
+        from d3300_unicorn_hif_raster import row_proof
+
+        expected = json.loads((ROOT / "reports/verified-unicorn-hif-row.json").read_text())
+        self.assertEqual(row_proof(self.stock, check_layout(self.stock)), expected)
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
+                         "requires the upstream-fixed Unicorn native library")
+    def test_unicorn_stock_hif_full_frame_raster(self):
+        from d3300_unicorn_hif_glyph import check_layout
+        from d3300_unicorn_hif_raster import frame_proof
+
+        expected = json.loads((ROOT / "reports/verified-unicorn-hif-raster.json").read_text())
+        self.assertEqual(frame_proof(self.stock, check_layout(self.stock)), expected)
+
 
 if __name__ == "__main__":
     unittest.main()
