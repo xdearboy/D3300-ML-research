@@ -56,10 +56,10 @@ returns a stock error and does not overwrite the output. The host supplies
 the GPU surface record with two opaque values that have no mapped pixel
 bytes. It composes confirmed instruction slices, not a single live boot.
 
-The remaining prerequisite for a coherent stock-render-to-display test is
-the allocator/producer that fills the fields of the actual graphics
-surface and its first valid GPU draw. Do not turn the source-word fixture
-into proof that the stock INFO composite was drawn or visible.
+The [graphics-pool follow-up](d3300-c102-info-gpu-pool.md) resolves how
+the two source values reach the actual graphics descriptor. A coherent
+stock-render-to-display test still needs a verified GPU draw to a selected
+buffer. The source-word fixture does not show a visible INFO composite.
 
 ```sh
 python3 -B tools/d3300_unicorn_info_gpu_source.py "$D3300_B_FIRMWARE" \

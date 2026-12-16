@@ -134,3 +134,13 @@ the result, and the LCD layer accessor reads it and preserves or clears the
 source-update flag. These are separate guarded stock instruction slices
 on seeded data, not real GPU rendering.
 [Owner, source ABI, controls and repro](reports/d3300-c102-info-gpu-source.md).
+
+## Milestone 14: source values from the stock graphics pool
+
+The real C1.02 size planner, address writer, device-zero pair selector
+and surface metadata parser agree on the two ordinary INFO source values.
+The A32 query returns both from the real attribute fields. The platform
+display call is omitted without emulating its effects; neither backing
+range is accessed. The actual first GPU draw and the physical screen
+remain unverified.
+[Pool metadata and reproducible controls](reports/d3300-c102-info-gpu-pool.md).

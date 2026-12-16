@@ -136,7 +136,7 @@ def constructor(data: bytes) -> tuple[bytes, int]:
     return obj, len(trace)
 
 
-def query(data: bytes, choice: str, attribute: int = ATTR) -> dict:
+def query(data: bytes, choice: str, attribute: int = ATTR, fields=(FIELD_88, FIELD_92)) -> dict:
     original = ((0x9164AD74, 0x9164AF68), (0x91656B0C, 0x91656B18))
     windows = tuple((rt(lo), rt(hi)) for lo, hi in original)
     mem = make(data, ())
@@ -145,13 +145,13 @@ def query(data: bytes, choice: str, attribute: int = ATTR) -> dict:
     mem.map(rt(0x91656B18), read(data, 0x91656B18, 4), "r")
     mem.map(GPU_STATUS, bytes(4), "rw")
     desc = bytearray(112)
-    struct.pack_into("<3I", desc, 84, int(choice == "side-88"), FIELD_88, FIELD_92)
+    struct.pack_into("<3I", desc, 84, int(choice == "side-88"), *fields)
     mem.map(SURFACE, desc, "r")
     mem.map(QUERY_OUT, struct.pack("<I", 0xFFFFFFFF), "rw")
     cpu, arm, trace = run_cpu(mem, registers(0, SURFACE, attribute, QUERY_OUT, thumb=False),
                               windows[0][0], RET, windows, limit=LIMIT, thumb=False)
     output, status = (struct.unpack("<I", cpu.mem_read(addr, 4))[0] for addr in (QUERY_OUT, GPU_STATUS))
-    value = FIELD_88 if choice == "side-88" else FIELD_92
+    value = fields[0 if choice == "side-88" else 1]
     expected = (value, 0x3000, 1) if attribute == ATTR else (0xFFFFFFFF, 0x3004, 0)
     assert_equal((output, status, cpu.reg_read(arm.UC_ARM_REG_R0)), expected, "stock surface selector")
     return {"choice": choice, "attribute": h(attribute), "output": h(output), "status": h(status),
