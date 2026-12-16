@@ -211,3 +211,12 @@ the real handler acknowledges only the injected matching completion bit,
 then reaches the signal for the same stock semaphore that submit waits
 on. Completion is injected, not a GPU raster result.
 [Initializer and IRQ evidence](reports/d3300-c102-info-gpu-irq.md).
+
+## Milestone 22: stock GPU command ring addresses, not arbitrary offsets
+
+The original area initializer and allocator establish the command workspace
+`0x2DD00000..0x2E82ABFF` and three real slot values in a fresh-area fixture.
+The original flip and isolated actual rectangle packets both reach
+synthetic submit registers at the authentic slot address. This is still
+CPU-produced data prior to GPU consumption.
+[Actual command-pool addresses and submissions](reports/d3300-c102-info-gpu-command-pool.md).

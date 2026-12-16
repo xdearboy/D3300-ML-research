@@ -60,7 +60,8 @@ def allocate(data):
                          "slots": [h(x) for x in offsets], "initial_slot": 0}
 
 
-def submit(data, slots, ring, generated, *, busy=False, empty=False, index=None):
+def submit(data, slots, ring, generated, *, busy=False, empty=False, index=None, aperture=MMIO,
+           command_memory=0x2000C000):
     original = ((0x916185D8, 0x916185EC), (0x91613764, 0x916137D4),
                 (0x9164F74C, 0x9164F764), (0x9164F6D0, 0x9164F6EC), (0x91657BA8, 0x91657BB4))
     mem, windows = machinery(data, original, (0x91617688, 0x91614564, 0x91614568, 0x9161456C, 0x91614570,
@@ -69,20 +70,20 @@ def submit(data, slots, ring, generated, *, busy=False, empty=False, index=None)
     if index is not None:
         slot = index
         offset = struct.unpack_from("<I", slots, 4*slot)[0]
-    staged = b"" if empty else struct.pack("<2I", *generated)
+    staged = b"" if empty else struct.pack(f"<{len(generated)}I", *generated)
     command_words = len(staged)//4
     mutation = "r" if (busy or empty) else "rw"
     mem.map(RING, struct.pack("<4I", offset, capacity, command_words, slot), mutation)
     mem.map(SLOT_TABLE, slots, "r")
     mem.map(0x10138C84, b"\xCC"*4, "rw")  # software submit flag of this routine
-    mem.map(0x1013DBBC, struct.pack("<I", MMIO), "r")
+    mem.map(0x1013DBBC, struct.pack("<I", aperture), "r")
     if not empty:
         # A declaration of immutable ready/busy status is the entire fake
         # peripheral. The two eventual writes are captured, never executed
         # against any real hardware. All other addresses remain unmapped.
-        mem.map(MMIO+32, struct.pack("<I", 2 if busy else 0), "r")
-    mem.map(MMIO+80, b"\xCC"*8, mutation)
-    mem.map(0x2000C000+offset, staged or b"\xCC"*8, "r")
+        mem.map(aperture+32, struct.pack("<I", 2 if busy else 0), "r")
+    mem.map(aperture+80, b"\xCC"*8, mutation)
+    mem.map(command_memory+offset, staged or b"\xCC"*8, "r")
     try:
         cpu, _, trace = run_cpu(mem, registers(thumb=False), rt(original[0][0]), RET, windows,
                                 thumb=False, limit=128 if busy else LIMIT)
@@ -92,7 +93,7 @@ def submit(data, slots, ring, generated, *, busy=False, empty=False, index=None)
         return {"result": "busy status never grants submission", "fault": str(exc)}
     if busy:
         raise ProbeFault("a busy status incorrectly advanced the GPU slot")
-    registers_out = bytes(cpu.mem_read(MMIO+80, 8))
+    registers_out = bytes(cpu.mem_read(aperture+80, 8))
     words = struct.unpack("<2I", registers_out)
     if empty:
         assert_equal(registers_out, b"\xCC"*8, "empty slot returns without touching device inputs")
@@ -102,7 +103,7 @@ def submit(data, slots, ring, generated, *, busy=False, empty=False, index=None)
     next_offset = struct.unpack_from("<I", slots, 4*next_slot)[0]
     assert_equal(struct.unpack("<4I", cpu.mem_read(RING, 16)), (next_offset, capacity, 0, next_slot),
                  "stock submit resets pending words and advances three-slot ring")
-    assert_equal(cpu.mem_read(0x2000C000+offset, len(staged)), staged, "opaque command memory unchanged")
+    assert_equal(cpu.mem_read(command_memory+offset, len(staged)), staged, "opaque command memory unchanged")
     return {"instructions": len(trace), "submitted_slot": slot, "next_slot": next_slot,
             "writes": {"0x50": h(words[0]), "0x54": words[1]}, "remaining_words": 0}
 

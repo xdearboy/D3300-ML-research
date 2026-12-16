@@ -230,6 +230,17 @@ class StockProbeTests(unittest.TestCase):
                          actual["hardware_wait"]["wait_arguments"][:2])
         self.assertFalse(actual["controls"]["no_status"]["would_signal"])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_gpu_command_pool(self):
+        from d3300_unicorn_info_gpu_command_pool import verify as verify_command_pool
+
+        expected = json.loads((ROOT / "reports/verified-info-gpu-command-pool.json").read_text())
+        actual = verify_command_pool(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["allocation"]["allocations"], ["0x2DD00000", "0x2DD02000", "0x2DD04000"])
+        self.assertEqual(actual["rectangle_packet_submission"]["submit"]["writes"],
+                         {"0x50": "0x2DD00000", "0x54": 21})
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):

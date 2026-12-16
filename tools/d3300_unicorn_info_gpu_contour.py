@@ -46,7 +46,7 @@ def static(data):
             "coordinate_reader_call": loc(0x916154DC), "ring_store": loc(0x9164F424)}
 
 
-def compile_edges(data, outline, ring, *, width, height, empty=False):
+def compile_edges(data, outline, ring, *, width, height, empty=False, command_memory=RING_MEM):
     # Genuine path, segment, and coordinate buffers from the stock append
     # pipeline. Only temporary cache/ring state and the empty control are host inputs.
     path, segments, coords, _ = outline
@@ -81,13 +81,13 @@ def compile_edges(data, outline, ring, *, width, height, empty=False):
     mem.map(COORDS, coords[:nc*4], "r")
     mem.map(LAST, bytes(4), "rw")
     mem.map(RING, ring, "rw")
-    mem.map(RING_APERTURE, struct.pack("<I", RING_MEM), "r")
+    mem.map(RING_APERTURE, struct.pack("<I", command_memory), "r")
     offset = struct.unpack_from("<I", ring)[0]
-    mem.map(RING_MEM+offset, b"\xCC"*128, "rw")
+    mem.map(command_memory+offset, b"\xCC"*128, "rw")
     cpu, _, walk_trace = run_cpu(mem, registers(PATH, thumb=False), rt(WALK), RET, windows,
                                  limit=LIMIT, thumb=False, vfp=True)
     count, = struct.unpack("<I", cpu.mem_read(RING+8, 4))
-    commands = bytes(cpu.mem_read(RING_MEM+offset, 128))
+    commands = bytes(cpu.mem_read(command_memory+offset, 128))
     a, b = width/2, height/2
     corners = [(-a, -b), (a, -b), (a, b), (-a, b), (-a, -b)]
     expected = [] if empty else geometry_packets(corners)

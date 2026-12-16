@@ -52,7 +52,8 @@ def store_packet(selector, value):
     return (0x48000001 | selector << 12, value)
 
 
-def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=False, aperture=MMIO):
+def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=False,
+            aperture=MMIO, command_memory=GPU_RAM):
     original = ((0x9163DFF0, 0x9163E0B8), (0x916487F0, 0x91648818), (0x91656B0C, 0x91656B18),
                 (0x9165A97C, 0x9165A99C), (0x916236B0, 0x916236D8),
                 (0x9161E464, 0x9161E4F0), (0x9161E4F0, 0x9161E538),
@@ -78,7 +79,7 @@ def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=Fal
     mem.map(GPU, gpu_state, "rw")
     for addr in (FRONT, BACK, BLOCK, SURFACE, VG, VG_CTX+1108, CTX):
         mem.map(addr, state[addr], "rw" if addr in (BLOCK, SURFACE) else "r")
-    mem.map(RING_PTR, struct.pack("<I", GPU_RAM), "r")
+    mem.map(RING_PTR, struct.pack("<I", command_memory), "r")
     mem.map(RING_PTR-4, struct.pack("<I", aperture), "r")
     mem.map(IRQ_MASK, bytes(4), "r" if busy else "rw")
     mem.map(aperture+0x20, struct.pack("<I", 2 if busy else 0), "r")
@@ -90,7 +91,7 @@ def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=Fal
     offset, capacity, count, _ = struct.unpack("<4I", ring)
     assert_equal(count, 0, "stock ring starts empty")
     assert_equal(capacity, 2048, "stock allocated command space")
-    mem.map(GPU_RAM+offset, b"\xCC"*128, "rw")
+    mem.map(command_memory+offset, b"\xCC"*128, "rw")
     regs = registers(thumb=False)
     regs[1] = 0x3084
     regs[4:8] = [SURFACE, SURFACE, VG_API-1, CTX]
@@ -105,7 +106,7 @@ def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=Fal
     if busy:
         raise ProbeFault("busy device permitted submission")
     count, = struct.unpack("<I", cpu.mem_read(GPU+132, 4))
-    cmd = bytes(cpu.mem_read(GPU_RAM+offset, 128))
+    cmd = bytes(cpu.mem_read(command_memory+offset, 128))
     new_index = 1-pre_index
     pitch, fmt = struct.unpack_from("<2I", gpu_state, 60)
     packed_pitch = ((pitch*8//fmt)<<16) | struct.unpack_from("<I", gpu_state, 48)[0]
