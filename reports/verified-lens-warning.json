@@ -1,0 +1,562 @@
+{
+  "format": 1,
+  "artifact": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+    "rom_base": "0x90020000"
+  },
+  "localizer": {
+    "class": "CGUICText",
+    "vtable": {
+      "rom": "0x9154AD70",
+      "file_offset": "0x0152AD70"
+    },
+    "rtti": {
+      "rom": "0x915085F0",
+      "file_offset": "0x014E85F0"
+    },
+    "name": {
+      "rom": "0x9151557F",
+      "file_offset": "0x014F557F"
+    },
+    "slots": [
+      {
+        "rom": "0x9154AD7C",
+        "file_offset": "0x0152AD7C",
+        "words": [
+          "0x90165AE9"
+        ],
+        "observed": "CGUICText +0xc"
+      }
+    ]
+  },
+  "layout": {
+    "tables": 36,
+    "offsets": 1455,
+    "complete_ids": [
+      0,
+      1453
+    ],
+    "selector_array": {
+      "rom": "0x91429318",
+      "file_offset": "0x01409318"
+    }
+  },
+  "literal_refs": [
+    {
+      "rom": "0x90165AEE",
+      "file_offset": "0x00145AEE",
+      "pool": {
+        "rom": "0x90165BD4",
+        "file_offset": "0x00145BD4"
+      },
+      "value": {
+        "rom": "0x91429318",
+        "file_offset": "0x01409318"
+      },
+      "observed": "locale selector lookup"
+    },
+    {
+      "rom": "0x90165AFE",
+      "file_offset": "0x00145AFE",
+      "pool": {
+        "rom": "0x90165BE8",
+        "file_offset": "0x00145BE8"
+      },
+      "value": {
+        "rom": "0x90914F9C",
+        "file_offset": "0x008F4F9C"
+      },
+      "observed": "offsets array pointers"
+    },
+    {
+      "rom": "0x90165B00",
+      "file_offset": "0x00145B00",
+      "pool": {
+        "rom": "0x90165BEC",
+        "file_offset": "0x00145BEC"
+      },
+      "value": {
+        "rom": "0x9091502C",
+        "file_offset": "0x008F502C"
+      },
+      "observed": "encoded text array pointers"
+    },
+    {
+      "rom": "0x9016595C",
+      "file_offset": "0x0014595C",
+      "pool": {
+        "rom": "0x90165BD0",
+        "file_offset": "0x00145BD0"
+      },
+      "value": {
+        "rom": "0x90646ADE",
+        "file_offset": "0x00626ADE"
+      },
+      "observed": "index-to-code-unit table"
+    }
+  ],
+  "captions": [
+    {
+      "language": "en",
+      "decoder_selector": 3,
+      "table_index": 1,
+      "id": 149,
+      "offset_table": {
+        "rom": "0x90676AFC",
+        "file_offset": "0x00656AFC"
+      },
+      "offset_words": {
+        "rom": "0x90676D50",
+        "file_offset": "0x00656D50"
+      },
+      "data_table": {
+        "rom": "0x906781B8",
+        "file_offset": "0x006581B8"
+      },
+      "payload": {
+        "rom": "0x9067994A",
+        "file_offset": "0x0065994A"
+      },
+      "offsets": [
+        6034,
+        6057
+      ],
+      "utf8_sha256": "791fa59be4e9022a179a67d6e090b3d53d597069961f39221859c0bfb0ce5a4d"
+    },
+    {
+      "language": "en",
+      "decoder_selector": 3,
+      "table_index": 1,
+      "id": 150,
+      "offset_table": {
+        "rom": "0x90676AFC",
+        "file_offset": "0x00656AFC"
+      },
+      "offset_words": {
+        "rom": "0x90676D54",
+        "file_offset": "0x00656D54"
+      },
+      "data_table": {
+        "rom": "0x906781B8",
+        "file_offset": "0x006581B8"
+      },
+      "payload": {
+        "rom": "0x90679961",
+        "file_offset": "0x00659961"
+      },
+      "offsets": [
+        6057,
+        6074
+      ],
+      "utf8_sha256": "a27fdb0e0d99e948938658d928eb965b8e892b378a66b6f6fe97258bc704f538",
+      "text": "Lens not attached"
+    },
+    {
+      "language": "en",
+      "decoder_selector": 3,
+      "table_index": 1,
+      "id": 151,
+      "offset_table": {
+        "rom": "0x90676AFC",
+        "file_offset": "0x00656AFC"
+      },
+      "offset_words": {
+        "rom": "0x90676D58",
+        "file_offset": "0x00656D58"
+      },
+      "data_table": {
+        "rom": "0x906781B8",
+        "file_offset": "0x006581B8"
+      },
+      "payload": {
+        "rom": "0x90679972",
+        "file_offset": "0x00659972"
+      },
+      "offsets": [
+        6074,
+        6095
+      ],
+      "utf8_sha256": "6e54a36811c93e0b54571af3a2813996290d8aaab8d8fc9ac142e58bc6de8ca3"
+    },
+    {
+      "language": "en",
+      "decoder_selector": 3,
+      "table_index": 1,
+      "id": 217,
+      "offset_table": {
+        "rom": "0x90676AFC",
+        "file_offset": "0x00656AFC"
+      },
+      "offset_words": {
+        "rom": "0x90676E60",
+        "file_offset": "0x00656E60"
+      },
+      "data_table": {
+        "rom": "0x906781B8",
+        "file_offset": "0x006581B8"
+      },
+      "payload": {
+        "rom": "0x9067A918",
+        "file_offset": "0x0065A918"
+      },
+      "offsets": [
+        10080,
+        10143
+      ],
+      "utf8_sha256": "f228dd1f3a6eb53a39f92095f09848cb69beb61cbef6f1b90e0a575f78d9c31c"
+    },
+    {
+      "language": "ru",
+      "decoder_selector": 15,
+      "table_index": 11,
+      "id": 149,
+      "offset_table": {
+        "rom": "0x9071C290",
+        "file_offset": "0x006FC290"
+      },
+      "offset_words": {
+        "rom": "0x9071C4E4",
+        "file_offset": "0x006FC4E4"
+      },
+      "data_table": {
+        "rom": "0x9071D94C",
+        "file_offset": "0x006FD94C"
+      },
+      "payload": {
+        "rom": "0x9071F8E6",
+        "file_offset": "0x006FF8E6"
+      },
+      "offsets": [
+        8090,
+        8108
+      ],
+      "utf8_sha256": "595451fdca4789526f7df2ac09855e0eeb96eb6a971fd00a3d418279f347e9e2"
+    },
+    {
+      "language": "ru",
+      "decoder_selector": 15,
+      "table_index": 11,
+      "id": 150,
+      "offset_table": {
+        "rom": "0x9071C290",
+        "file_offset": "0x006FC290"
+      },
+      "offset_words": {
+        "rom": "0x9071C4E8",
+        "file_offset": "0x006FC4E8"
+      },
+      "data_table": {
+        "rom": "0x9071D94C",
+        "file_offset": "0x006FD94C"
+      },
+      "payload": {
+        "rom": "0x9071F8F8",
+        "file_offset": "0x006FF8F8"
+      },
+      "offsets": [
+        8108,
+        8133
+      ],
+      "utf8_sha256": "411ab721bb18d50893b7ce6039d225aa25b283ab61b8ed842289e8525affb8d8",
+      "text": "Объектив не присоединен"
+    },
+    {
+      "language": "ru",
+      "decoder_selector": 15,
+      "table_index": 11,
+      "id": 151,
+      "offset_table": {
+        "rom": "0x9071C290",
+        "file_offset": "0x006FC290"
+      },
+      "offset_words": {
+        "rom": "0x9071C4EC",
+        "file_offset": "0x006FC4EC"
+      },
+      "data_table": {
+        "rom": "0x9071D94C",
+        "file_offset": "0x006FD94C"
+      },
+      "payload": {
+        "rom": "0x9071F911",
+        "file_offset": "0x006FF911"
+      },
+      "offsets": [
+        8133,
+        8160
+      ],
+      "utf8_sha256": "3fe8e9e3354b8d4bffaf593aac44d77b47caa38f9282a3a85839d9d71f06e7e9"
+    },
+    {
+      "language": "ru",
+      "decoder_selector": 15,
+      "table_index": 11,
+      "id": 217,
+      "offset_table": {
+        "rom": "0x9071C290",
+        "file_offset": "0x006FC290"
+      },
+      "offset_words": {
+        "rom": "0x9071C5F4",
+        "file_offset": "0x006FC5F4"
+      },
+      "data_table": {
+        "rom": "0x9071D94C",
+        "file_offset": "0x006FD94C"
+      },
+      "payload": {
+        "rom": "0x90720CD6",
+        "file_offset": "0x00700CD6"
+      },
+      "offsets": [
+        13194,
+        13280
+      ],
+      "utf8_sha256": "b633c8af3235c44bf2a7941c757e36192f54c54f9a279bd89afb47bbfffe4321"
+    }
+  ],
+  "info_table": {
+    "rom": "0x91691AEC",
+    "file_offset": "0x01671AEC",
+    "rows": 84,
+    "stride": 40,
+    "id_offset": 12,
+    "excluded_ids": [
+      150,
+      217
+    ]
+  },
+  "verified_non_info_owners": [
+    {
+      "class": "CPLAYPlayingMovie",
+      "vtable": {
+        "rom": "0x915206C4",
+        "file_offset": "0x015006C4"
+      },
+      "rtti": {
+        "rom": "0x91502B20",
+        "file_offset": "0x014E2B20"
+      },
+      "name": {
+        "rom": "0x9150B23B",
+        "file_offset": "0x014EB23B"
+      },
+      "slots": [
+        {
+          "rom": "0x9152070C",
+          "file_offset": "0x0150070C",
+          "words": [
+            "0x901F8D7B"
+          ],
+          "observed": "CPLAYPlayingMovie +0x48"
+        },
+        {
+          "rom": "0x91520714",
+          "file_offset": "0x01500714",
+          "words": [
+            "0x901F8E31"
+          ],
+          "observed": "CPLAYPlayingMovie +0x50"
+        }
+      ]
+    },
+    {
+      "class": "CMENUPhotoCusPicDelView",
+      "vtable": {
+        "rom": "0x91533708",
+        "file_offset": "0x01513708"
+      },
+      "rtti": {
+        "rom": "0x915058FC",
+        "file_offset": "0x014E58FC"
+      },
+      "name": {
+        "rom": "0x9150F9FB",
+        "file_offset": "0x014EF9FB"
+      },
+      "slots": [
+        {
+          "rom": "0x91533834",
+          "file_offset": "0x01513834",
+          "words": [
+            "0x900619C1"
+          ],
+          "observed": "CMENUPhotoCusPicDelView +0x12c"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "rom": "0x90165AEC",
+      "file_offset": "0x00145AEC",
+      "bytes": "0e46",
+      "observed": "save input resource ID from r1"
+    },
+    {
+      "rom": "0x90165AFA",
+      "file_offset": "0x00145AFA",
+      "bytes": "51f82250",
+      "observed": "r5 indexes the locale selector array with r2"
+    },
+    {
+      "rom": "0x90165B02",
+      "file_offset": "0x00145B02",
+      "bytes": "51f8251052f8252051f826c0cb5802eb0c01a3eb0c02",
+      "observed": "pick two localized tables; use offset[id] and offset[id+1] to get the input span"
+    },
+    {
+      "rom": "0x90165964",
+      "file_offset": "0x00145964",
+      "bytes": "18f803605fea066e08d508eb030e06f07f065b1c9ef801e04eea0626",
+      "observed": "on high bit set, consume second byte and form 15-bit index"
+    },
+    {
+      "rom": "0x90165986",
+      "file_offset": "0x00145986",
+      "bytes": "37f816602ef81460",
+      "observed": "16-bit lookup and store"
+    },
+    {
+      "rom": "0x901F8D92",
+      "file_offset": "0x001D8D92",
+      "bytes": "032e24d0",
+      "observed": "movie callback compares selector 3"
+    },
+    {
+      "rom": "0x901F8DE0",
+      "file_offset": "0x001D8DE0",
+      "bytes": "00229621",
+      "observed": "movie slot +0x48 chooses resource 150"
+    },
+    {
+      "rom": "0x901F8E44",
+      "file_offset": "0x001D8E44",
+      "bytes": "032927d0",
+      "observed": "second movie callback compares selector 3"
+    },
+    {
+      "rom": "0x901F8E98",
+      "file_offset": "0x001D8E98",
+      "bytes": "00229621",
+      "observed": "movie slot +0x50 chooses resource 150"
+    },
+    {
+      "rom": "0x90061B10",
+      "file_offset": "0x00041B10",
+      "bytes": "00200246009096214ff4c8732046",
+      "observed": "menu path chooses resource 150"
+    },
+    {
+      "rom": "0x90255772",
+      "file_offset": "0x00235772",
+      "bytes": "41466846",
+      "observed": "menu renderer preserves resource in r8 and forwards it"
+    },
+    {
+      "rom": "0x90263C4A",
+      "file_offset": "0x00243C4A",
+      "bytes": "01607047",
+      "observed": "word setter records resource ID at payload +0"
+    },
+    {
+      "rom": "0x9025577A",
+      "file_offset": "0x0023577A",
+      "bytes": "206b0168ca6b69469047",
+      "observed": "menu renderer submits payload to widget +0x3C"
+    },
+    {
+      "rom": "0x90091DD8",
+      "file_offset": "0x00071DD8",
+      "bytes": "d925",
+      "observed": "independent branch uses resource 217, not 150"
+    },
+    {
+      "rom": "0x90091E58",
+      "file_offset": "0x00071E58",
+      "bytes": "d4f8d80001688a6b69469047",
+      "observed": "separate path submits payload to widget +0x38"
+    }
+  ],
+  "branches": [
+    {
+      "rom": "0x90165B1E",
+      "file_offset": "0x00145B1E",
+      "target": {
+        "rom": "0x90165904",
+        "file_offset": "0x00145904"
+      },
+      "observed": "indexed payload goes to text decoder"
+    },
+    {
+      "rom": "0x901F8DE4",
+      "file_offset": "0x001D8DE4",
+      "target": {
+        "rom": "0x901F8E1A",
+        "file_offset": "0x001D8E1A"
+      },
+      "observed": "movie warning branch"
+    },
+    {
+      "rom": "0x901F8E1A",
+      "file_offset": "0x001D8E1A",
+      "target": {
+        "rom": "0x901F856E",
+        "file_offset": "0x001D856E"
+      },
+      "observed": "movie warning handler"
+    },
+    {
+      "rom": "0x901F8E9C",
+      "file_offset": "0x001D8E9C",
+      "target": {
+        "rom": "0x901F8EC6",
+        "file_offset": "0x001D8EC6"
+      },
+      "observed": "second movie warning branch"
+    },
+    {
+      "rom": "0x901F8EC6",
+      "file_offset": "0x001D8EC6",
+      "target": {
+        "rom": "0x901F856E",
+        "file_offset": "0x001D856E"
+      },
+      "observed": "same movie warning handler"
+    },
+    {
+      "rom": "0x90061B1E",
+      "file_offset": "0x00041B1E",
+      "target": {
+        "rom": "0x90255700",
+        "file_offset": "0x00235700"
+      },
+      "observed": "menu warning renderer"
+    },
+    {
+      "rom": "0x90255776",
+      "file_offset": "0x00235776",
+      "target": {
+        "rom": "0x90263C4A",
+        "file_offset": "0x00243C4A"
+      },
+      "observed": "write the menu resource ID to the payload"
+    },
+    {
+      "rom": "0x90091DE4",
+      "file_offset": "0x00071DE4",
+      "target": {
+        "rom": "0x90263C4A",
+        "file_offset": "0x00243C4A"
+      },
+      "observed": "write distinct folded-lens resource ID to the payload"
+    }
+  ],
+  "limits": [
+    "The table has other locales; only these selected resources in English/Russian were classified.",
+    "Static menu/movie references do not establish the ISO INFO footer consumer.",
+    "The INFO +12 comparison does not exclude other tables or a resource computed at runtime.",
+    "Physical first frame, device ordering and A-to-B transport are not established."
+  ]
+}

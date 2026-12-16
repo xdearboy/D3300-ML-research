@@ -1,0 +1,50 @@
+{
+  "input": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "cpu": "bounded ARM Thumb-2 opcode interpreter",
+  "start": {
+    "rom": "0x90165964",
+    "file_offset": "0x00145964"
+  },
+  "stop_before": {
+    "rom": "0x90165998",
+    "file_offset": "0x00145998"
+  },
+  "caps": {
+    "instructions": 4096,
+    "seconds": 0.25
+  },
+  "cases": [
+    {
+      "language": "en",
+      "resource": 150,
+      "payload_rom": "0x90679961",
+      "text": "Lens not attached",
+      "utf16_code_units": 17,
+      "executed_instructions": 204,
+      "branch_taken": {
+        "PL": 17,
+        "HI": 16
+      },
+      "bytes_consumed": 17,
+      "exit_pc": "0x90165998"
+    },
+    {
+      "language": "ru",
+      "resource": 150,
+      "payload_rom": "0x9071F8F8",
+      "text": "Объектив не присоединен",
+      "utf16_code_units": 23,
+      "executed_instructions": 286,
+      "branch_taken": {
+        "PL": 21,
+        "HI": 22
+      },
+      "bytes_consumed": 25,
+      "exit_pc": "0x90165998"
+    }
+  ],
+  "limits": "Seeded text loop only; no whole function, reset, RTOS, MMIO, or actual LCD renderer."
+}

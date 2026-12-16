@@ -1,0 +1,137 @@
+{
+  "engine": "Unicorn Cortex-A9 Thumb-2 (not board/CPU identification)",
+  "image_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "windows": [
+    {
+      "rom": "0x90165904",
+      "file_offset": "0x00145904",
+      "end_exclusive": {
+        "rom": "0x901659AE",
+        "file_offset": "0x001459AE"
+      }
+    },
+    {
+      "rom": "0x90165AE8",
+      "file_offset": "0x00145AE8",
+      "end_exclusive": {
+        "rom": "0x90165BAC",
+        "file_offset": "0x00145BAC"
+      }
+    }
+  ],
+  "caps": {
+    "instructions": 4096,
+    "seconds": 0.25
+  },
+  "stock_cold": [
+    {
+      "caller_entry": "0x90165AE8",
+      "return_pc": "0x90165BAC",
+      "selector": 3,
+      "resource": 150,
+      "text": "Lens not attached",
+      "output_bytes": 34,
+      "output_buffer_offset": 0,
+      "instructions": 309,
+      "decoder_loop_traversals": 17,
+      "font_data_pointer": "0x905B8470",
+      "font_metadata_word": "0x00029BCD",
+      "per_resource_metrics": [
+        0,
+        0
+      ],
+      "font_metadata_bytes": [
+        36,
+        75,
+        100,
+        0,
+        0
+      ],
+      "mapped_regions": 23,
+      "declared_bytes": 228598
+    },
+    {
+      "caller_entry": "0x90165AE8",
+      "return_pc": "0x90165BAC",
+      "selector": 15,
+      "resource": 150,
+      "text": "Объектив не присоединен",
+      "output_bytes": 46,
+      "output_buffer_offset": 0,
+      "instructions": 391,
+      "decoder_loop_traversals": 23,
+      "font_data_pointer": "0x905B8470",
+      "font_metadata_word": "0x00029BCD",
+      "per_resource_metrics": [
+        0,
+        0
+      ],
+      "font_metadata_bytes": [
+        36,
+        75,
+        100,
+        0,
+        0
+      ],
+      "mapped_regions": 23,
+      "declared_bytes": 228598
+    }
+  ],
+  "stock_warm": [
+    {
+      "caller_entry": "0x90165AE8",
+      "return_pc": "0x90165BAC",
+      "selector": 3,
+      "resource": 150,
+      "text": "Lens not attached",
+      "output_bytes": 34,
+      "output_buffer_offset": 0,
+      "instructions": 94,
+      "decoder_loop_traversals": 0,
+      "font_data_pointer": "0x905B8470",
+      "font_metadata_word": "0x00029BCD",
+      "per_resource_metrics": [
+        0,
+        0
+      ],
+      "font_metadata_bytes": [
+        36,
+        75,
+        100,
+        0,
+        0
+      ],
+      "mapped_regions": 23,
+      "declared_bytes": 228598
+    },
+    {
+      "caller_entry": "0x90165AE8",
+      "return_pc": "0x90165BAC",
+      "selector": 15,
+      "resource": 150,
+      "text": "Объектив не присоединен",
+      "output_bytes": 46,
+      "output_buffer_offset": 0,
+      "instructions": 94,
+      "decoder_loop_traversals": 0,
+      "font_data_pointer": "0x905B8470",
+      "font_metadata_word": "0x00029BCD",
+      "per_resource_metrics": [
+        0,
+        0
+      ],
+      "font_metadata_bytes": [
+        36,
+        75,
+        100,
+        0,
+        0
+      ],
+      "mapped_regions": 23,
+      "declared_bytes": 228598
+    }
+  ],
+  "second_cached_offset": 46,
+  "unmapped_metadata_guard": "undeclared w at 0xF1000000 (4 bytes), PC=0x90165B58",
+  "limits": "Full CGUICText lookup and its decoder, not font rasterization, first frame or natural boot."
+}

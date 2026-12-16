@@ -1,0 +1,2051 @@
+{
+  "version": "Nikon D3300 B C1.02",
+  "firmware_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "rom_base": "0x90020000",
+  "method": "Matches stock file identity, decodes direct branches, literal pools, indexed tables and C++ RTTI; never executes firmware.",
+  "classes": [
+    {
+      "class": "CJFBSTask",
+      "vtable": {
+        "rom": "0x9154B0DC",
+        "file_offset": "0x0152B0DC"
+      },
+      "rtti": {
+        "rom": "0x91508678",
+        "file_offset": "0x014E8678"
+      },
+      "name": {
+        "rom": "0x915155ED",
+        "file_offset": "0x014F55ED"
+      },
+      "slots": [
+        {
+          "rom": "0x9154B0E4",
+          "file_offset": "0x0152B0E4",
+          "words": [
+            "0x9015B251"
+          ],
+          "observed": "CJFBSTask +0x8"
+        },
+        {
+          "rom": "0x9154B0F8",
+          "file_offset": "0x0152B0F8",
+          "words": [
+            "0x900208E1"
+          ],
+          "observed": "CJFBSTask +0x1c"
+        }
+      ]
+    },
+    {
+      "class": "CJFBSServicePlugin",
+      "vtable": {
+        "rom": "0x91521B00",
+        "file_offset": "0x01501B00"
+      },
+      "rtti": {
+        "rom": "0x91502FF8",
+        "file_offset": "0x014E2FF8"
+      },
+      "name": {
+        "rom": "0x9150BA2E",
+        "file_offset": "0x014EBA2E"
+      },
+      "slots": [
+        {
+          "rom": "0x91521B00",
+          "file_offset": "0x01501B00",
+          "words": [
+            "0x90021209"
+          ],
+          "observed": "CJFBSServicePlugin +0x0"
+        }
+      ]
+    },
+    {
+      "class": "CJFBSSendMessagePlugin",
+      "vtable": {
+        "rom": "0x9152F7E4",
+        "file_offset": "0x0150F7E4"
+      },
+      "rtti": {
+        "rom": "0x915050B8",
+        "file_offset": "0x014E50B8"
+      },
+      "name": {
+        "rom": "0x9150EC8F",
+        "file_offset": "0x014EEC8F"
+      },
+      "slots": [
+        {
+          "rom": "0x9152F7E4",
+          "file_offset": "0x0150F7E4",
+          "words": [
+            "0x9002115D"
+          ],
+          "observed": "CJFBSSendMessagePlugin +0x0"
+        },
+        {
+          "rom": "0x9152F7E8",
+          "file_offset": "0x0150F7E8",
+          "words": [
+            "0x90021173"
+          ],
+          "observed": "CJFBSSendMessagePlugin +0x4"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCControlMain",
+      "vtable": {
+        "rom": "0x9151ED2C",
+        "file_offset": "0x014FED2C"
+      },
+      "rtti": {
+        "rom": "0x9150263C",
+        "file_offset": "0x014E263C"
+      },
+      "name": {
+        "rom": "0x9150AB72",
+        "file_offset": "0x014EAB72"
+      },
+      "slots": [
+        {
+          "rom": "0x9151ED38",
+          "file_offset": "0x014FED38",
+          "words": [
+            "0x90024FAB"
+          ],
+          "observed": "CSYSCControlMain +0xc"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCSysManager",
+      "vtable": {
+        "rom": "0x9151D23C",
+        "file_offset": "0x014FD23C"
+      },
+      "rtti": {
+        "rom": "0x915020C4",
+        "file_offset": "0x014E20C4"
+      },
+      "name": {
+        "rom": "0x9150A42B",
+        "file_offset": "0x014EA42B"
+      },
+      "slots": [
+        {
+          "rom": "0x9151D244",
+          "file_offset": "0x014FD244",
+          "words": [
+            "0x90326103"
+          ],
+          "observed": "CSYSCSysManager +0x8"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCSysBootUpPreInitState",
+      "vtable": {
+        "rom": "0x91540264",
+        "file_offset": "0x01520264"
+      },
+      "rtti": {
+        "rom": "0x9150720C",
+        "file_offset": "0x014E720C"
+      },
+      "name": {
+        "rom": "0x91512731",
+        "file_offset": "0x014F2731"
+      },
+      "slots": [
+        {
+          "rom": "0x9154029C",
+          "file_offset": "0x0152029C",
+          "words": [
+            "0x90332C77"
+          ],
+          "observed": "CSYSCSysBootUpPreInitState +0x38"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCSysBootUpReleaseState",
+      "vtable": {
+        "rom": "0x915402C8",
+        "file_offset": "0x015202C8"
+      },
+      "rtti": {
+        "rom": "0x91507218",
+        "file_offset": "0x014E7218"
+      },
+      "name": {
+        "rom": "0x9151274E",
+        "file_offset": "0x014F274E"
+      },
+      "slots": [
+        {
+          "rom": "0x915402D0",
+          "file_offset": "0x015202D0",
+          "words": [
+            "0x9032C24F"
+          ],
+          "observed": "CSYSCSysBootUpReleaseState +0x8"
+        },
+        {
+          "rom": "0x91540300",
+          "file_offset": "0x01520300",
+          "words": [
+            "0x9032C277"
+          ],
+          "observed": "CSYSCSysBootUpReleaseState +0x38"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCSysRunState",
+      "vtable": {
+        "rom": "0x9151EEC4",
+        "file_offset": "0x014FEEC4"
+      },
+      "rtti": {
+        "rom": "0x9150269C",
+        "file_offset": "0x014E269C"
+      },
+      "name": {
+        "rom": "0x9150ABAB",
+        "file_offset": "0x014EABAB"
+      },
+      "slots": [
+        {
+          "rom": "0x9151EECC",
+          "file_offset": "0x014FEECC",
+          "words": [
+            "0x9032C4BD"
+          ],
+          "observed": "CSYSCSysRunState +0x8"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCAppManager",
+      "vtable": {
+        "rom": "0x9151CFA8",
+        "file_offset": "0x014FCFA8"
+      },
+      "rtti": {
+        "rom": "0x91502064",
+        "file_offset": "0x014E2064"
+      },
+      "name": {
+        "rom": "0x9150A407",
+        "file_offset": "0x014EA407"
+      },
+      "slots": [
+        {
+          "rom": "0x9151CFD4",
+          "file_offset": "0x014FCFD4",
+          "words": [
+            "0x90322069"
+          ],
+          "observed": "CSYSCAppManager +0x2c"
+        }
+      ]
+    },
+    {
+      "class": "CSYSCAppInitialState",
+      "vtable": {
+        "rom": "0x9152AFEC",
+        "file_offset": "0x0150AFEC"
+      },
+      "rtti": {
+        "rom": "0x915045D8",
+        "file_offset": "0x014E45D8"
+      },
+      "name": {
+        "rom": "0x9150D9AD",
+        "file_offset": "0x014ED9AD"
+      },
+      "slots": [
+        {
+          "rom": "0x9152AFFC",
+          "file_offset": "0x0150AFFC",
+          "words": [
+            "0x90327A71"
+          ],
+          "observed": "CSYSCAppInitialState +0x10"
+        }
+      ]
+    },
+    {
+      "class": "CSTBLController",
+      "vtable": {
+        "rom": "0x9151CB48",
+        "file_offset": "0x014FCB48"
+      },
+      "rtti": {
+        "rom": "0x91502000",
+        "file_offset": "0x014E2000"
+      },
+      "name": {
+        "rom": "0x9150A3AD",
+        "file_offset": "0x014EA3AD"
+      },
+      "slots": [
+        {
+          "rom": "0x9151CB80",
+          "file_offset": "0x014FCB80",
+          "words": [
+            "0x90029013"
+          ],
+          "observed": "CSTBLController +0x38"
+        },
+        {
+          "rom": "0x9151CB8C",
+          "file_offset": "0x014FCB8C",
+          "words": [
+            "0x900290AD"
+          ],
+          "observed": "CSTBLController +0x44"
+        }
+      ]
+    },
+    {
+      "class": "CSTBLInfoView",
+      "vtable": {
+        "rom": "0x91519194",
+        "file_offset": "0x014F9194"
+      },
+      "rtti": {
+        "rom": "0x9150151C",
+        "file_offset": "0x014E151C"
+      },
+      "name": {
+        "rom": "0x915095D8",
+        "file_offset": "0x014E95D8"
+      },
+      "slots": [
+        {
+          "rom": "0x915191A8",
+          "file_offset": "0x014F91A8",
+          "words": [
+            "0x901FB3D7"
+          ],
+          "observed": "CSTBLInfoView +0x14"
+        },
+        {
+          "rom": "0x91519260",
+          "file_offset": "0x014F9260",
+          "words": [
+            "0x901FC667"
+          ],
+          "observed": "CSTBLInfoView +0xcc"
+        },
+        {
+          "rom": "0x91519264",
+          "file_offset": "0x014F9264",
+          "words": [
+            "0x901FC673"
+          ],
+          "observed": "CSTBLInfoView +0xd0"
+        }
+      ]
+    },
+    {
+      "class": "CDPCNLCDCtrl",
+      "vtable": {
+        "rom": "0x91516A40",
+        "file_offset": "0x014F6A40"
+      },
+      "rtti": {
+        "rom": "0x91500D78",
+        "file_offset": "0x014E0D78"
+      },
+      "name": {
+        "rom": "0x91508D20",
+        "file_offset": "0x014E8D20"
+      },
+      "slots": [
+        {
+          "rom": "0x91516A40",
+          "file_offset": "0x014F6A40",
+          "words": [
+            "0x902D43F5"
+          ],
+          "observed": "CDPCNLCDCtrl +0x0"
+        },
+        {
+          "rom": "0x91516A8C",
+          "file_offset": "0x014F6A8C",
+          "words": [
+            "0x9029B14D"
+          ],
+          "observed": "CDPCNLCDCtrl +0x4c"
+        },
+        {
+          "rom": "0x91516A9C",
+          "file_offset": "0x014F6A9C",
+          "words": [
+            "0x9029B1A7"
+          ],
+          "observed": "CDPCNLCDCtrl +0x5c"
+        }
+      ]
+    },
+    {
+      "class": "CDPCNTask",
+      "vtable": {
+        "rom": "0x9154ACC8",
+        "file_offset": "0x0152ACC8"
+      },
+      "rtti": {
+        "rom": "0x915085C0",
+        "file_offset": "0x014E85C0"
+      },
+      "name": {
+        "rom": "0x91515548",
+        "file_offset": "0x014F5548"
+      },
+      "slots": [
+        {
+          "rom": "0x9154ACD0",
+          "file_offset": "0x0152ACD0",
+          "words": [
+            "0x9015B251"
+          ],
+          "observed": "CDPCNTask +0x8"
+        },
+        {
+          "rom": "0x9154ACD8",
+          "file_offset": "0x0152ACD8",
+          "words": [
+            "0x9028F949"
+          ],
+          "observed": "CDPCNTask +0x10"
+        },
+        {
+          "rom": "0x9154ACE4",
+          "file_offset": "0x0152ACE4",
+          "words": [
+            "0x9028F35D"
+          ],
+          "observed": "CDPCNTask +0x1c"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "rom": "0x909151B8",
+      "file_offset": "0x008F51B8",
+      "words": [
+        "0x00000002",
+        "0x00000002",
+        "0x00000000"
+      ],
+      "observed": "initialization stage 2 invokes same service in mode 2, without copy"
+    },
+    {
+      "rom": "0x909151D0",
+      "file_offset": "0x008F51D0",
+      "words": [
+        "0x00000002",
+        "0x00000001",
+        "0x00000001"
+      ],
+      "observed": "initialization stage 4 invokes same service in mode 1, without copy"
+    },
+    {
+      "rom": "0x909151E8",
+      "file_offset": "0x008F51E8",
+      "words": [
+        "0x00000002",
+        "0x00000000",
+        "0x00000002"
+      ],
+      "observed": "initialization stage 6 invokes service in mode 0, covering INFO copy"
+    },
+    {
+      "rom": "0x9145EC94",
+      "file_offset": "0x0143EC94",
+      "words": [
+        "0x20030003",
+        "0x91563D62",
+        "0x903208C5",
+        "0x00000000"
+      ],
+      "observed": "boot completion message converter"
+    },
+    {
+      "rom": "0x9145E120",
+      "file_offset": "0x0143E120",
+      "words": [
+        "0x00000054",
+        "0x91563D62",
+        "0x00000001",
+        "0x00070000"
+      ],
+      "observed": "event 0x54 route includes object 1"
+    },
+    {
+      "rom": "0x9145FDD8",
+      "file_offset": "0x0143FDD8",
+      "words": [
+        "0x00000054",
+        "0x00000038",
+        "0x00000001"
+      ],
+      "observed": "event 0x54 invokes current SysManager state slot +56"
+    },
+    {
+      "rom": "0x9145F94C",
+      "file_offset": "0x0143F94C",
+      "words": [
+        "0x00000002",
+        "0x40000002",
+        "0x9032461D"
+      ],
+      "observed": "target 2 STBL activation parameter factory"
+    },
+    {
+      "rom": "0x9144B984",
+      "file_offset": "0x0142B984",
+      "words": [
+        "0x1012B694"
+      ],
+      "observed": "object 1 RAM pointer indirection"
+    },
+    {
+      "rom": "0x916B5614",
+      "file_offset": "0x01695614",
+      "words": [
+        "0x103DBC04"
+      ],
+      "observed": "ROM copy data for object 1 pointer"
+    },
+    {
+      "rom": "0x9144B99C",
+      "file_offset": "0x0142B99C",
+      "words": [
+        "0x1012B6A0"
+      ],
+      "observed": "object 3 RAM pointer indirection"
+    },
+    {
+      "rom": "0x916B5620",
+      "file_offset": "0x01695620",
+      "words": [
+        "0x103DBFD8"
+      ],
+      "observed": "ROM copy data for object 3 pointer"
+    }
+  ],
+  "direct_branches": [
+    {
+      "rom": "0x90020C3E",
+      "file_offset": "0x00000C3E",
+      "target": {
+        "rom": "0x900207C4",
+        "file_offset": "0x000007C4"
+      },
+      "observed": "construct CJFBSTask"
+    },
+    {
+      "rom": "0x900208F8",
+      "file_offset": "0x000008F8",
+      "target": {
+        "rom": "0x9002084A",
+        "file_offset": "0x0000084A"
+      },
+      "observed": "task startup supplies all nine initialization stages"
+    },
+    {
+      "rom": "0x90020878",
+      "file_offset": "0x00000878",
+      "target": {
+        "rom": "0x90020E28",
+        "file_offset": "0x00000E28"
+      },
+      "observed": "resolve indexed plugin"
+    },
+    {
+      "rom": "0x90020F3A",
+      "file_offset": "0x00000F3A",
+      "target": {
+        "rom": "0x90021200",
+        "file_offset": "0x00001200"
+      },
+      "observed": "install service vtable in the same subobject"
+    },
+    {
+      "rom": "0x90020F7A",
+      "file_offset": "0x00000F7A",
+      "target": {
+        "rom": "0x90021150",
+        "file_offset": "0x00001150"
+      },
+      "observed": "install send plugin in its separate subobject"
+    },
+    {
+      "rom": "0x900208C6",
+      "file_offset": "0x000008C6",
+      "target": {
+        "rom": "0x900207F8",
+        "file_offset": "0x000007F8"
+      },
+      "observed": "notify only on reaching end of the nine-stage sweep"
+    },
+    {
+      "rom": "0x90020828",
+      "file_offset": "0x00000828",
+      "target": {
+        "rom": "0x90020E5A",
+        "file_offset": "0x00000E5A"
+      },
+      "observed": "get CJFBSSendMessagePlugin object"
+    },
+    {
+      "rom": "0x90021160",
+      "file_offset": "0x00001160",
+      "target": {
+        "rom": "0x90022722",
+        "file_offset": "0x00002722"
+      },
+      "observed": "fetch CSYSCControlMain"
+    },
+    {
+      "rom": "0x90022702",
+      "file_offset": "0x00002702",
+      "target": {
+        "rom": "0x90024ED4",
+        "file_offset": "0x00004ED4"
+      },
+      "observed": "construct CSYSCControlMain"
+    },
+    {
+      "rom": "0x903208C6",
+      "file_offset": "0x003008C6",
+      "target": {
+        "rom": "0x9024146C",
+        "file_offset": "0x0022146C"
+      },
+      "observed": "event converter obtains subtype from the message"
+    },
+    {
+      "rom": "0x9024146C",
+      "file_offset": "0x0022146C",
+      "target": {
+        "rom": "0x90323A80",
+        "file_offset": "0x00303A80"
+      },
+      "observed": "extract byte at packed message +16"
+    },
+    {
+      "rom": "0x90241676",
+      "file_offset": "0x00221676",
+      "target": {
+        "rom": "0x90320B7E",
+        "file_offset": "0x00300B7E"
+      },
+      "observed": "routing lookup resolves system object"
+    },
+    {
+      "rom": "0x90320BB2",
+      "file_offset": "0x00300BB2",
+      "target": {
+        "rom": "0x90325FA8",
+        "file_offset": "0x00305FA8"
+      },
+      "observed": "construct SysManager as object 1"
+    },
+    {
+      "rom": "0x90320BCE",
+      "file_offset": "0x00300BCE",
+      "target": {
+        "rom": "0x90321BE4",
+        "file_offset": "0x00301BE4"
+      },
+      "observed": "construct AppManager as object 3"
+    },
+    {
+      "rom": "0x90325FBE",
+      "file_offset": "0x00305FBE",
+      "target": {
+        "rom": "0x9032BF5E",
+        "file_offset": "0x0030BF5E"
+      },
+      "observed": "construct SysBootUpPreInitState"
+    },
+    {
+      "rom": "0x90325FC8",
+      "file_offset": "0x00305FC8",
+      "target": {
+        "rom": "0x9032C22C",
+        "file_offset": "0x0030C22C"
+      },
+      "observed": "construct SysBootUpReleaseState"
+    },
+    {
+      "rom": "0x90325FD2",
+      "file_offset": "0x00305FD2",
+      "target": {
+        "rom": "0x9032C3BC",
+        "file_offset": "0x0030C3BC"
+      },
+      "observed": "construct SysRunState"
+    },
+    {
+      "rom": "0x9032C0C6",
+      "file_offset": "0x0030C0C6",
+      "target": {
+        "rom": "0x9032C0A2",
+        "file_offset": "0x0030C0A2"
+      },
+      "observed": "test the six PreInit readiness fields"
+    },
+    {
+      "rom": "0x9032C0D4",
+      "file_offset": "0x0030C0D4",
+      "target": {
+        "rom": "0x9032C03C",
+        "file_offset": "0x0030C03C"
+      },
+      "observed": "all-ready path"
+    },
+    {
+      "rom": "0x9032C09E",
+      "file_offset": "0x0030C09E",
+      "target": {
+        "rom": "0x90326168",
+        "file_offset": "0x00306168"
+      },
+      "observed": "switch to BootUpRelease"
+    },
+    {
+      "rom": "0x9032C27A",
+      "file_offset": "0x0030C27A",
+      "target": {
+        "rom": "0x902414F2",
+        "file_offset": "0x002214F2"
+      },
+      "observed": "register UI notification port"
+    },
+    {
+      "rom": "0x902414F2",
+      "file_offset": "0x002214F2",
+      "target": {
+        "rom": "0x90324770",
+        "file_offset": "0x00304770"
+      },
+      "observed": "notification registration, not STBL activation"
+    },
+    {
+      "rom": "0x9032C288",
+      "file_offset": "0x0030C288",
+      "target": {
+        "rom": "0x90326168",
+        "file_offset": "0x00306168"
+      },
+      "observed": "switch to Run"
+    },
+    {
+      "rom": "0x9032C522",
+      "file_offset": "0x0030C522",
+      "target": {
+        "rom": "0x902415A0",
+        "file_offset": "0x002215A0"
+      },
+      "observed": "get Obj3 (AppManager)"
+    },
+    {
+      "rom": "0x902415A2",
+      "file_offset": "0x002215A2",
+      "target": {
+        "rom": "0x90320B7E",
+        "file_offset": "0x00300B7E"
+      },
+      "observed": "object lookup with r0=3"
+    },
+    {
+      "rom": "0x90321C1E",
+      "file_offset": "0x00301C1E",
+      "target": {
+        "rom": "0x90327A48",
+        "file_offset": "0x00307A48"
+      },
+      "observed": "construct AppInitialState"
+    },
+    {
+      "rom": "0x90327B2C",
+      "file_offset": "0x00307B2C",
+      "target": {
+        "rom": "0x9032D384",
+        "file_offset": "0x0030D384"
+      },
+      "observed": "permitted Initial branch generates STBL startup"
+    },
+    {
+      "rom": "0x9032D38E",
+      "file_offset": "0x0030D38E",
+      "target": {
+        "rom": "0x90274B6C",
+        "file_offset": "0x00254B6C"
+      },
+      "observed": "zero 20-byte parameter area"
+    },
+    {
+      "rom": "0x9032D3A2",
+      "file_offset": "0x0030D3A2",
+      "target": {
+        "rom": "0x902414FE",
+        "file_offset": "0x002214FE"
+      },
+      "observed": "target=2, previous=0"
+    },
+    {
+      "rom": "0x902414FE",
+      "file_offset": "0x002214FE",
+      "target": {
+        "rom": "0x903248B4",
+        "file_offset": "0x003048B4"
+      },
+      "observed": "resolve typed app request"
+    },
+    {
+      "rom": "0x903248D2",
+      "file_offset": "0x003048D2",
+      "target": {
+        "rom": "0x90324898",
+        "file_offset": "0x00304898"
+      },
+      "observed": "resolve STBL's app type"
+    },
+    {
+      "rom": "0x903248EC",
+      "file_offset": "0x003048EC",
+      "target": {
+        "rom": "0x90324874",
+        "file_offset": "0x00304874"
+      },
+      "observed": "construct the typed payload"
+    },
+    {
+      "rom": "0x903248FA",
+      "file_offset": "0x003048FA",
+      "target": {
+        "rom": "0x9032481E",
+        "file_offset": "0x0030481E"
+      },
+      "observed": "send app request only when the payload exists"
+    },
+    {
+      "rom": "0x90324640",
+      "file_offset": "0x00304640",
+      "target": {
+        "rom": "0x900F03E6",
+        "file_offset": "0x000D03E6"
+      },
+      "observed": "carry startup mode byte into activation parameter"
+    },
+    {
+      "rom": "0x90324648",
+      "file_offset": "0x00304648",
+      "target": {
+        "rom": "0x900F03F8",
+        "file_offset": "0x000D03F8"
+      },
+      "observed": "store zero at activation parameter +16"
+    },
+    {
+      "rom": "0x9002310E",
+      "file_offset": "0x0000310E",
+      "target": {
+        "rom": "0x90028ED8",
+        "file_offset": "0x00008ED8"
+      },
+      "observed": "construct STBL controller"
+    },
+    {
+      "rom": "0x9003FDC0",
+      "file_offset": "0x0001FDC0",
+      "target": {
+        "rom": "0x900F466C",
+        "file_offset": "0x000D466C"
+      },
+      "observed": "app activation dispatch"
+    },
+    {
+      "rom": "0x9003FDDE",
+      "file_offset": "0x0001FDDE",
+      "target": {
+        "rom": "0x900F4756",
+        "file_offset": "0x000D4756"
+      },
+      "observed": "app foreground dispatch"
+    },
+    {
+      "rom": "0x900333E6",
+      "file_offset": "0x000133E6",
+      "target": {
+        "rom": "0x901F9E10",
+        "file_offset": "0x001D9E10"
+      },
+      "observed": "allocate CSTBLInfoView"
+    },
+    {
+      "rom": "0x901F9E3A",
+      "file_offset": "0x001D9E3A",
+      "target": {
+        "rom": "0x901F9CEC",
+        "file_offset": "0x001D9CEC"
+      },
+      "observed": "construct allocated INFO view"
+    },
+    {
+      "rom": "0x90029072",
+      "file_offset": "0x00009072",
+      "target": {
+        "rom": "0x90031B90",
+        "file_offset": "0x00011B90"
+      },
+      "observed": "activate/attach selected view"
+    },
+    {
+      "rom": "0x900290AC",
+      "file_offset": "0x000090AC",
+      "target": {
+        "rom": "0x900328F0",
+        "file_offset": "0x000128F0"
+      },
+      "observed": "enter foreground with flag 0"
+    },
+    {
+      "rom": "0x900328FC",
+      "file_offset": "0x000128FC",
+      "target": {
+        "rom": "0x90031E60",
+        "file_offset": "0x00011E60"
+      },
+      "observed": "invoke first view"
+    },
+    {
+      "rom": "0x90031E62",
+      "file_offset": "0x00011E62",
+      "target": {
+        "rom": "0x90031E48",
+        "file_offset": "0x00011E48"
+      },
+      "observed": "load first view, if present"
+    },
+    {
+      "rom": "0x901FB412",
+      "file_offset": "0x001DB412",
+      "target": {
+        "rom": "0x902676E4",
+        "file_offset": "0x002476E4"
+      },
+      "observed": "mode 9 uses distinct control path"
+    },
+    {
+      "rom": "0x902676FC",
+      "file_offset": "0x002476FC",
+      "target": {
+        "rom": "0x90267626",
+        "file_offset": "0x00247626"
+      },
+      "observed": "select display device for mode-9 control"
+    },
+    {
+      "rom": "0x9026763C",
+      "file_offset": "0x0024763C",
+      "target": {
+        "rom": "0x9012EB08",
+        "file_offset": "0x0010EB08"
+      },
+      "observed": "default device selector 0"
+    },
+    {
+      "rom": "0x9012EB0C",
+      "file_offset": "0x0010EB0C",
+      "target": {
+        "rom": "0x900F4538",
+        "file_offset": "0x000D4538"
+      },
+      "observed": "get display device registry"
+    },
+    {
+      "rom": "0x9012EB16",
+      "file_offset": "0x0010EB16",
+      "target": {
+        "rom": "0x900F4640",
+        "file_offset": "0x000D4640"
+      },
+      "observed": "read the indexed device pointer"
+    },
+    {
+      "rom": "0x900F45FE",
+      "file_offset": "0x000D45FE",
+      "target": {
+        "rom": "0x9016701C",
+        "file_offset": "0x0014701C"
+      },
+      "observed": "populate registry"
+    },
+    {
+      "rom": "0x9016701E",
+      "file_offset": "0x0014701E",
+      "target": {
+        "rom": "0x9029AD3C",
+        "file_offset": "0x0027AD3C"
+      },
+      "observed": "construct/get LCD controller for index 0"
+    },
+    {
+      "rom": "0x9029AD50",
+      "file_offset": "0x0027AD50",
+      "target": {
+        "rom": "0x9029ACFC",
+        "file_offset": "0x0027ACFC"
+      },
+      "observed": "initialize CDPCNLCDCtrl"
+    },
+    {
+      "rom": "0x902D4402",
+      "file_offset": "0x002B4402",
+      "target": {
+        "rom": "0x902D4368",
+        "file_offset": "0x002B4368"
+      },
+      "observed": "LCD controller prepares mode-9 control command"
+    },
+    {
+      "rom": "0x900F4620",
+      "file_offset": "0x000D4620",
+      "target": {
+        "rom": "0x9028F356",
+        "file_offset": "0x0026F356"
+      },
+      "observed": "register same device array with display task"
+    },
+    {
+      "rom": "0x9028FA04",
+      "file_offset": "0x0026FA04",
+      "target": {
+        "rom": "0x9028F554",
+        "file_offset": "0x0026F554"
+      },
+      "observed": "route LCD command after service 0x6000002A dispatch"
+    },
+    {
+      "rom": "0x9028F5F6",
+      "file_offset": "0x0026F5F6",
+      "target": {
+        "rom": "0x9028F3C4",
+        "file_offset": "0x0026F3C4"
+      },
+      "observed": "acknowledge LCD command via its supplied reply port"
+    },
+    {
+      "rom": "0x901FB41E",
+      "file_offset": "0x001DB41E",
+      "target": {
+        "rom": "0x90258292",
+        "file_offset": "0x00238292"
+      },
+      "observed": "mode 9 ends in context property setter"
+    },
+    {
+      "rom": "0x901FB430",
+      "file_offset": "0x001DB430",
+      "target": {
+        "rom": "0x901FAE80",
+        "file_offset": "0x001DAE80"
+      },
+      "observed": "ordinary INFO setup reached by mode 0/1/8"
+    },
+    {
+      "rom": "0x901FC668",
+      "file_offset": "0x001DC668",
+      "target": {
+        "rom": "0x901FAE80",
+        "file_offset": "0x001DAE80"
+      },
+      "observed": "view callback +0xCC also reaches setup"
+    },
+    {
+      "rom": "0x90032E94",
+      "file_offset": "0x00012E94",
+      "target": {
+        "rom": "0x90032CE2",
+        "file_offset": "0x00012CE2"
+      },
+      "observed": "alternate message 0x10061603 path"
+    },
+    {
+      "rom": "0x90032CF2",
+      "file_offset": "0x00012CF2",
+      "target": {
+        "rom": "0x9025ACD4",
+        "file_offset": "0x0023ACD4"
+      },
+      "observed": "active view reinitialize"
+    },
+    {
+      "rom": "0x901FC6A6",
+      "file_offset": "0x001DC6A6",
+      "target": {
+        "rom": "0x901FAE80",
+        "file_offset": "0x001DAE80"
+      },
+      "observed": "view callback +0xD0 may repeat setup"
+    },
+    {
+      "rom": "0x9004E170",
+      "file_offset": "0x0002E170",
+      "target": {
+        "rom": "0x9015A474",
+        "file_offset": "0x0013A474"
+      },
+      "observed": "separate command reply can emit 0x10061603"
+    },
+    {
+      "rom": "0x901FB05E",
+      "file_offset": "0x001DB05E",
+      "target": {
+        "rom": "0x901FA782",
+        "file_offset": "0x001DA782"
+      },
+      "observed": "ordinary INFO setup runs predicate selector"
+    },
+    {
+      "rom": "0x901FB220",
+      "file_offset": "0x001DB220",
+      "target": {
+        "rom": "0x901FAB78",
+        "file_offset": "0x001DAB78"
+      },
+      "observed": "selected row checked before caption submission"
+    },
+    {
+      "rom": "0x901FABD8",
+      "file_offset": "0x001DABD8",
+      "target": {
+        "rom": "0x901FA574",
+        "file_offset": "0x001DA574"
+      },
+      "observed": "low 16 bits of resource word submitted"
+    },
+    {
+      "rom": "0x901FB23C",
+      "file_offset": "0x001DB23C",
+      "target": {
+        "rom": "0x901FA574",
+        "file_offset": "0x001DA574"
+      },
+      "observed": "alternate fixed-resource path"
+    },
+    {
+      "rom": "0x901FA624",
+      "file_offset": "0x001DA624",
+      "target": {
+        "rom": "0x90263C4A",
+        "file_offset": "0x00243C4A"
+      },
+      "observed": "preserve selected resource ID in text payload"
+    }
+  ],
+  "byte_jump_tables": [
+    {
+      "rom": "0x90020E2E",
+      "file_offset": "0x00000E2E",
+      "index": 2,
+      "table_byte": {
+        "rom": "0x90020E34",
+        "file_offset": "0x00000E34"
+      },
+      "target": {
+        "rom": "0x90020E42",
+        "file_offset": "0x00000E42"
+      }
+    },
+    {
+      "rom": "0x900211AA",
+      "file_offset": "0x000011AA",
+      "index": 0,
+      "table_byte": {
+        "rom": "0x900211AE",
+        "file_offset": "0x000011AE"
+      },
+      "target": {
+        "rom": "0x900211B6",
+        "file_offset": "0x000011B6"
+      }
+    },
+    {
+      "rom": "0x900230F0",
+      "file_offset": "0x000030F0",
+      "index": 0,
+      "table_byte": {
+        "rom": "0x900230F4",
+        "file_offset": "0x000030F4"
+      },
+      "target": {
+        "rom": "0x900230FC",
+        "file_offset": "0x000030FC"
+      }
+    },
+    {
+      "rom": "0x900333C6",
+      "file_offset": "0x000133C6",
+      "index": 0,
+      "table_byte": {
+        "rom": "0x900333CA",
+        "file_offset": "0x000133CA"
+      },
+      "target": {
+        "rom": "0x900333E4",
+        "file_offset": "0x000133E4"
+      }
+    },
+    {
+      "rom": "0x901FB3EC",
+      "file_offset": "0x001DB3EC",
+      "index": 0,
+      "table_byte": {
+        "rom": "0x901FB3F0",
+        "file_offset": "0x001DB3F0"
+      },
+      "target": {
+        "rom": "0x901FB42A",
+        "file_offset": "0x001DB42A"
+      }
+    },
+    {
+      "rom": "0x901FB3EC",
+      "file_offset": "0x001DB3EC",
+      "index": 1,
+      "table_byte": {
+        "rom": "0x901FB3F1",
+        "file_offset": "0x001DB3F1"
+      },
+      "target": {
+        "rom": "0x901FB42A",
+        "file_offset": "0x001DB42A"
+      }
+    },
+    {
+      "rom": "0x901FB3EC",
+      "file_offset": "0x001DB3EC",
+      "index": 8,
+      "table_byte": {
+        "rom": "0x901FB3F8",
+        "file_offset": "0x001DB3F8"
+      },
+      "target": {
+        "rom": "0x901FB42A",
+        "file_offset": "0x001DB42A"
+      }
+    },
+    {
+      "rom": "0x901FB3EC",
+      "file_offset": "0x001DB3EC",
+      "index": 9,
+      "table_byte": {
+        "rom": "0x901FB3F9",
+        "file_offset": "0x001DB3F9"
+      },
+      "target": {
+        "rom": "0x901FB400",
+        "file_offset": "0x001DB400"
+      }
+    },
+    {
+      "rom": "0x902D43B8",
+      "file_offset": "0x002B43B8",
+      "index": 5,
+      "table_byte": {
+        "rom": "0x902D43C1",
+        "file_offset": "0x002B43C1"
+      },
+      "target": {
+        "rom": "0x902D43D0",
+        "file_offset": "0x002B43D0"
+      }
+    },
+    {
+      "rom": "0x9028F9CC",
+      "file_offset": "0x0026F9CC",
+      "index": 5,
+      "table_byte": {
+        "rom": "0x9028F9D5",
+        "file_offset": "0x0026F9D5"
+      },
+      "target": {
+        "rom": "0x9028FA00",
+        "file_offset": "0x0026FA00"
+      }
+    },
+    {
+      "rom": "0x9025A86A",
+      "file_offset": "0x0023A86A",
+      "index": 71,
+      "table_byte": {
+        "rom": "0x9025A8B5",
+        "file_offset": "0x0023A8B5"
+      },
+      "target": {
+        "rom": "0x9025A984",
+        "file_offset": "0x0023A984"
+      }
+    },
+    {
+      "rom": "0x9004E13A",
+      "file_offset": "0x0002E13A",
+      "index": 3,
+      "table_byte": {
+        "rom": "0x9004E141",
+        "file_offset": "0x0002E141"
+      },
+      "target": {
+        "rom": "0x9004E15C",
+        "file_offset": "0x0002E15C"
+      }
+    }
+  ],
+  "literal_references": [
+    {
+      "rom": "0x90020C3A",
+      "file_offset": "0x00000C3A",
+      "literal": {
+        "rom": "0x90020C50",
+        "file_offset": "0x00000C50"
+      },
+      "value": "0x102F2978"
+    },
+    {
+      "rom": "0x900207CC",
+      "file_offset": "0x000007CC",
+      "literal": {
+        "rom": "0x90020BCC",
+        "file_offset": "0x00000BCC"
+      },
+      "value": "0x9154B0DC"
+    },
+    {
+      "rom": "0x90020856",
+      "file_offset": "0x00000856",
+      "literal": {
+        "rom": "0x90020BD4",
+        "file_offset": "0x00000BD4"
+      },
+      "value": "0x909151A0"
+    },
+    {
+      "rom": "0x90020E42",
+      "file_offset": "0x00000E42",
+      "literal": {
+        "rom": "0x90020F8C",
+        "file_offset": "0x00000F8C"
+      },
+      "value": "0x1011D578"
+    },
+    {
+      "rom": "0x90020E5A",
+      "file_offset": "0x00000E5A",
+      "literal": {
+        "rom": "0x90020F8C",
+        "file_offset": "0x00000F8C"
+      },
+      "value": "0x1011D578"
+    },
+    {
+      "rom": "0x90021200",
+      "file_offset": "0x00001200",
+      "literal": {
+        "rom": "0x90021358",
+        "file_offset": "0x00001358"
+      },
+      "value": "0x91521B00"
+    },
+    {
+      "rom": "0x90021150",
+      "file_offset": "0x00001150",
+      "literal": {
+        "rom": "0x900211F0",
+        "file_offset": "0x000011F0"
+      },
+      "value": "0x9152F7E4"
+    },
+    {
+      "rom": "0x90021198",
+      "file_offset": "0x00001198",
+      "literal": {
+        "rom": "0x900211F8",
+        "file_offset": "0x000011F8"
+      },
+      "value": "0x20030003"
+    },
+    {
+      "rom": "0x90022722",
+      "file_offset": "0x00002722",
+      "literal": {
+        "rom": "0x90022744",
+        "file_offset": "0x00002744"
+      },
+      "value": "0x1011E100"
+    },
+    {
+      "rom": "0x90022714",
+      "file_offset": "0x00002714",
+      "literal": {
+        "rom": "0x90022748",
+        "file_offset": "0x00002748"
+      },
+      "value": "0x102FD540"
+    },
+    {
+      "rom": "0x90024EDC",
+      "file_offset": "0x00004EDC",
+      "literal": {
+        "rom": "0x90024FE0",
+        "file_offset": "0x00004FE0"
+      },
+      "value": "0x9151ED2C"
+    },
+    {
+      "rom": "0x903208CA",
+      "file_offset": "0x003008CA",
+      "literal": {
+        "rom": "0x90320B48",
+        "file_offset": "0x00300B48"
+      },
+      "value": "0x9145F2AC"
+    },
+    {
+      "rom": "0x90320B86",
+      "file_offset": "0x00300B86",
+      "literal": {
+        "rom": "0x90320C0C",
+        "file_offset": "0x00300C0C"
+      },
+      "value": "0x9144B970"
+    },
+    {
+      "rom": "0x90320BAE",
+      "file_offset": "0x00300BAE",
+      "literal": {
+        "rom": "0x90320C28",
+        "file_offset": "0x00300C28"
+      },
+      "value": "0x103DBBE4"
+    },
+    {
+      "rom": "0x90320BCC",
+      "file_offset": "0x00300BCC",
+      "literal": {
+        "rom": "0x90320C40",
+        "file_offset": "0x00300C40"
+      },
+      "value": "0x103DBFD8"
+    },
+    {
+      "rom": "0x90325FB0",
+      "file_offset": "0x00305FB0",
+      "literal": {
+        "rom": "0x903262C0",
+        "file_offset": "0x003062C0"
+      },
+      "value": "0x9151D23C"
+    },
+    {
+      "rom": "0x9032BF6C",
+      "file_offset": "0x0030BF6C",
+      "literal": {
+        "rom": "0x9032C220",
+        "file_offset": "0x0030C220"
+      },
+      "value": "0x91540264"
+    },
+    {
+      "rom": "0x9032C236",
+      "file_offset": "0x0030C236",
+      "literal": {
+        "rom": "0x9032C290",
+        "file_offset": "0x0030C290"
+      },
+      "value": "0x915402C8"
+    },
+    {
+      "rom": "0x9032C3C6",
+      "file_offset": "0x0030C3C6",
+      "literal": {
+        "rom": "0x9032C710",
+        "file_offset": "0x0030C710"
+      },
+      "value": "0x9151EEC4"
+    },
+    {
+      "rom": "0x90327A52",
+      "file_offset": "0x00307A52",
+      "literal": {
+        "rom": "0x90327C20",
+        "file_offset": "0x00307C20"
+      },
+      "value": "0x9152AFEC"
+    },
+    {
+      "rom": "0x901F9CFA",
+      "file_offset": "0x001D9CFA",
+      "literal": {
+        "rom": "0x901FA148",
+        "file_offset": "0x001DA148"
+      },
+      "value": "0x91519194"
+    },
+    {
+      "rom": "0x90326102",
+      "file_offset": "0x00306102",
+      "literal": {
+        "rom": "0x903262C4",
+        "file_offset": "0x003062C4"
+      },
+      "value": "0x9145FD6C"
+    },
+    {
+      "rom": "0x903207DE",
+      "file_offset": "0x003007DE",
+      "literal": {
+        "rom": "0x90320B28",
+        "file_offset": "0x00300B28"
+      },
+      "value": "0x9145DBE0"
+    },
+    {
+      "rom": "0x903207BA",
+      "file_offset": "0x003007BA",
+      "literal": {
+        "rom": "0x90320B24",
+        "file_offset": "0x00300B24"
+      },
+      "value": "0x9145E8F4"
+    },
+    {
+      "rom": "0x903248A8",
+      "file_offset": "0x003048A8",
+      "literal": {
+        "rom": "0x903249DC",
+        "file_offset": "0x003049DC"
+      },
+      "value": "0x9145F934"
+    },
+    {
+      "rom": "0x90028EE0",
+      "file_offset": "0x00008EE0",
+      "literal": {
+        "rom": "0x900292DC",
+        "file_offset": "0x000092DC"
+      },
+      "value": "0x9151CB48"
+    },
+    {
+      "rom": "0x90167022",
+      "file_offset": "0x00147022",
+      "literal": {
+        "rom": "0x90167054",
+        "file_offset": "0x00147054"
+      },
+      "value": "0x103DCAC0"
+    },
+    {
+      "rom": "0x900F4602",
+      "file_offset": "0x000D4602",
+      "literal": {
+        "rom": "0x900F4658",
+        "file_offset": "0x000D4658"
+      },
+      "value": "0x103DCAC0"
+    },
+    {
+      "rom": "0x9029AD04",
+      "file_offset": "0x0027AD04",
+      "literal": {
+        "rom": "0x9029B0B8",
+        "file_offset": "0x0027B0B8"
+      },
+      "value": "0x91516A40"
+    },
+    {
+      "rom": "0x9028F2E8",
+      "file_offset": "0x0026F2E8",
+      "literal": {
+        "rom": "0x9028F6D8",
+        "file_offset": "0x0026F6D8"
+      },
+      "value": "0x9154ACC8"
+    },
+    {
+      "rom": "0x902D43FC",
+      "file_offset": "0x002B43FC",
+      "literal": {
+        "rom": "0x902D4730",
+        "file_offset": "0x002B4730"
+      },
+      "value": "0x20062A0C"
+    },
+    {
+      "rom": "0x902D439E",
+      "file_offset": "0x002B439E",
+      "literal": {
+        "rom": "0x902D4728",
+        "file_offset": "0x002B4728"
+      },
+      "value": "0x6000002A"
+    },
+    {
+      "rom": "0x902D43A0",
+      "file_offset": "0x002B43A0",
+      "literal": {
+        "rom": "0x902D472C",
+        "file_offset": "0x002B472C"
+      },
+      "value": "0xDFF9D5F9"
+    },
+    {
+      "rom": "0x9028F9C4",
+      "file_offset": "0x0026F9C4",
+      "literal": {
+        "rom": "0x9028FA50",
+        "file_offset": "0x0026FA50"
+      },
+      "value": "0xDFF9D5F9"
+    },
+    {
+      "rom": "0x9028F55A",
+      "file_offset": "0x0026F55A",
+      "literal": {
+        "rom": "0x9028F6EC",
+        "file_offset": "0x0026F6EC"
+      },
+      "value": "0xEFF9D5FF"
+    },
+    {
+      "rom": "0x90267784",
+      "file_offset": "0x00247784",
+      "literal": {
+        "rom": "0x90267A0C",
+        "file_offset": "0x00247A0C"
+      },
+      "value": "0x10062A01"
+    },
+    {
+      "rom": "0x90032E88",
+      "file_offset": "0x00012E88",
+      "literal": {
+        "rom": "0x9003311C",
+        "file_offset": "0x0001311C"
+      },
+      "value": "0x10061603"
+    },
+    {
+      "rom": "0x9004E16E",
+      "file_offset": "0x0002E16E",
+      "literal": {
+        "rom": "0x9004E460",
+        "file_offset": "0x0002E460"
+      },
+      "value": "0x10061603"
+    },
+    {
+      "rom": "0x901FAB98",
+      "file_offset": "0x001DAB98",
+      "literal": {
+        "rom": "0x901FAF8C",
+        "file_offset": "0x001DAF8C"
+      },
+      "value": "0x1010778C"
+    }
+  ],
+  "instructions": [
+    {
+      "rom": "0x9015B25C",
+      "file_offset": "0x0013B25C",
+      "bytes": "2068c16920468847",
+      "observed": "task runner invokes startup slot +28"
+    },
+    {
+      "rom": "0x900208E0",
+      "file_offset": "0x000008E0",
+      "bytes": "30b400210369012202fa01f4491c234309290361f8d3",
+      "observed": "mark nine stages pending"
+    },
+    {
+      "rom": "0x9002086C",
+      "file_offset": "0x0000086C",
+      "bytes": "05eb450859f82800c1b25846",
+      "observed": "use low byte of first word of each 12-byte stage"
+    },
+    {
+      "rom": "0x90020882",
+      "file_offset": "0x00000882",
+      "bytes": "d0f800c0a2684968dcf80030c9b29847",
+      "observed": "dispatch mode from row +4 through service vtable slot 0"
+    },
+    {
+      "rom": "0x90020E42",
+      "file_offset": "0x00000E42",
+      "bytes": "524814307047",
+      "observed": "plugin 2 is the object at 0x1011D578+20"
+    },
+    {
+      "rom": "0x90020E5A",
+      "file_offset": "0x00000E5A",
+      "bytes": "4c481c307047",
+      "observed": "send plugin is the object at 0x1011D578+28"
+    },
+    {
+      "rom": "0x900208BC",
+      "file_offset": "0x000008BC",
+      "bytes": "6d1c092dcfd300212046",
+      "observed": "after the nine stages pass subtype 0"
+    },
+    {
+      "rom": "0x9002083A",
+      "file_offset": "0x0000083A",
+      "bytes": "2068294642682046bde870401047",
+      "observed": "call send plugin slot +4 with original subtype"
+    },
+    {
+      "rom": "0x9002119C",
+      "file_offset": "0x0000119C",
+      "bytes": "c0e90024c0e902431030",
+      "observed": "message header then subtype destination at +16"
+    },
+    {
+      "rom": "0x900211B6",
+      "file_offset": "0x000011B6",
+      "bytes": "046003e0",
+      "observed": "send-plugin case 0 stores zero subtype"
+    },
+    {
+      "rom": "0x900211C2",
+      "file_offset": "0x000011C2",
+      "bytes": "686801684a6800999047",
+      "observed": "send record on stored port through slot +4"
+    },
+    {
+      "rom": "0x90022716",
+      "file_offset": "0x00002716",
+      "bytes": "2060",
+      "observed": "publish concrete CSYSCControlMain pointer to the getter's RAM cell"
+    },
+    {
+      "rom": "0x90024FAA",
+      "file_offset": "0x00004FAA",
+      "bytes": "c0687047",
+      "observed": "CSYSCControlMain +12 getter returns send interface"
+    },
+    {
+      "rom": "0x90323A80",
+      "file_offset": "0x00303A80",
+      "bytes": "007c7047",
+      "observed": "read byte at message +16"
+    },
+    {
+      "rom": "0x9145F2AC",
+      "file_offset": "0x0143F2AC",
+      "bytes": "005401550256",
+      "observed": "subtype 0 maps to 0x54; adjacent subtypes differ"
+    },
+    {
+      "rom": "0x9024167A",
+      "file_offset": "0x0022167A",
+      "bytes": "01688a6831469047",
+      "observed": "send logical event to chosen object's +8"
+    },
+    {
+      "rom": "0x90332C76",
+      "file_offset": "0x00312C76",
+      "bytes": "7047",
+      "observed": "PreInit ignores event 0x54 at slot +56; receiving state matters"
+    },
+    {
+      "rom": "0x90325FEC",
+      "file_offset": "0x00305FEC",
+      "bytes": "00f12401c0f81811",
+      "observed": "BootUpPreInit becomes current SysManager state"
+    },
+    {
+      "rom": "0x9032C0A2",
+      "file_offset": "0x0030C0A2",
+      "bytes": "c26a002152b1426a42b1826a32b1026b22b1426b12b1806b00b1012108467047",
+      "observed": "six PreInit flags must be nonzero"
+    },
+    {
+      "rom": "0x9032C09A",
+      "file_offset": "0x0030C09A",
+      "bytes": "00f16c01",
+      "observed": "destination BootUpRelease at manager+108"
+    },
+    {
+      "rom": "0x9032617E",
+      "file_offset": "0x0030617E",
+      "bytes": "c6f81841204621688a682946bde870401047",
+      "observed": "commit new state and invoke +8"
+    },
+    {
+      "rom": "0x90326138",
+      "file_offset": "0x00306138",
+      "bytes": "d0f81801cb0700eb610001d001688a589047",
+      "observed": "dispatch via current state vtable"
+    },
+    {
+      "rom": "0x9032C284",
+      "file_offset": "0x0030C284",
+      "bytes": "00f19001",
+      "observed": "destination Run at manager+144"
+    },
+    {
+      "rom": "0x902415A0",
+      "file_offset": "0x002215A0",
+      "bytes": "0320",
+      "observed": "select system object 3"
+    },
+    {
+      "rom": "0x9032C53A",
+      "file_offset": "0x0030C53A",
+      "bytes": "2868c16a28468847",
+      "observed": "Run calls AppManager vtable +44; one of three call sites"
+    },
+    {
+      "rom": "0x90321C62",
+      "file_offset": "0x00301C62",
+      "bytes": "00f14001c0f87812",
+      "observed": "AppInitialState becomes current"
+    },
+    {
+      "rom": "0x903220A6",
+      "file_offset": "0x003020A6",
+      "bytes": "d4f8780201680969bde8f0410847",
+      "observed": "invoke current app state's +16"
+    },
+    {
+      "rom": "0x9032D38A",
+      "file_offset": "0x0030D38A",
+      "bytes": "14216846",
+      "observed": "clear 20 bytes at request stack base"
+    },
+    {
+      "rom": "0x9032D392",
+      "file_offset": "0x0030D392",
+      "bytes": "0120092100228de80700002102206a46",
+      "observed": "write {1,9,0,0,0}; pass r0=2,r1=0,r2=stack"
+    },
+    {
+      "rom": "0x90324628",
+      "file_offset": "0x00304628",
+      "bytes": "20680121002530b154f8040f00b1c1b2",
+      "observed": "nonzero first word selects low byte of second"
+    },
+    {
+      "rom": "0x900F03E6",
+      "file_offset": "0x000D03E6",
+      "bytes": "09b10f2901d3",
+      "observed": "valid activation modes 1..14"
+    },
+    {
+      "rom": "0x900F03F0",
+      "file_offset": "0x000D03F0",
+      "bytes": "0173",
+      "observed": "store activation mode at parameter +12"
+    },
+    {
+      "rom": "0x9003FDB0",
+      "file_offset": "0x0001FDB0",
+      "bytes": "063d0b1015",
+      "observed": "activation TBB indices 0 and foreground 4 reach distinct handlers"
+    },
+    {
+      "rom": "0x900F4692",
+      "file_offset": "0x000D4692",
+      "bytes": "0268926b9047",
+      "observed": "activation dispatch controller +56"
+    },
+    {
+      "rom": "0x900F4796",
+      "file_offset": "0x000D4796",
+      "bytes": "0168496c8847",
+      "observed": "foreground flag 0 dispatch controller +68"
+    },
+    {
+      "rom": "0x9002904E",
+      "file_offset": "0x0000904E",
+      "bytes": "257b0a2d21d0",
+      "observed": "activation mode 9 is not special mode 10"
+    },
+    {
+      "rom": "0x90029058",
+      "file_offset": "0x00009058",
+      "bytes": "80f88050",
+      "observed": "copy activation mode into context +128"
+    },
+    {
+      "rom": "0x90031E50",
+      "file_offset": "0x00011E50",
+      "bytes": "002804d001684969bde810400847",
+      "observed": "active view presence gate and vtable +20"
+    },
+    {
+      "rom": "0x901FB3E2",
+      "file_offset": "0x001DB3E2",
+      "bytes": "10f8801f0f2902702fd2",
+      "observed": "consume and clear one-shot mode at context +128"
+    },
+    {
+      "rom": "0x901FB408",
+      "file_offset": "0x001DB408",
+      "bytes": "012100220b4600911146",
+      "observed": "mode 9 passes arguments 0,0,1,1 to display control"
+    },
+    {
+      "rom": "0x9026773C",
+      "file_offset": "0x0024773C",
+      "bytes": "024630683946036830469847",
+      "observed": "dispatch LCD controller slot 0 with option and reply port"
+    },
+    {
+      "rom": "0x90167024",
+      "file_offset": "0x00147024",
+      "bytes": "2060",
+      "observed": "the LCD controller becomes array element 0"
+    },
+    {
+      "rom": "0x900F4640",
+      "file_offset": "0x000D4640",
+      "bytes": "406850f821007047",
+      "observed": "device lookup reads registry's indexed pointer"
+    },
+    {
+      "rom": "0x902D43A6",
+      "file_offset": "0x002B43A6",
+      "bytes": "c0e90076c0e90262fa182379062a0375",
+      "observed": "pack command, service word and device index"
+    },
+    {
+      "rom": "0x902D43D0",
+      "file_offset": "0x002B43D0",
+      "bytes": "e2688260e66081f805b0",
+      "observed": "pack original reply interface at +8 and control option at +21"
+    },
+    {
+      "rom": "0x9028F31A",
+      "file_offset": "0x0026F31A",
+      "bytes": "01224318491c042983f82020f9db",
+      "observed": "initialize device states to 1"
+    },
+    {
+      "rom": "0x9028F9A6",
+      "file_offset": "0x0026F9A6",
+      "bytes": "a0f1c0412a3934d1",
+      "observed": "task requires message service 0x6000002A"
+    },
+    {
+      "rom": "0x9028F568",
+      "file_offset": "0x0026F568",
+      "bytes": "487dcbf1000b0d7d01f11007",
+      "observed": "read the same option and packed LCD device index"
+    },
+    {
+      "rom": "0x9028F5FC",
+      "file_offset": "0x0026F5FC",
+      "bytes": "88682b464a460090f5e7",
+      "observed": "existing state 1 replies success on request +8"
+    },
+    {
+      "rom": "0x9028F60E",
+      "file_offset": "0x0026F60E",
+      "bytes": "ca6c01219047",
+      "observed": "state 0 transition calls device +0x4C"
+    },
+    {
+      "rom": "0x9028F61C",
+      "file_offset": "0x0026F61C",
+      "bytes": "ca6d00219047",
+      "observed": "state 0 transition calls device +0x5C"
+    },
+    {
+      "rom": "0x90267780",
+      "file_offset": "0x00247780",
+      "bytes": "50f8101ba14a914202d10068b042ded1",
+      "observed": "compare LCD reply ID; test status when the ID matches"
+    },
+    {
+      "rom": "0x901FB37C",
+      "file_offset": "0x001DB37C",
+      "bytes": "04f8a00c",
+      "observed": "ordinary view entry initializes view +124 to zero"
+    },
+    {
+      "rom": "0x9025A98C",
+      "file_offset": "0x0023A98C",
+      "bytes": "d0f8cc102046bde870400847",
+      "observed": "event 71 dispatch via view +204"
+    },
+    {
+      "rom": "0x9025ACD4",
+      "file_offset": "0x0023ACD4",
+      "bytes": "002343610368d3f8d0301847",
+      "observed": "reset view +20 and invoke +208"
+    },
+    {
+      "rom": "0x901FAB94",
+      "file_offset": "0x001DAB94",
+      "bytes": "05eb8501fc4800ebc106317a01290fd004290dd0",
+      "observed": "84x40 INFO row access and type gate 1/4"
+    },
+    {
+      "rom": "0x901FABD2",
+      "file_offset": "0x001DABD2",
+      "bytes": "f06881b22046",
+      "observed": "load low16 of row +12"
+    },
+    {
+      "rom": "0x901FABDC",
+      "file_offset": "0x001DABDC",
+      "bytes": "94f87c002f2805d111214ff47a72",
+      "observed": "existing 1000ms action requires view +124 == 47"
+    },
+    {
+      "rom": "0x901FA672",
+      "file_offset": "0x001DA672",
+      "bytes": "206b0168896d8847a063b8b1",
+      "observed": "create child via view implementation from +48"
+    },
+    {
+      "rom": "0x901FA686",
+      "file_offset": "0x001DA686",
+      "bytes": "a06b016801d0ca6b00e08a6b69469047b84209d1",
+      "observed": "prepare child with payload; compare return to 0xF0000000"
+    }
+  ],
+  "confidence": {
+    "observed": [
+      "CJFBSTask's initialization sweep can invoke mode 0 and emit subtype 0 of message 0x20030003; this maps to event 0x54.",
+      "BootUpRelease handles event 0x54; BootUpPreInit has a no-op for the same event, so delivery order matters.",
+      "Conditional boot-state paths lead to STBL activation with mode 9; INFO is selected for that activation.",
+      "CSTBLInfoView entry for mode 9 uses an LCD device control request/reply, not the ordinary INFO setup shown here.",
+      "Separate event 71 and 0x10061603 receiver paths, and mode 0/1/8, can reach ordinary INFO setup.",
+      "The ordinary selected-row caption path passes a resource ID to the child preparation layer and detects acceptance."
+    ],
+    "inferred": [
+      "A host overlay should start at first accepted ordinary INFO output in a given boot, not at power-on or view construction."
+    ],
+    "unknown": [
+      "Physical switch/reset-to-task scheduling and event timing on a device.",
+      "Which post-mode-9 event belongs to an actual physical power-on sequence.",
+      "Timing or identity of the first frame visible on the LCD.",
+      "Exact localized Lens not attached resource and whether it is first.",
+      "Any cross-CPU origin or transport; this ledger covers B only."
+    ]
+  }
+}

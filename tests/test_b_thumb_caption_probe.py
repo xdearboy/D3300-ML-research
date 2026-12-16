@@ -1,0 +1,84 @@
+"""Exact-stock instruction probe, guards, and independent optional engine."""
+
+import importlib.util
+import json
+import os
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from d3300_info_gui_queue import verify as verify_gui
+from d3300_thumb_caption_probe import Memory, START, ProbeFault, probe, seed_loop, verify
+
+
+class ProbeControls(unittest.TestCase):
+    def test_rejects_unverified_input(self):
+        with self.assertRaisesRegex(ValueError, "exact stock"):
+            verify(b"wrong build")
+
+    def test_memory_permissions(self):
+        m = Memory()
+        m.map(START, b"\0" * 8, "x")
+        self.assertEqual(m.read(START, 2, START, "x"), 0)
+        with self.assertRaisesRegex(ProbeFault, "undeclared r"):
+            m.read(START, 2, START)
+        with self.assertRaisesRegex(ProbeFault, "undeclared w"):
+            m.write(START, 2, 0, START)
+        with self.assertRaisesRegex(ProbeFault, "overlapping"):
+            m.map(START + 6, b"\0" * 4, "r")
+
+
+@unittest.skipUnless(os.environ.get("D3300_B_FIRMWARE"), "requires authorized C1.02 B artifact")
+class StockProbeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.stock = Path(os.environ["D3300_B_FIRMWARE"]).read_bytes()
+
+    def test_cpu_slice_and_independent_canned_vector(self):
+        observed = verify(self.stock)
+        expected = json.loads((ROOT / "reports/verified-thumb-caption.json").read_text())
+        self.assertEqual(observed, expected)
+        synthetic = probe(self.stock, bytes.fromhex("24 87 22"))
+        self.assertEqual(synthetic["text"], "AЖ")
+        self.assertEqual(synthetic["branch_taken"], {"PL": 1, "HI": 1})
+
+    def test_clamps_execution_and_unmapped_access(self):
+        with self.assertRaisesRegex(ProbeFault, "instruction/time cap"):
+            seed_loop(self.stock, b"\x24").run(limit=1)
+        cpu = seed_loop(self.stock, b"\x24")
+        cpu.r[8] = 0xF1000000
+        with self.assertRaisesRegex(ProbeFault, "undeclared r at 0xF1000000"):
+            cpu.run()
+        with self.assertRaisesRegex(ProbeFault, "undeclared r at 0x20000001"):
+            probe(self.stock, b"\x80")
+
+    def test_gui_queue_ledger(self):
+        expected = json.loads((ROOT / "reports/verified-info-gui-queue.json").read_text())
+        self.assertEqual(verify_gui(self.stock), expected)
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_independent_engine(self):
+        from d3300_unicorn_caption_probe import verify as verify_unicorn
+
+        output = verify_unicorn(self.stock)
+        self.assertEqual([case["executed_instructions"] for case in output["cases"]], [204, 286])
+        self.assertEqual(output["synthetic"]["text"], "AЖ")
+        self.assertEqual(len(output["negative_controls"]), 3)
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_complete_lookup_and_cache(self):
+        from d3300_unicorn_full_text import verify as verify_complete
+
+        observed = verify_complete(self.stock)
+        expected = json.loads((ROOT / "reports/verified-unicorn-full-text.json").read_text())
+        self.assertEqual(observed, expected)
+        self.assertEqual([row["instructions"] for row in observed["stock_cold"]], [309, 391])
+        self.assertEqual([row["instructions"] for row in observed["stock_warm"]], [94, 94])
+        self.assertTrue(all(row["decoder_loop_traversals"] == 0 for row in observed["stock_warm"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

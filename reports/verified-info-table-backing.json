@@ -1,0 +1,278 @@
+{
+  "version": "Nikon D3300 B C1.02",
+  "firmware_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "rom_base": "0x90020000",
+  "instructions": [
+    {
+      "rom": "0x901FA7A0",
+      "file_offset": "0x001DA7A0",
+      "bytes": "04eb840756f8370080b3",
+      "observed": "5\u00d7index, then scale 8 and require row word 0"
+    },
+    {
+      "rom": "0x901FA816",
+      "file_offset": "0x001DA816",
+      "bytes": "641c542cc1db",
+      "observed": "84 rows"
+    },
+    {
+      "rom": "0x901FA924",
+      "file_offset": "0x001DA924",
+      "bytes": "397a01290fd004290dd0",
+      "observed": "read byte at row +8; gates 1 and 4"
+    },
+    {
+      "rom": "0x901FA960",
+      "file_offset": "0x001DA960",
+      "bytes": "f86881b22046",
+      "observed": "row +12 read then low16"
+    },
+    {
+      "rom": "0x900502A8",
+      "file_offset": "0x000302A8",
+      "bytes": "c1f8e408",
+      "observed": "adjacent table row 56 +36 runtime write"
+    },
+    {
+      "rom": "0x901FA746",
+      "file_offset": "0x001DA746",
+      "bytes": "c1f8d408",
+      "observed": "INFO table row 56 +20 runtime write"
+    },
+    {
+      "rom": "0x90021218",
+      "file_offset": "0x00001218",
+      "bytes": "022d044617d0012d24d0",
+      "observed": "service mode 2 or 1 bypasses the copy"
+    },
+    {
+      "rom": "0x90021228",
+      "file_offset": "0x00001228",
+      "bytes": "38462a46",
+      "observed": "memcpy destination in r0, size in r2, source already in r1"
+    },
+    {
+      "rom": "0x90274BBC",
+      "file_offset": "0x00254BBC",
+      "bytes": "030052e31700009a03c010e2",
+      "observed": "copy enters alignment checks"
+    },
+    {
+      "rom": "0x90274BF0",
+      "file_offset": "0x00254BF0",
+      "bytes": "033011e2c3ffff0a",
+      "observed": "aligned source tail-branches to 0x90274B08"
+    },
+    {
+      "rom": "0x90274B14",
+      "file_offset": "0x00254B14",
+      "bytes": "1850b1e8202052e21850a0e81850b1e81850a0e8",
+      "observed": "load from r1 and store to r0"
+    }
+  ],
+  "literal_references": [
+    {
+      "rom": "0x901FA79C",
+      "file_offset": "0x001DA79C",
+      "pool": "0x901FAAE8",
+      "value": "0x1010778C"
+    },
+    {
+      "rom": "0x901FA91A",
+      "file_offset": "0x001DA91A",
+      "pool": "0x901FAAE8",
+      "value": "0x1010778C"
+    },
+    {
+      "rom": "0x901FA744",
+      "file_offset": "0x001DA744",
+      "pool": "0x901FAAE8",
+      "value": "0x1010778C"
+    },
+    {
+      "rom": "0x900502A6",
+      "file_offset": "0x000302A6",
+      "pool": "0x90050434",
+      "value": "0x101084AC"
+    },
+    {
+      "rom": "0x900502FC",
+      "file_offset": "0x000302FC",
+      "pool": "0x90050434",
+      "value": "0x101084AC"
+    },
+    {
+      "rom": "0x9005046C",
+      "file_offset": "0x0003046C",
+      "pool": "0x90050B44",
+      "value": "0x101084AC"
+    }
+  ],
+  "independent_black_back_rows": [
+    {
+      "predicate": 5,
+      "black_back_return_instruction": "0x9005A7B6",
+      "black_back_value": 278,
+      "candidate_word_rom": "0x91691BC0",
+      "candidate_word_file_offset": "0x01671BC0",
+      "candidate_word": 278,
+      "agrees": true
+    },
+    {
+      "predicate": 9,
+      "black_back_return_instruction": "0x9005A7BC",
+      "black_back_value": 639,
+      "candidate_word_rom": "0x91691C60",
+      "candidate_word_file_offset": "0x01671C60",
+      "candidate_word": 639,
+      "agrees": true
+    },
+    {
+      "predicate": 10,
+      "black_back_return_instruction": "0x9005A7C2",
+      "black_back_value": 640,
+      "candidate_word_rom": "0x91691C88",
+      "candidate_word_file_offset": "0x01671C88",
+      "candidate_word": 640,
+      "agrees": true
+    },
+    {
+      "predicate": 32,
+      "black_back_return_instruction": "0x9005A7C8",
+      "black_back_value": 414,
+      "candidate_word_rom": "0x91691FF8",
+      "candidate_word_file_offset": "0x01671FF8",
+      "candidate_word": 641,
+      "agrees": false
+    },
+    {
+      "predicate": 46,
+      "black_back_return_instruction": "0x9005A7CE",
+      "black_back_value": 288,
+      "candidate_word_rom": "0x91692228",
+      "candidate_word_file_offset": "0x01672228",
+      "candidate_word": 288,
+      "agrees": true
+    },
+    {
+      "predicate": 47,
+      "black_back_return_instruction": "0x9005A7D4",
+      "black_back_value": 289,
+      "candidate_word_rom": "0x91692250",
+      "candidate_word_file_offset": "0x01672250",
+      "candidate_word": 289,
+      "agrees": true
+    },
+    {
+      "predicate": 83,
+      "black_back_return_instruction": "0x9005A7DA",
+      "black_back_value": 954,
+      "candidate_word_rom": "0x916927F0",
+      "candidate_word_file_offset": "0x016727F0",
+      "candidate_word": 954,
+      "agrees": true
+    }
+  ],
+  "runtime_table": {
+    "start": "0x1010778C",
+    "end_exclusive": "0x101084AC",
+    "rows": 84,
+    "stride": 40
+  },
+  "reset_copy_sites": [
+    {
+      "rom": "0x90353040",
+      "src": "0x9158A358",
+      "dst": "0x10000000",
+      "size": 243124
+    },
+    {
+      "rom": "0x90353058",
+      "src": "0x915C590C",
+      "dst": "0x1003B5B4",
+      "size": 6044
+    },
+    {
+      "rom": "0x90353070",
+      "src": "0x915C590C",
+      "dst": "0x1003B5B4",
+      "size": 0
+    },
+    {
+      "rom": "0x90353088",
+      "src": "0x916A73A0",
+      "dst": "0x1011D420",
+      "size": 166716
+    },
+    {
+      "rom": "0x903530A0",
+      "src": "0x916A73A0",
+      "dst": "0x1011D420",
+      "size": 0
+    },
+    {
+      "rom": "0x903530B8",
+      "src": "0x916A739C",
+      "dst": "0x1011D03C",
+      "size": 4
+    }
+  ],
+  "reset_copy_overlap": [],
+  "covering_service_copy": {
+    "class": "CJFBSServicePlugin",
+    "vtable": "0x91521B00",
+    "slot": 0,
+    "mode_gate": "r1 != 1 and r1 != 2",
+    "call_rom": "0x9002122C",
+    "call_file_offset": "0x0000122C",
+    "target_rom": "0x90274BBC",
+    "src": "0x915C70C0",
+    "dst": "0x1003CD60",
+    "size": 918236
+  },
+  "backing": {
+    "rom": "0x91691AEC",
+    "file_offset": "0x01671AEC",
+    "derived_offset": "0x8158A360",
+    "block_sha256": "2b8af0ae435b124f053ba3e311ed9e4a037f00143a0b5023fc9ae41e8b6d13ae",
+    "same_content_rom": [
+      "0x91681F3C",
+      "0x91691AEC",
+      "0x9169280C",
+      "0x9169352C",
+      "0x9169424C",
+      "0x91694F70",
+      "0x91695C90",
+      "0x916969B0",
+      "0x916976D0"
+    ],
+    "fingerprint_matches_rom": [
+      "0x91681F3C",
+      "0x91691AEC",
+      "0x9169280C",
+      "0x9169352C",
+      "0x9169424C",
+      "0x91694F70",
+      "0x91695C90",
+      "0x916969B0",
+      "0x916976D0"
+    ],
+    "alternatives": [
+      {
+        "rom": "0x91691AE4",
+        "fingerprint_matches": 0
+      },
+      {
+        "rom": "0x9169170C",
+        "fingerprint_matches": 0
+      }
+    ],
+    "status": "statically verified source on service-copy branch"
+  },
+  "runtime_write": "Predicate results populate selected INFO row words +20 and sibling row words +36; these stores are not the base-table initializer.",
+  "not_proven": [
+    "normal cold-start caller and service mode at this call",
+    "which selector is Lens not attached",
+    "whether this INFO view is the first visible frame on power-on"
+  ]
+}
