@@ -1,0 +1,108 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock": {
+    "clear": {
+      "call": {
+        "rom": "0x9162576C",
+        "file_offset": "0x0160576C"
+      },
+      "target": {
+        "rom": "0x9164C734",
+        "file_offset": "0x0162C734"
+      }
+    },
+    "shape": {
+      "call": {
+        "rom": "0x9165D5D8",
+        "file_offset": "0x0163D5D8"
+      },
+      "target": {
+        "rom": "0x9165D29C",
+        "file_offset": "0x0163D29C"
+      }
+    },
+    "append": [
+      {
+        "call": {
+          "rom": "0x9165D378",
+          "file_offset": "0x0163D378"
+        },
+        "target": {
+          "rom": "0x91625968",
+          "file_offset": "0x01605968"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x916259DC",
+          "file_offset": "0x016059DC"
+        },
+        "target": {
+          "rom": "0x9164D180",
+          "file_offset": "0x0162D180"
+        }
+      }
+    ],
+    "memcpy": {
+      "rom": {
+        "rom": "0x915A9264",
+        "file_offset": "0x01589264"
+      },
+      "runtime": "0x1001EF0C",
+      "target": {
+        "rom": "0x90274BBC",
+        "file_offset": "0x00254BBC"
+      }
+    }
+  },
+  "primitive": {
+    "instructions": 936,
+    "segments": [
+      2,
+      6,
+      8,
+      6,
+      0
+    ],
+    "coordinates": [
+      -320.0,
+      -240.0,
+      320.0,
+      240.0,
+      -320.0
+    ],
+    "logical_shape": [
+      640,
+      480
+    ],
+    "stop_before": "0x10076C3E"
+  },
+  "negative_cached": {
+    "instructions": 386,
+    "result": "cached geometry skips primitive append"
+  },
+  "begin_draw": {
+    "instructions": 169,
+    "command_words": [
+      "0x4501C001",
+      "0x00000000"
+    ],
+    "stop_before": "0x1008CA28"
+  },
+  "negative_bad_handle": {
+    "instructions": 25,
+    "error": "0x00001000"
+  },
+  "device_boundary": {
+    "fault": "unmapped/protected memory at 0x31000020 (4 bytes), PC=0x100C53F4",
+    "meaning": "stock submission polls offset 0x20; device not modeled"
+  },
+  "caps": {
+    "instructions": 1600,
+    "seconds": 0.25
+  },
+  "limits": "A warm registered path and its declared pure RAM buffers are the fixture. A separate run hands real generated geometry to the original draw ABI with a seeded graphics context. It stages initial graphics commands only; no real device, raster or scanout is modeled."
+}

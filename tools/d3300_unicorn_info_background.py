@@ -129,9 +129,8 @@ def setup_commands(data: bytes, phase: int) -> tuple[bytes, dict]:
                                           "stream": loc(stream), "stop_before": h(stop)}
 
 
-def compose(data: bytes, object_bytes: bytes, *, attached=True, before=API_STATE) -> dict:
-    # Stops before any graphics API decision is supplied. The three objects below
-    # are the minimal derived ABI, not captured physical-camera object state.
+def composition_fixture(data: bytes, object_bytes: bytes, *, attached=True, cache=None):
+    # These are the minimal derived ABI and warm object, not captured hardware state.
     relocated = ((0x9163D118, 0x9163D14C), (SCRIPT13, 0x91667D68), (0x91634388, 0x916343B0),
                  (0x91633404, 0x91633458), (0x91622476, 0x91622494), (0x9162E940, 0x9162E948),
                  (0x915E6DDE, 0x915E6DE2), (0x915E6DE6, 0x915E6DFA), (0x91603FC0, 0x91603FD0),
@@ -161,9 +160,17 @@ def compose(data: bytes, object_bytes: bytes, *, attached=True, before=API_STATE
         struct.pack_into("<I", renderer, offset, value)
     memory.map(RENDERER, renderer, "rw")
     memory.map(COLOR, bytes(196), "rw")
-    memory.map(CACHE+32, bytes([2]), "r")  # explicit warm graphics object; no API output injected
+    if cache is None:
+        memory.map(CACHE+32, bytes([2]), "r")  # explicit warm graphics object; no API output injected
+    else:
+        memory.map(CACHE, cache, "rw")
     regs = registers(0, 0, 13, thumb=False)
     regs[4:7] = [2, stream, OBJ]  # active interpreter loop, stepping over earlier setup ops outside this slice
+    return memory, windows, regs
+
+
+def compose(data: bytes, object_bytes: bytes, *, attached=True, before=API_STATE) -> dict:
+    memory, windows, regs = composition_fixture(data, object_bytes, attached=attached)
     end = rt(before if attached else EPILOGUE)
     cpu, arm, trace = run_cpu(memory, regs, rt(0x9163D118), end, windows, thumb=False, vfp=True, limit=LIMIT)
     r = lambda i: cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}"))

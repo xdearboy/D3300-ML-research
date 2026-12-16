@@ -153,3 +153,13 @@ black paint. A separate warm replay of phase-1 opcode D marshals the
 state boundary; the missing-surface control never reaches it. This traces
 a genuine renderer input, not rendered pixels or first physical display.
 [Command streams, exact ABI and checks](reports/d3300-c102-info-background.md).
+
+## Milestone 16: stock INFO geometry and graphics command boundary
+
+The original background code emits a bounded five-segment vector path.
+The valid path and generated settings are handed to the original draw ABI
+in a separate warm fixture, which stages its first two graphics words.
+An unregistered path does not write commands. A full command buffer
+reaches an unmapped graphics-status poll at offset +0x20. No physical
+accelerator, pixel production, or LCD frame is claimed.
+[Verified geometry and GPU boundary](reports/d3300-c102-info-rectangle-path.md).

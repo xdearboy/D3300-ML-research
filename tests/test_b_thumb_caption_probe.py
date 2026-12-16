@@ -160,6 +160,17 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual(actual["graphics_state_abi"]["api_value"], 0)
         self.assertEqual(actual["negative_no_attachment"]["result"], "no color-transform request")
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_rectangle_and_graphics_command(self):
+        from d3300_unicorn_info_rectangle_path import verify as verify_rectangle
+
+        expected = json.loads((ROOT / "reports/verified-info-rectangle-path.json").read_text())
+        actual = verify_rectangle(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["primitive"]["segments"], [2, 6, 8, 6, 0])
+        self.assertEqual(actual["negative_bad_handle"]["error"], "0x00001000")
+        self.assertIn("PC=0x100C53F4", actual["device_boundary"]["fault"])
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):
