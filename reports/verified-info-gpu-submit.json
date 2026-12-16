@@ -1,0 +1,110 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock": {
+    "allocation_calls": [
+      {
+        "call": {
+          "rom": "0x9161F17C",
+          "file_offset": "0x015FF17C"
+        },
+        "target": {
+          "rom": "0x9163F5F8",
+          "file_offset": "0x0161F5F8"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161F1A0",
+          "file_offset": "0x015FF1A0"
+        },
+        "target": {
+          "rom": "0x9163F5F8",
+          "file_offset": "0x0161F5F8"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9161F1C0",
+          "file_offset": "0x015FF1C0"
+        },
+        "target": {
+          "rom": "0x9163F5F8",
+          "file_offset": "0x0161F5F8"
+        }
+      }
+    ],
+    "submit_call": {
+      "call": {
+        "rom": "0x916185E8",
+        "file_offset": "0x015F85E8"
+      },
+      "target": {
+        "rom": "0x91613764",
+        "file_offset": "0x015F3764"
+      }
+    },
+    "status_poll": {
+      "rom": "0x9164F754",
+      "file_offset": "0x0162F754"
+    },
+    "write": {
+      "rom": "0x9164F6E4",
+      "file_offset": "0x0162F6E4"
+    },
+    "apertures_reset_backing": {
+      "rom": "0x916C7B3C",
+      "file_offset": "0x016A7B3C"
+    }
+  },
+  "allocation": {
+    "instructions": 241,
+    "words_per_slot": 2048,
+    "bytes_per_slot": 8192,
+    "slots": [
+      "0x00000080",
+      "0x00002080",
+      "0x00004080"
+    ],
+    "initial_slot": 0
+  },
+  "submit": [
+    {
+      "instructions": 56,
+      "submitted_slot": 0,
+      "next_slot": 1,
+      "writes": {
+        "0x50": "0x00000080",
+        "0x54": 1
+      },
+      "remaining_words": 0
+    },
+    {
+      "instructions": 56,
+      "submitted_slot": 2,
+      "next_slot": 0,
+      "writes": {
+        "0x50": "0x00004080",
+        "0x54": 1
+      },
+      "remaining_words": 0
+    }
+  ],
+  "controls": {
+    "empty": {
+      "instructions": 4,
+      "result": "empty slot does not submit"
+    },
+    "busy": {
+      "result": "busy status never grants submission",
+      "fault": "instruction/time cap reached at 0x100C53F4, expected 0x20018000"
+    }
+  },
+  "caps": {
+    "instructions": 1024,
+    "seconds": 0.25
+  },
+  "limits": "Explicit test status at offset 0x20 and captured register writes, with no GPU response or command interpretation. Slot offsets are from a seeded free list, not camera addresses."
+}

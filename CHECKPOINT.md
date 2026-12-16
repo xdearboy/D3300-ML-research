@@ -163,3 +163,12 @@ An unregistered path does not write commands. A full command buffer
 reaches an unmapped graphics-status poll at offset +0x20. No physical
 accelerator, pixel production, or LCD frame is claimed.
 [Verified geometry and GPU boundary](reports/d3300-c102-info-rectangle-path.md).
+
+## Milestone 17: graphics submission against a deliberately modeled status
+
+Stock code allocates three 2048-word GPU command slots, waits for the busy
+bit to clear, then submits slot offset and count-minus-one and rotates.
+The only modeled side effect is recording the two register inputs; the
+graphics accelerator does not run. Both real aperture pointers start
+zero in the reset copy, so a booted hardware mapping is not implied.
+[Slot allocator, MMIO contract and controls](reports/d3300-c102-info-gpu-submit.md).
