@@ -172,3 +172,13 @@ The only modeled side effect is recording the two register inputs; the
 graphics accelerator does not run. Both real aperture pointers start
 zero in the reset copy, so a booted hardware mapping is not implied.
 [Slot allocator, MMIO contract and controls](reports/d3300-c102-info-gpu-submit.md).
+
+## Milestone 18: same INFO pair inside OpenVG and the source query
+
+Stock format inheritance and native getters establish 640×480, 32 bpp
+and 2560-byte pitch. The same two stock INFO pool addresses reach active
+renderer state. The graphics flip updates that target, and the actual
+source query reports the prior address instead. The two warm CPU spans
+around GPU command emission do not prove that the GPU rendered either
+buffer or that a cold camera reached this path.
+[Exact stock entry points and controls](reports/d3300-c102-info-gpu-binding.md).
