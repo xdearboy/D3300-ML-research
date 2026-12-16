@@ -1,0 +1,113 @@
+{
+  "input_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "constructor": {
+    "instructions": 1681,
+    "pc_sha256_le32": "10edae588ed3c543b56ccafc6b29ac0dee4cf42723b3fcb6acceabdcc9819742"
+  },
+  "system_chain": [
+    {
+      "system_key": "0x43",
+      "ui_event": null,
+      "armed": 0,
+      "instructions": 398
+    },
+    {
+      "system_key": "0x47",
+      "ui_event": null,
+      "armed": 0,
+      "instructions": 436
+    },
+    {
+      "system_key": "0x42",
+      "ui_event": 70,
+      "armed": 1,
+      "instructions": 648
+    },
+    {
+      "system_key": "0x43",
+      "ui_event": 71,
+      "armed": 0,
+      "instructions": 649
+    },
+    {
+      "system_key": "0x43",
+      "ui_event": null,
+      "armed": 0,
+      "instructions": 398
+    }
+  ],
+  "direct_selector_candidates": {
+    "0x900FD91C": 18,
+    "0x9019A316": 19,
+    "0x9019A840": 9,
+    "0x9019A85E": 13,
+    "0x9019B690": 5,
+    "0x9019C928": 15,
+    "0x9019DF06": 14,
+    "0x9019DF38": 6,
+    "0x9019E3CA": 16,
+    "0x9019ED6C": 3,
+    "0x9019EDD6": 4,
+    "0x9019F204": 0,
+    "0x9019F220": 12,
+    "0x9019F23C": 7,
+    "0x9019F254": 11,
+    "0x9019F7E2": 1,
+    "0x9019F83A": 2,
+    "0x9019FBE8": 18,
+    "0x9019FC48": 18
+  },
+  "ui_events": {
+    "70": "0x901FC5AA",
+    "71_null_object_stop": "0x901FAE8E",
+    "71_null_object_steps": 396,
+    "71_existing_object_early": "0x901FAF8A",
+    "71_missing_view_return": "0xF0000009",
+    "manager_non_immediate_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "reply_status_vs_property_724": {
+    "0xF0000000": {
+      "0": {
+        "stop": "0x901F9E9C",
+        "instructions": 109
+      },
+      "1": {
+        "stop": "0x901FAE8E",
+        "instructions": 117
+      }
+    },
+    "0xF0000009": {
+      "0": {
+        "stop": "0x901F9E9C",
+        "instructions": 109
+      },
+      "1": {
+        "stop": "0x901FAE8E",
+        "instructions": 117
+      }
+    },
+    "0xF0000008": {
+      "0": {
+        "stop": "0x901F9E9C",
+        "instructions": 109
+      },
+      "1": {
+        "stop": "0x901FAE8E",
+        "instructions": 117
+      }
+    }
+  },
+  "limits": [
+    "Host-seeded selectors, receiver objects, service outcomes, transport and getter returns.",
+    "Separate windows, no scheduler or first-event, render, scanout or timing claim."
+  ]
+}
