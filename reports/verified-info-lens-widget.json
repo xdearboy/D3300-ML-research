@@ -1,0 +1,124 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "static": {
+    "renderer_slot": {
+      "rom": "0x916682E8",
+      "file_offset": "0x016482E8",
+      "ram": "0x100DDF88",
+      "target": {
+        "rom": "0x9163E84C",
+        "file_offset": "0x0161E84C"
+      }
+    },
+    "interworking": {
+      "call": {
+        "rom": "0x9163E9C4",
+        "file_offset": "0x0161E9C4"
+      },
+      "target": {
+        "rom": "0x915CA9F0",
+        "file_offset": "0x015AA9F0"
+      }
+    },
+    "widget_type_guard": {
+      "rom": "0x9162EAE0",
+      "file_offset": "0x0160EAE0",
+      "observed": "widget +36 supplies native type"
+    },
+    "widget_string": {
+      "call": {
+        "rom": "0x915CAA40",
+        "file_offset": "0x015AAA40"
+      },
+      "target": {
+        "rom": "0x9162D6EE",
+        "file_offset": "0x0160D6EE"
+      }
+    },
+    "allocator_boundary": {
+      "call": {
+        "rom": "0x9162D720",
+        "file_offset": "0x0160D720"
+      },
+      "target": {
+        "rom": "0x916304BE",
+        "file_offset": "0x016104BE"
+      }
+    },
+    "copy": {
+      "call": {
+        "rom": "0x9162D72E",
+        "file_offset": "0x0160D72E"
+      },
+      "target": {
+        "rom": "0x91609926",
+        "file_offset": "0x015E9926"
+      }
+    },
+    "publish_widget_fields": {
+      "rom": "0x9162D732",
+      "file_offset": "0x0160D732",
+      "observed": "byte NUL and exact length"
+    }
+  },
+  "positive": [
+    {
+      "locale": 3,
+      "result": "copied",
+      "at": {
+        "rom": "0x915CAA44",
+        "file_offset": "0x015AAA44"
+      },
+      "resource": 150,
+      "bytes": 34,
+      "allocator_request": 35,
+      "native_byte_loop_visits": 34,
+      "sha256_with_terminator": "b0586fdf6d3fabab9f1f99fb5634381e23961cd0142f239e6c2667a0d61923ad",
+      "text": "Lens not attached",
+      "before_allocator": 43,
+      "after_allocator": 191
+    },
+    {
+      "locale": 15,
+      "result": "copied",
+      "at": {
+        "rom": "0x915CAA44",
+        "file_offset": "0x015AAA44"
+      },
+      "resource": 150,
+      "bytes": 46,
+      "allocator_request": 47,
+      "native_byte_loop_visits": 46,
+      "sha256_with_terminator": "6e1b1a85f21b8d80c4921531443535f8df9199f50fa68772de6c7d954b93e684",
+      "text": "Объектив не присоединен",
+      "before_allocator": 43,
+      "after_allocator": 251
+    }
+  ],
+  "negative": [
+    {
+      "result": "wrong-widget",
+      "at": {
+        "rom": "0x915CA768",
+        "file_offset": "0x015AA768"
+      },
+      "steps": 20
+    },
+    {
+      "result": "allocation-failure",
+      "at": {
+        "rom": "0x9162D744",
+        "file_offset": "0x0160D744"
+      },
+      "steps": 46
+    }
+  ],
+  "caps": {
+    "seconds_per_slice": 0.25,
+    "instructions_per_slice": 900
+  },
+  "limits": "Warm input/widget, selected renderer callback body and host-supplied allocation; original firmware loads, copies and commits exact bytes. No claim about frame placement, dirty update, GPU pixels, LCD presentation or cold startup."
+}

@@ -1,0 +1,282 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "static": {
+    "callback_slot": {
+      "rom": "0x916A9934",
+      "file_offset": "0x01689934",
+      "ram": "0x1011F9B4",
+      "writer": {
+        "rom": "0x903D9F70",
+        "file_offset": "0x003B9F70"
+      }
+    },
+    "rows": [
+      {
+        "template": "0x000001A3",
+        "index": 44,
+        "role": "warning geometry",
+        "script": {
+          "rom": "0x91268378",
+          "file_offset": "0x01248378"
+        },
+        "input": {
+          "rom": "0x91231A84",
+          "file_offset": "0x01211A84"
+        },
+        "symbol": "0x800003A1"
+      },
+      {
+        "template": "0x000001A3",
+        "index": 45,
+        "role": "localized text",
+        "script": {
+          "rom": "0x91268384",
+          "file_offset": "0x01248384"
+        },
+        "input": {
+          "rom": "0x91231A8C",
+          "file_offset": "0x01211A8C"
+        },
+        "symbol": "0x800003A2"
+      },
+      {
+        "template": "0x000001A4",
+        "index": 44,
+        "role": "warning geometry",
+        "script": {
+          "rom": "0x9126860C",
+          "file_offset": "0x0124860C"
+        },
+        "input": {
+          "rom": "0x91231C3C",
+          "file_offset": "0x01211C3C"
+        },
+        "symbol": "0x800003A1"
+      },
+      {
+        "template": "0x000001A4",
+        "index": 45,
+        "role": "localized text",
+        "script": {
+          "rom": "0x91268618",
+          "file_offset": "0x01248618"
+        },
+        "input": {
+          "rom": "0x91231C44",
+          "file_offset": "0x01211C44"
+        },
+        "symbol": "0x800003A2"
+      },
+      {
+        "template": "0x00000238",
+        "index": 44,
+        "role": "warning geometry",
+        "script": {
+          "rom": "0x9126C608",
+          "file_offset": "0x0124C608"
+        },
+        "input": {
+          "rom": "0x91233804",
+          "file_offset": "0x01213804"
+        },
+        "symbol": "0x800003A1"
+      },
+      {
+        "template": "0x00000238",
+        "index": 45,
+        "role": "localized text",
+        "script": {
+          "rom": "0x9126C614",
+          "file_offset": "0x0124C614"
+        },
+        "input": {
+          "rom": "0x9123380C",
+          "file_offset": "0x0121380C"
+        },
+        "symbol": "0x800003A2"
+      },
+      {
+        "template": "0x00000239",
+        "index": 44,
+        "role": "warning geometry",
+        "script": {
+          "rom": "0x9126C89C",
+          "file_offset": "0x0124C89C"
+        },
+        "input": {
+          "rom": "0x91231C3C",
+          "file_offset": "0x01211C3C"
+        },
+        "symbol": "0x800003A1"
+      },
+      {
+        "template": "0x00000239",
+        "index": 45,
+        "role": "localized text",
+        "script": {
+          "rom": "0x9126C8A8",
+          "file_offset": "0x0124C8A8"
+        },
+        "input": {
+          "rom": "0x91231C44",
+          "file_offset": "0x01211C44"
+        },
+        "symbol": "0x800003A2"
+      },
+      {
+        "template": "0x0000023C",
+        "index": 44,
+        "role": "warning geometry",
+        "script": {
+          "rom": "0x9126D0A0",
+          "file_offset": "0x0124D0A0"
+        },
+        "input": {
+          "rom": "0x91233B84",
+          "file_offset": "0x01213B84"
+        },
+        "symbol": "0x800003A1"
+      },
+      {
+        "template": "0x0000023C",
+        "index": 45,
+        "role": "localized text",
+        "script": {
+          "rom": "0x9126D0AC",
+          "file_offset": "0x0124D0AC"
+        },
+        "input": {
+          "rom": "0x91233B8C",
+          "file_offset": "0x01213B8C"
+        },
+        "symbol": "0x800003A2"
+      },
+      {
+        "template": "0x0000023D",
+        "index": 44,
+        "role": "warning geometry",
+        "script": {
+          "rom": "0x9126D334",
+          "file_offset": "0x0124D334"
+        },
+        "input": {
+          "rom": "0x91231C3C",
+          "file_offset": "0x01211C3C"
+        },
+        "symbol": "0x800003A1"
+      },
+      {
+        "template": "0x0000023D",
+        "index": 45,
+        "role": "localized text",
+        "script": {
+          "rom": "0x9126D340",
+          "file_offset": "0x0124D340"
+        },
+        "input": {
+          "rom": "0x91231C44",
+          "file_offset": "0x01211C44"
+        },
+        "symbol": "0x800003A2"
+      }
+    ],
+    "scene_geometry_object": {
+      "rom": "0x901E4428",
+      "file_offset": "0x001C4428"
+    },
+    "language_call": {
+      "rom": "0x903DA260",
+      "file_offset": "0x003BA260"
+    }
+  },
+  "positives": [
+    {
+      "locale": 3,
+      "status": "0x7800005C",
+      "eligible_property": true,
+      "registered_callback": true,
+      "command": "0x03000005",
+      "resource": 150,
+      "text": "Lens not attached",
+      "raw_status_in_object": "0x7800005C",
+      "instructions": 454,
+      "locale_installer_steps": 9,
+      "localized_calls": 1
+    },
+    {
+      "locale": 15,
+      "status": "0x7800005C",
+      "eligible_property": true,
+      "registered_callback": true,
+      "command": "0x03000005",
+      "resource": 150,
+      "text": "Объектив не присоединен",
+      "raw_status_in_object": "0x7800005C",
+      "instructions": 536,
+      "locale_installer_steps": 9,
+      "localized_calls": 1
+    }
+  ],
+  "adjacent_status": {
+    "locale": 3,
+    "status": "0x7800005D",
+    "eligible_property": true,
+    "registered_callback": true,
+    "command": "0x03000005",
+    "resource": 154,
+    "text": "No \"Bulb\" in S mode",
+    "raw_status_in_object": "0x7800005D",
+    "instructions": 486,
+    "locale_installer_steps": 9,
+    "localized_calls": 1
+  },
+  "controls": [
+    {
+      "locale": 3,
+      "status": "0x00000000",
+      "eligible_property": true,
+      "registered_callback": true,
+      "command": "0x00800000",
+      "resource": 0,
+      "text": null,
+      "raw_status_in_object": "0x78000050",
+      "instructions": 103,
+      "locale_installer_steps": 9,
+      "localized_calls": 0
+    },
+    {
+      "locale": 3,
+      "status": "0x7800005C",
+      "eligible_property": false,
+      "registered_callback": true,
+      "command": "0x00800000",
+      "resource": 0,
+      "text": null,
+      "raw_status_in_object": "0x78000050",
+      "instructions": 68,
+      "locale_installer_steps": 9,
+      "localized_calls": 0
+    },
+    {
+      "locale": 3,
+      "status": "0x7800005C",
+      "eligible_property": true,
+      "registered_callback": false,
+      "command": "0x00800000",
+      "resource": 150,
+      "text": null,
+      "raw_status_in_object": "0x7800005C",
+      "instructions": 132,
+      "locale_installer_steps": 9,
+      "localized_calls": 0
+    }
+  ],
+  "caps": {
+    "seconds": 0.25,
+    "instructions": 1600
+  },
+  "limits": "Authentic descriptor rows, original writer and locale decoder. Sensor status, property cache and widget storage are warm fixtures; no text position, GPU writes or startup order."
+}

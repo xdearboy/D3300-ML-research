@@ -261,6 +261,37 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual(len(actual["bitmaps"]), 24)
         self.assertEqual(sum(row["whitespace_occurrences"] for row in actual["messages"]), 4)
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_base_scene(self):
+        from d3300_unicorn_info_base_scene import verify as verify_scene
+
+        expected = json.loads((ROOT / "reports/verified-info-base-scene.json").read_text())
+        actual = verify_scene(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual["scenes"]), 6)
+        self.assertEqual(len(actual["selector"]["cases"]), 6)
+        self.assertEqual(sum(len(case["replays"]) for case in actual["selector"]["cases"]), 18)
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_writer(self):
+        from d3300_unicorn_info_lens_writer import verify as verify_writer
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-writer.json").read_text())
+        actual = verify_writer(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual([row["instructions"] for row in actual["positives"]], [454, 536])
+        self.assertEqual([row["text"] for row in actual["controls"]], [None, None, None])
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_widget(self):
+        from d3300_unicorn_info_lens_widget import verify as verify_widget
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-widget.json").read_text())
+        actual = verify_widget(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual([row["native_byte_loop_visits"] for row in actual["positive"]], [34, 46])
+        self.assertEqual([row["result"] for row in actual["negative"]], ["wrong-widget", "allocation-failure"])
+
 
 if __name__ == "__main__":
     unittest.main()

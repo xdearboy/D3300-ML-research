@@ -230,3 +230,32 @@ RAM. Independent coverage and exact stock bitmap hashes are recorded.
 This is per-glyph software output with a diagnostic transform, not
 the actual caption layout or the camera's first INFO frame.
 [Caption lookup, raster and numeric checks](reports/d3300-c102-lens-caption-raster.md).
+
+## Milestone 24: actual base scene and warning-field name
+
+The view setup supplies descriptor 98 before the conditional child.
+Original ARM code selects its six `ScrPSD_Screen` / `Screen01` groups
+through the property 512/513 table. The common scene asset contains
+`GR_G_ISO` and `TXT_Err_Popup`. This corrects the scope of the child
+group 0x16C proofs (its asset is `ScrPopUp`). It does not yet identify
+the text writer or emulate a cold, full first frame.
+[Independent scene map and warm selectors](reports/d3300-c102-info-base-scene.md).
+
+## Milestone 25: real no-lens text formatter in the base scene
+
+Every shipped base variant identifies the same formatter for the warning
+geometry and caption. Original ARM/Thumb code transforms status
+`0x7800005C` into locale resource 150 and emits exactly the EN/RU no-lens
+text payload. The adjacent status emits a different text; three missing
+prerequisites yield no caption. This input is warm, not a proven first
+status at physical startup, and the patch includes no firmware bytes.
+[Stock writer, localization and controls](reports/d3300-c102-info-lens-writer.md).
+
+## Milestone 26: original renderer copies the warning into its text widget
+
+The actual formatter's EN/RU bytes, rather than host-supplied text, reach
+the stock type-8 setter. Unmodified ARM/Thumb instructions request
+exactly bytes+1, copy every byte, terminate and record its pointer and
+length in the widget. Wrong type and allocation failure reject the copy.
+Widget and allocator state are fixtures; this stops before text layout.
+[Renderer bridge and guards](reports/d3300-c102-info-lens-widget.md).

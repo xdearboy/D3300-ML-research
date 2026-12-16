@@ -1,0 +1,536 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "view": {
+    "class": "CGUICView",
+    "vtable": {
+      "rom": "0x9154ADC8",
+      "file_offset": "0x0152ADC8"
+    },
+    "rtti": {
+      "rom": "0x915085FC",
+      "file_offset": "0x014E85FC"
+    },
+    "name": {
+      "rom": "0x9151558A",
+      "file_offset": "0x014F558A"
+    },
+    "slots": [
+      {
+        "rom": "0x9154ADFC",
+        "file_offset": "0x0152ADFC",
+        "words": [
+          "0x900EEAE7"
+        ],
+        "observed": "CGUICView +0x34"
+      }
+    ]
+  },
+  "descriptor": {
+    "id": 98,
+    "rom": "0x91254544",
+    "file_offset": "0x01234544",
+    "words": [
+      "0x00000023",
+      "0x00000025",
+      "0x000000EC",
+      "0x0000E005"
+    ]
+  },
+  "selector": {
+    "origin": {
+      "rom": "0x91632BCC",
+      "file_offset": "0x01612BCC"
+    },
+    "ram": "0x100A886C",
+    "cases": [
+      {
+        "state": 1,
+        "state_at": {
+          "rom": "0x9124984C",
+          "file_offset": "0x0122984C"
+        },
+        "selector": {
+          "rom": "0x912407EC",
+          "file_offset": "0x012207EC"
+        },
+        "property": 513,
+        "table": {
+          "rom": "0x912407D4",
+          "file_offset": "0x012207D4"
+        },
+        "replays": [
+          {
+            "value": "0x0800041D",
+            "group": "0x000001B0",
+            "instructions": 51
+          },
+          {
+            "value": "0x0800041C",
+            "group": "0x0000021A",
+            "instructions": 65
+          },
+          {
+            "value": "0x0800041E",
+            "group": "0x00000216",
+            "instructions": 79
+          }
+        ],
+        "wrong_property_steps": 81
+      },
+      {
+        "state": 2,
+        "state_at": {
+          "rom": "0x9124985C",
+          "file_offset": "0x0122985C"
+        },
+        "selector": {
+          "rom": "0x9124080C",
+          "file_offset": "0x0122080C"
+        },
+        "property": 513,
+        "table": {
+          "rom": "0x912407F4",
+          "file_offset": "0x012207F4"
+        },
+        "replays": [
+          {
+            "value": "0x08000420",
+            "group": "0x000001B1",
+            "instructions": 51
+          },
+          {
+            "value": "0x0800041F",
+            "group": "0x0000021B",
+            "instructions": 65
+          },
+          {
+            "value": "0x08000421",
+            "group": "0x00000217",
+            "instructions": 79
+          }
+        ],
+        "wrong_property_steps": 81
+      },
+      {
+        "state": 3,
+        "state_at": {
+          "rom": "0x9124986C",
+          "file_offset": "0x0122986C"
+        },
+        "selector": {
+          "rom": "0x9124082C",
+          "file_offset": "0x0122082C"
+        },
+        "property": 512,
+        "table": {
+          "rom": "0x91240814",
+          "file_offset": "0x01220814"
+        },
+        "replays": [
+          {
+            "value": "0x08000417",
+            "group": "0x000001B0",
+            "instructions": 62
+          },
+          {
+            "value": "0x08000416",
+            "group": "0x0000021A",
+            "instructions": 76
+          },
+          {
+            "value": "0x08000418",
+            "group": "0x00000216",
+            "instructions": 90
+          }
+        ],
+        "wrong_property_steps": 92
+      },
+      {
+        "state": 4,
+        "state_at": {
+          "rom": "0x9124987C",
+          "file_offset": "0x0122987C"
+        },
+        "selector": {
+          "rom": "0x9124084C",
+          "file_offset": "0x0122084C"
+        },
+        "property": 512,
+        "table": {
+          "rom": "0x91240834",
+          "file_offset": "0x01220834"
+        },
+        "replays": [
+          {
+            "value": "0x0800041A",
+            "group": "0x000001B1",
+            "instructions": 62
+          },
+          {
+            "value": "0x08000419",
+            "group": "0x0000021B",
+            "instructions": 76
+          },
+          {
+            "value": "0x0800041B",
+            "group": "0x00000217",
+            "instructions": 90
+          }
+        ],
+        "wrong_property_steps": 92
+      },
+      {
+        "state": 5,
+        "state_at": {
+          "rom": "0x9124988C",
+          "file_offset": "0x0122988C"
+        },
+        "selector": {
+          "rom": "0x9124080C",
+          "file_offset": "0x0122080C"
+        },
+        "property": 513,
+        "table": {
+          "rom": "0x912407F4",
+          "file_offset": "0x012207F4"
+        },
+        "replays": [
+          {
+            "value": "0x08000420",
+            "group": "0x000001B1",
+            "instructions": 51
+          },
+          {
+            "value": "0x0800041F",
+            "group": "0x0000021B",
+            "instructions": 65
+          },
+          {
+            "value": "0x08000421",
+            "group": "0x00000217",
+            "instructions": 79
+          }
+        ],
+        "wrong_property_steps": 81
+      },
+      {
+        "state": 6,
+        "state_at": {
+          "rom": "0x9124989C",
+          "file_offset": "0x0122989C"
+        },
+        "selector": {
+          "rom": "0x9124084C",
+          "file_offset": "0x0122084C"
+        },
+        "property": 512,
+        "table": {
+          "rom": "0x91240834",
+          "file_offset": "0x01220834"
+        },
+        "replays": [
+          {
+            "value": "0x0800041A",
+            "group": "0x000001B1",
+            "instructions": 62
+          },
+          {
+            "value": "0x08000419",
+            "group": "0x0000021B",
+            "instructions": 76
+          },
+          {
+            "value": "0x0800041B",
+            "group": "0x00000217",
+            "instructions": 90
+          }
+        ],
+        "wrong_property_steps": 92
+      }
+    ]
+  },
+  "scenes": {
+    "0x000001B0": {
+      "stream": {
+        "rom": "0x90962580",
+        "file_offset": "0x00942580"
+      },
+      "items": [
+        {
+          "template_id": 419,
+          "template": {
+            "rom": "0x9102F018",
+            "file_offset": "0x0100F018"
+          },
+          "metadata": {
+            "rom": "0x91029E90",
+            "file_offset": "0x01009E90"
+          },
+          "name_at": {
+            "rom": "0x91572283",
+            "file_offset": "0x01552283"
+          },
+          "name": "ScrPSD_Screen"
+        },
+        {
+          "template_id": 838,
+          "template": {
+            "rom": "0x9103381C",
+            "file_offset": "0x0101381C"
+          },
+          "metadata": {
+            "rom": "0x9102A398",
+            "file_offset": "0x0100A398"
+          },
+          "name_at": {
+            "rom": "0x91572109",
+            "file_offset": "0x01552109"
+          },
+          "name": "Screen01"
+        }
+      ]
+    },
+    "0x000001B1": {
+      "stream": {
+        "rom": "0x90962630",
+        "file_offset": "0x00942630"
+      },
+      "items": [
+        {
+          "template_id": 420,
+          "template": {
+            "rom": "0x9102F044",
+            "file_offset": "0x0100F044"
+          },
+          "metadata": {
+            "rom": "0x91029E90",
+            "file_offset": "0x01009E90"
+          },
+          "name_at": {
+            "rom": "0x91572283",
+            "file_offset": "0x01552283"
+          },
+          "name": "ScrPSD_Screen"
+        },
+        {
+          "template_id": 838,
+          "template": {
+            "rom": "0x9103381C",
+            "file_offset": "0x0101381C"
+          },
+          "metadata": {
+            "rom": "0x9102A398",
+            "file_offset": "0x0100A398"
+          },
+          "name_at": {
+            "rom": "0x91572109",
+            "file_offset": "0x01552109"
+          },
+          "name": "Screen01"
+        }
+      ]
+    },
+    "0x00000216": {
+      "stream": {
+        "rom": "0x90966338",
+        "file_offset": "0x00946338"
+      },
+      "items": [
+        {
+          "template_id": 568,
+          "template": {
+            "rom": "0x910309B4",
+            "file_offset": "0x010109B4"
+          },
+          "metadata": {
+            "rom": "0x91029E90",
+            "file_offset": "0x01009E90"
+          },
+          "name_at": {
+            "rom": "0x91572283",
+            "file_offset": "0x01552283"
+          },
+          "name": "ScrPSD_Screen"
+        },
+        {
+          "template_id": 838,
+          "template": {
+            "rom": "0x9103381C",
+            "file_offset": "0x0101381C"
+          },
+          "metadata": {
+            "rom": "0x9102A398",
+            "file_offset": "0x0100A398"
+          },
+          "name_at": {
+            "rom": "0x91572109",
+            "file_offset": "0x01552109"
+          },
+          "name": "Screen01"
+        }
+      ]
+    },
+    "0x00000217": {
+      "stream": {
+        "rom": "0x909663E8",
+        "file_offset": "0x009463E8"
+      },
+      "items": [
+        {
+          "template_id": 569,
+          "template": {
+            "rom": "0x910309E0",
+            "file_offset": "0x010109E0"
+          },
+          "metadata": {
+            "rom": "0x91029E90",
+            "file_offset": "0x01009E90"
+          },
+          "name_at": {
+            "rom": "0x91572283",
+            "file_offset": "0x01552283"
+          },
+          "name": "ScrPSD_Screen"
+        },
+        {
+          "template_id": 838,
+          "template": {
+            "rom": "0x9103381C",
+            "file_offset": "0x0101381C"
+          },
+          "metadata": {
+            "rom": "0x9102A398",
+            "file_offset": "0x0100A398"
+          },
+          "name_at": {
+            "rom": "0x91572109",
+            "file_offset": "0x01552109"
+          },
+          "name": "Screen01"
+        }
+      ]
+    },
+    "0x0000021A": {
+      "stream": {
+        "rom": "0x909665E0",
+        "file_offset": "0x009465E0"
+      },
+      "items": [
+        {
+          "template_id": 572,
+          "template": {
+            "rom": "0x91030A64",
+            "file_offset": "0x01010A64"
+          },
+          "metadata": {
+            "rom": "0x91029E90",
+            "file_offset": "0x01009E90"
+          },
+          "name_at": {
+            "rom": "0x91572283",
+            "file_offset": "0x01552283"
+          },
+          "name": "ScrPSD_Screen"
+        },
+        {
+          "template_id": 838,
+          "template": {
+            "rom": "0x9103381C",
+            "file_offset": "0x0101381C"
+          },
+          "metadata": {
+            "rom": "0x9102A398",
+            "file_offset": "0x0100A398"
+          },
+          "name_at": {
+            "rom": "0x91572109",
+            "file_offset": "0x01552109"
+          },
+          "name": "Screen01"
+        }
+      ]
+    },
+    "0x0000021B": {
+      "stream": {
+        "rom": "0x90966690",
+        "file_offset": "0x00946690"
+      },
+      "items": [
+        {
+          "template_id": 573,
+          "template": {
+            "rom": "0x91030A90",
+            "file_offset": "0x01010A90"
+          },
+          "metadata": {
+            "rom": "0x91029E90",
+            "file_offset": "0x01009E90"
+          },
+          "name_at": {
+            "rom": "0x91572283",
+            "file_offset": "0x01552283"
+          },
+          "name": "ScrPSD_Screen"
+        },
+        {
+          "template_id": 838,
+          "template": {
+            "rom": "0x9103381C",
+            "file_offset": "0x0101381C"
+          },
+          "metadata": {
+            "rom": "0x9102A398",
+            "file_offset": "0x0100A398"
+          },
+          "name_at": {
+            "rom": "0x91572109",
+            "file_offset": "0x01552109"
+          },
+          "name": "Screen01"
+        }
+      ]
+    }
+  },
+  "previous_child": {
+    "stream": {
+      "rom": "0x9095FDD0",
+      "file_offset": "0x0093FDD0"
+    },
+    "items": [
+      {
+        "template_id": 349,
+        "template": {
+          "rom": "0x9102E410",
+          "file_offset": "0x0100E410"
+        },
+        "metadata": {
+          "rom": "0x91029AA0",
+          "file_offset": "0x01009AA0"
+        },
+        "name_at": {
+          "rom": "0x91572378",
+          "file_offset": "0x01552378"
+        },
+        "name": "ScrPopUp"
+      }
+    ]
+  },
+  "main_asset": {
+    "rom": "0x90B8D816",
+    "file_offset": "0x00B6D816",
+    "size": 79533,
+    "sha256": "106b7ec02f781c518616cf940b10478015ed151b41a763388e81444117fa6aa2",
+    "object_names": {
+      "0x90B8FDF6": "TXT_Err_Popup",
+      "0x90B8E6CB": "GR_G_ISO"
+    }
+  },
+  "caps": {
+    "instructions": 256,
+    "seconds": 0.25
+  },
+  "limits": "Actual initialized descriptor and warm A32 selection over supplied property values. No stock writer for the footer phrase, cold property ordering, GPU pixels, or LCD claim."
+}

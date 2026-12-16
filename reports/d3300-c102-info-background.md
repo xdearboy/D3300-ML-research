@@ -1,4 +1,9 @@
-# D3300 C1.02 B: ordinary INFO background command
+# D3300 C1.02 B: INFO child popup background command
+
+The [base-scene follow-up](d3300-c102-info-base-scene.md) independently
+identifies this group's actual template as `ScrPopUp`. The geometry and
+command evidence below applies to the conditional child of INFO, not
+the full ISO/shutter screen (`ScrPSD_Screen`).
 
 ## Evidence
 
