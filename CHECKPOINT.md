@@ -75,3 +75,17 @@ python3 -B tools/d3300_info_gui_queue.py "$D3300_B_FIRMWARE" | diff -u reports/v
 ## Milestone 7: complete stock caption function call/return
 
 Official Unicorn 2.1.4 also runs the **whole** `CGUICText` locale lookup at `0x90165AE8` and its full decoder at `0x90165904` to a normal caller return. The function itself selects the source table from its resource ID and language input, decodes text and returns stock font metadata. The first English/Russian calls execute 309/391 instructions. Both warm calls execute 94 with no decoder-loop traversal. Stack and callee-saved registers are restored. This supports a narrowly scoped text harness, not LCD-rasterization or reset bring-up. [Full-function evidence](reports/verified-unicorn-full-text.json).
+
+## Milestone 8: stock font loader, Unicode lookup and glyph contours
+
+The [HIF outline ledger](reports/verified-unicorn-hif-glyph.json) records the original C1.02 B execution windows, guarded results and hashes, not glyph/font bytes.
+
+- `CGUICText` returned `0x905B8470, 0x29BCD` for both locales. The two stock metadata arrays independently bound this HIF resource: its exact length leads to the next asset at `0x905E203D`, and every stock record begins `hif\x01`. This is neither a photo-format HEIF file nor a framebuffer pointer.
+- Two independent A32 font registration sites, `0x9163B760` and `0x9163C1DC`, pass data and size to `0x915CD29C`. The latter writes the pair to object +12/+16 and resolves the real loader through its selected font dispatch, not a guessed opcode. The vtable at runtime `0x100E1D84` points to the copied `0x915C74E2` header routine, which explicitly checks the bytes at `0x915C75AA/BA/CA`. The loader verifies the format and extracts table locations; the bounded Unicorn harness enters after the allocator with the same stack/register contract. For the tested font, the table locations are byte offsets 52/534/2920.
+- The stock Unicode lookup `0x915C7CF6` resolves each character from the range table and segmented offsets. The simple-outline function `0x915C7D12` performs signed delta decoding and writes coordinates at `0x915C81AE` (runtime `0x1003DE4E`). The four test glyphs I/L/Ж/О produced 4/6/62/42 vertices and 1/1/1/2 contours. An independent Python parser compares every coordinate, contour end and point-type flag, not merely bounding boxes. An undeclared destination, a truncated same-page input and a one-instruction cap all reject.
+- This reproduces a stock path from a known font to real outline geometry in guarded host RAM. The unmodified code ran at the relocation `0x915C70C0→0x1003CD60`, with the heap contract seeded by the host. This is not a natural device boot or a first visible LCD frame. Next is to run stock scan conversion/framebuffer composition through `0x915CC7DA → 0x915CC6D6`, or bound exactly the renderer state still needed; no physical panel scheduling is inferred.
+
+```sh
+python3 -B tools/d3300_unicorn_hif_glyph.py "$D3300_B_FIRMWARE" | diff -u reports/verified-unicorn-hif-glyph.json -
+python3 -B -m unittest -v tests.test_b_thumb_caption_probe
+```

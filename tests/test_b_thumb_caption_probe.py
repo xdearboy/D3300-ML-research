@@ -79,6 +79,17 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual([row["instructions"] for row in observed["stock_warm"]], [94, 94])
         self.assertTrue(all(row["decoder_loop_traversals"] == 0 for row in observed["stock_warm"]))
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_hif_glyph_outlines(self):
+        from d3300_unicorn_hif_glyph import verify as verify_glyphs
+
+        observed = verify_glyphs(self.stock)
+        expected = json.loads((ROOT / "reports/verified-unicorn-hif-glyph.json").read_text())
+        self.assertEqual(observed, expected)
+        self.assertEqual([row["points"] for row in observed["glyphs"]], [4, 6, 62, 42])
+        self.assertEqual(observed["glyphs"][-1]["contour_ends"], [17, 41])
+        self.assertEqual(len(observed["negative_controls"]), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
