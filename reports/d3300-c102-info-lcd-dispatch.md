@@ -49,9 +49,9 @@ the unmodeled alternate controller traps without a fallback.
 This proves the command and its two stock handlers agree for this
 fixture. It does not prove the camera chooses this branch or displays
 the INFO surface first, or reconstruct the live pixel buffer or physical
-scanout. A next test needs one evidence-backed eligible layer object
-and its source accessor; filling the fixture with a guessed surface
-would not demonstrate rendering.
+scanout. The [next checkpoint](d3300-c102-info-gpu-source.md) establishes
+the real ordinary INFO layer type and source accessor. It does not fill
+the missing surface with a guessed renderer.
 
 ```sh
 python3 -B tools/d3300_unicorn_info_lcd_dispatch.py "$D3300_B_FIRMWARE" \

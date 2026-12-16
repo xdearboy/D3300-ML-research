@@ -1,0 +1,401 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock_map": {
+    "setup": [
+      {
+        "call": {
+          "rom": "0x901FAEFA",
+          "file_offset": "0x001DAEFA"
+        },
+        "target": {
+          "rom": "0x902677DC",
+          "file_offset": "0x002477DC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x902677E8",
+          "file_offset": "0x002477E8"
+        },
+        "target": {
+          "rom": "0x90267626",
+          "file_offset": "0x00247626"
+        }
+      }
+    ],
+    "lcd": {
+      "class": "CDPCNLCDCtrl",
+      "vtable": {
+        "rom": "0x91516A40",
+        "file_offset": "0x014F6A40"
+      },
+      "rtti": {
+        "rom": "0x91500D78",
+        "file_offset": "0x014E0D78"
+      },
+      "name": {
+        "rom": "0x91508D20",
+        "file_offset": "0x014E8D20"
+      },
+      "slots": [
+        {
+          "rom": "0x91516A54",
+          "file_offset": "0x014F6A54",
+          "words": [
+            "0x902D4533"
+          ],
+          "observed": "CDPCNLCDCtrl +0x14"
+        }
+      ]
+    },
+    "layer": {
+      "class": "CDPCNLayer",
+      "vtable": {
+        "rom": "0x91515DD8",
+        "file_offset": "0x014F5DD8"
+      },
+      "rtti": {
+        "rom": "0x91500ABC",
+        "file_offset": "0x014E0ABC"
+      },
+      "name": {
+        "rom": "0x915089F4",
+        "file_offset": "0x014E89F4"
+      },
+      "slots": []
+    },
+    "factory": {
+      "class": "CDPCNDrawAreaManagerCreater",
+      "vtable": {
+        "rom": "0x91540454",
+        "file_offset": "0x01520454"
+      },
+      "rtti": {
+        "rom": "0x91507350",
+        "file_offset": "0x014E7350"
+      },
+      "name": {
+        "rom": "0x91512ABC",
+        "file_offset": "0x014F2ABC"
+      },
+      "slots": [
+        {
+          "rom": "0x91540454",
+          "file_offset": "0x01520454",
+          "words": [
+            "0x90040405"
+          ],
+          "observed": "CDPCNDrawAreaManagerCreater +0x0"
+        }
+      ]
+    },
+    "creation": [
+      {
+        "call": {
+          "rom": "0x902D4542",
+          "file_offset": "0x002B4542"
+        },
+        "target": {
+          "rom": "0x902E4ADA",
+          "file_offset": "0x002C4ADA"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x90040436",
+          "file_offset": "0x00020436"
+        },
+        "target": {
+          "rom": "0x9028F2C2",
+          "file_offset": "0x0026F2C2"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9004042A",
+          "file_offset": "0x0002042A"
+        },
+        "target": {
+          "rom": "0x900F8EE6",
+          "file_offset": "0x000D8EE6"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x900F8F2C",
+          "file_offset": "0x000D8F2C"
+        },
+        "target": {
+          "rom": "0x900F8ED4",
+          "file_offset": "0x000D8ED4"
+        }
+      }
+    ],
+    "gpu": {
+      "class": "CDPCNGPUDrawAreaManager",
+      "vtable": {
+        "rom": "0x91532AD4",
+        "file_offset": "0x01512AD4"
+      },
+      "rtti": {
+        "rom": "0x9150579C",
+        "file_offset": "0x014E579C"
+      },
+      "name": {
+        "rom": "0x9150F771",
+        "file_offset": "0x014EF771"
+      },
+      "slots": [
+        {
+          "rom": "0x91532AEC",
+          "file_offset": "0x01512AEC",
+          "words": [
+            "0x900F8FE7"
+          ],
+          "observed": "CDPCNGPUDrawAreaManager +0x18"
+        },
+        {
+          "rom": "0x91532B00",
+          "file_offset": "0x01512B00",
+          "words": [
+            "0x900F900B"
+          ],
+          "observed": "CDPCNGPUDrawAreaManager +0x2c"
+        }
+      ]
+    },
+    "writer": [
+      {
+        "call": {
+          "rom": "0x900F8FE8",
+          "file_offset": "0x000D8FE8"
+        },
+        "target": {
+          "rom": "0x901545F4",
+          "file_offset": "0x001345F4"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x90154642",
+          "file_offset": "0x00134642"
+        },
+        "target": {
+          "rom": "0x9029E940",
+          "file_offset": "0x0027E940"
+        }
+      },
+      {
+        "query": {
+          "rom": "0x9029E990",
+          "file_offset": "0x0027E990"
+        },
+        "entry": {
+          "rom": "0x916484E0",
+          "file_offset": "0x016284E0"
+        },
+        "attribute": "0x00003110"
+      },
+      {
+        "call": {
+          "rom": "0x91648648",
+          "file_offset": "0x01628648"
+        },
+        "target": {
+          "rom": "0x9164AD74",
+          "file_offset": "0x0162AD74"
+        }
+      },
+      {
+        "store": {
+          "rom": "0x90154650",
+          "file_offset": "0x00134650"
+        }
+      }
+    ],
+    "getter": [
+      {
+        "call": {
+          "rom": "0x900F900C",
+          "file_offset": "0x000D900C"
+        },
+        "target": {
+          "rom": "0x90154678",
+          "file_offset": "0x00134678"
+        }
+      },
+      {
+        "propagate": {
+          "rom": "0x902E4A96",
+          "file_offset": "0x002C4A96"
+        },
+        "returns_layer_record": {
+          "rom": "0x902E4A98",
+          "file_offset": "0x002C4A98"
+        }
+      }
+    ],
+    "ordinary_view_configuration": {
+      "construct": {
+        "call": {
+          "rom": "0x901FAFF8",
+          "file_offset": "0x001DAFF8"
+        },
+        "target": {
+          "rom": "0x9025B750",
+          "file_offset": "0x0023B750"
+        }
+      },
+      "constructor_mode": {
+        "rom": "0x9025B76C",
+        "file_offset": "0x0023B76C"
+      },
+      "class": {
+        "class": "CGUICView",
+        "vtable": {
+          "rom": "0x9154ADC8",
+          "file_offset": "0x0152ADC8"
+        },
+        "rtti": {
+          "rom": "0x915085FC",
+          "file_offset": "0x014E85FC"
+        },
+        "name": {
+          "rom": "0x9151558A",
+          "file_offset": "0x014F558A"
+        },
+        "slots": [
+          {
+            "rom": "0x9154ADFC",
+            "file_offset": "0x0152ADFC",
+            "words": [
+              "0x900EEAE7"
+            ],
+            "observed": "CGUICView +0x34"
+          },
+          {
+            "rom": "0x9154AE3C",
+            "file_offset": "0x0152AE3C",
+            "words": [
+              "0x900EF88F"
+            ],
+            "observed": "CGUICView +0x74"
+          }
+        ]
+      },
+      "setup_dispatch": {
+        "branch": {
+          "rom": "0x900EE322",
+          "file_offset": "0x000CE322"
+        },
+        "index": 2,
+        "slot": {
+          "rom": "0x900EE328",
+          "file_offset": "0x000CE328"
+        },
+        "target": {
+          "rom": "0x900EE48C",
+          "file_offset": "0x000CE48C"
+        }
+      },
+      "setup_thunk": {
+        "call": {
+          "rom": "0x900EFA4C",
+          "file_offset": "0x000CFA4C"
+        },
+        "target": {
+          "rom": "0x900EF88E",
+          "file_offset": "0x000CF88E"
+        }
+      },
+      "mode_to_child": {
+        "call": {
+          "rom": "0x900EFA20",
+          "file_offset": "0x000CFA20"
+        },
+        "target": {
+          "rom": "0x9012EC02",
+          "file_offset": "0x0010EC02"
+        }
+      },
+      "layer_to_parent": {
+        "call": {
+          "rom": "0x900EF9F6",
+          "file_offset": "0x000CF9F6"
+        },
+        "target": {
+          "rom": "0x9012B1DC",
+          "file_offset": "0x0010B1DC"
+        }
+      },
+      "layer_to_child": {
+        "call": {
+          "rom": "0x9012B33C",
+          "file_offset": "0x0010B33C"
+        },
+        "target": {
+          "rom": "0x9012B0E4",
+          "file_offset": "0x0010B0E4"
+        }
+      }
+    }
+  },
+  "owner": {
+    "instructions": 40,
+    "layer": 1,
+    "area_type": 3,
+    "stopped_before": "0x902D4532"
+  },
+  "mode": {
+    "mode": 4,
+    "constructor_instructions": 34,
+    "packet_copy_instructions": 3
+  },
+  "gpu_constructor_steps": 42,
+  "query_cases": [
+    {
+      "choice": "side-88",
+      "attribute": "0x00003110",
+      "output": "0x20008000",
+      "status": "0x00003000",
+      "instructions": 37
+    },
+    {
+      "choice": "side-92",
+      "attribute": "0x00003110",
+      "output": "0x20009000",
+      "status": "0x00003000",
+      "instructions": 35
+    }
+  ],
+  "source_write_steps": 8,
+  "valid_source": {
+    "context": "0x2000408C",
+    "source_word": "0x20009000",
+    "pending_flags": "0x0000001C",
+    "instructions": 16
+  },
+  "controls": {
+    "empty_source": {
+      "context": "0x2000408C",
+      "source_word": "0x00000000",
+      "pending_flags": "0x00000018",
+      "instructions": 19
+    },
+    "wrong_attribute": {
+      "choice": "side-88",
+      "attribute": "0x00003113",
+      "output": "0xFFFFFFFF",
+      "status": "0x00003004",
+      "instructions": 27
+    }
+  },
+  "caps": {
+    "instructions": 512,
+    "seconds": 0.25
+  },
+  "limits": "Stock source words follow a seeded GPU-surface ABI. No GPU producer executed; opaque host values are not rendered pixels, scanout, or actual cold boot."
+}

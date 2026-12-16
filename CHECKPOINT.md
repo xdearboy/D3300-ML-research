@@ -124,3 +124,13 @@ The last executed point is the task's call of the LCD layer method
 statically to the source-buffer queue verified in milestone 10. Live
 INFO layer selection, its pixels and first physical scanout remain open.
 [Command handlers, controls and repro](reports/d3300-c102-info-lcd-dispatch.md).
+
+## Milestone 13: ordinary INFO's typed GPU source
+
+Ordinary INFO initializes GUI mode 4 for GUI index 0 and selects LCD
+layer 1 with GPU draw-area type 3. The original A32 graphics helper selects
+one of two opaque source fields, the original GPU state machine stores
+the result, and the LCD layer accessor reads it and preserves or clears the
+source-update flag. These are separate guarded stock instruction slices
+on seeded data, not real GPU rendering.
+[Owner, source ABI, controls and repro](reports/d3300-c102-info-gpu-source.md).
