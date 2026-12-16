@@ -149,6 +149,17 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual([row["output"] for row in actual["query_outputs"]], actual["info_pair"])
         self.assertNotEqual(actual["negative_controls"]["different_device"]["pair"], actual["info_pair"])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_background(self):
+        from d3300_unicorn_info_background import verify as verify_background
+
+        expected = json.loads((ROOT / "reports/verified-info-background.json").read_text())
+        actual = verify_background(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["rectangle_abi"]["center"], [320, 240])
+        self.assertEqual(actual["graphics_state_abi"]["api_value"], 0)
+        self.assertEqual(actual["negative_no_attachment"]["result"], "no color-transform request")
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):

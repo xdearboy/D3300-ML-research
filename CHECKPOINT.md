@@ -144,3 +144,12 @@ display call is omitted without emulating its effects; neither backing
 range is accessed. The actual first GPU draw and the physical screen
 remain unverified.
 [Pool metadata and reproducible controls](reports/d3300-c102-info-gpu-pool.md).
+
+## Milestone 15: stock INFO rectangle reaches graphics state
+
+Original phase-0 commands write the ordinary INFO logical geometry and
+black paint. A separate warm replay of phase-1 opcode D marshals the
+640×480 centered rectangle and reaches the OpenVG-shaped color-transform
+state boundary; the missing-surface control never reaches it. This traces
+a genuine renderer input, not rendered pixels or first physical display.
+[Command streams, exact ABI and checks](reports/d3300-c102-info-background.md).

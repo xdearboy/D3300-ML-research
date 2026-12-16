@@ -16,7 +16,7 @@ from d3300_thumb_caption_probe import (
 
 def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
             windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None,
-            thumb: bool = True):
+            thumb: bool = True, vfp: bool = False):
     """Strict ARM/Thumb Unicorn binding; interrupts fail closed without a caller model."""
     try:
         import unicorn as u
@@ -26,6 +26,10 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
     mode = u.UC_MODE_THUMB if thumb else u.UC_MODE_ARM
     uc = u.Uc(u.UC_ARCH_ARM, mode | u.UC_MODE_LITTLE_ENDIAN)
     uc.ctl_set_cpu_model(a.UC_CPU_ARM_CORTEX_A9)
+    if vfp:
+        # Model an already enabled VFP context only for explicitly scoped slices.
+        uc.reg_write(a.UC_ARM_REG_C1_C0_2, 0xF << 20)
+        uc.reg_write(a.UC_ARM_REG_FPEXC, 1 << 30)
     permission = {"r": u.UC_PROT_READ, "w": u.UC_PROT_WRITE, "x": u.UC_PROT_EXEC}
     pages = {}
     for region in memory.regions:

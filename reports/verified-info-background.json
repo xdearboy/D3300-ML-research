@@ -1,0 +1,381 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock": {
+    "group": 364,
+    "streams": [
+      {
+        "phase": 0,
+        "script": {
+          "rom": "0x9095FDD0",
+          "file_offset": "0x0093FDD0"
+        },
+        "commands": [
+          {
+            "opcode": "0x00000002",
+            "payload": "0x028001E0",
+            "slot": {
+              "rom": "0x9167A2C4",
+              "file_offset": "0x0165A2C4"
+            },
+            "call": {
+              "rom": "0x916679E0",
+              "file_offset": "0x016479E0",
+              "runtime": "0x100DD680"
+            }
+          },
+          {
+            "opcode": "0x0000001C",
+            "payload": "0x00000001",
+            "slot": {
+              "rom": "0x9167A32C",
+              "file_offset": "0x0165A32C"
+            },
+            "call": {
+              "rom": "0x916682BC",
+              "file_offset": "0x016482BC",
+              "runtime": "0x100DDF5C"
+            }
+          },
+          {
+            "opcode": "0x00000003",
+            "payload": "0xFF000000",
+            "slot": {
+              "rom": "0x9167A2C8",
+              "file_offset": "0x0165A2C8"
+            },
+            "call": {
+              "rom": "0x91667A8C",
+              "file_offset": "0x01647A8C",
+              "runtime": "0x100DD72C"
+            }
+          },
+          {
+            "opcode": "0x00000005",
+            "payload": "0x00000001",
+            "slot": {
+              "rom": "0x9167A2D0",
+              "file_offset": "0x0165A2D0"
+            },
+            "call": {
+              "rom": "0x91667ABC",
+              "file_offset": "0x01647ABC",
+              "runtime": "0x100DD75C"
+            }
+          },
+          {
+            "opcode": "0x00000006",
+            "payload": "0x00000001",
+            "slot": {
+              "rom": "0x9167A2D4",
+              "file_offset": "0x0165A2D4"
+            },
+            "call": {
+              "rom": "0x91667BE8",
+              "file_offset": "0x01647BE8",
+              "runtime": "0x100DD888"
+            }
+          },
+          {
+            "opcode": "0x0000000B",
+            "payload": "0x0000015D",
+            "slot": {
+              "rom": "0x9167A2E8",
+              "file_offset": "0x0165A2E8"
+            },
+            "call": {
+              "rom": "0x91667D1C",
+              "file_offset": "0x01647D1C",
+              "runtime": "0x100DD9BC"
+            }
+          },
+          {
+            "opcode": "0x000F0015",
+            "payload": "0x0000015D",
+            "slot": {
+              "rom": "0x909888C4",
+              "file_offset": "0x009688C4"
+            },
+            "call": {
+              "rom": "0x90399300",
+              "file_offset": "0x00379300",
+              "runtime": "0x90399300"
+            }
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "script": {
+          "rom": "0x9095FE10",
+          "file_offset": "0x0093FE10"
+        },
+        "commands": [
+          {
+            "opcode": "0x00000007",
+            "payload": "0x00000000",
+            "slot": {
+              "rom": "0x9167A2D8",
+              "file_offset": "0x0165A2D8"
+            },
+            "call": {
+              "rom": "0x91667AF0",
+              "file_offset": "0x01647AF0",
+              "runtime": "0x100DD790"
+            }
+          },
+          {
+            "opcode": "0x000F0005",
+            "payload": "0x0000015D",
+            "slot": {
+              "rom": "0x90988884",
+              "file_offset": "0x00968884"
+            },
+            "call": {
+              "rom": "0x9039A938",
+              "file_offset": "0x0037A938",
+              "runtime": "0x9039A938"
+            }
+          },
+          {
+            "opcode": "0x0000000D",
+            "payload": "0x00000000",
+            "slot": {
+              "rom": "0x9167A2F0",
+              "file_offset": "0x0165A2F0"
+            },
+            "call": {
+              "rom": "0x91667D24",
+              "file_offset": "0x01647D24",
+              "runtime": "0x100DD9C4"
+            }
+          },
+          {
+            "opcode": "0x000F0006",
+            "payload": "0x9094FAF0",
+            "slot": {
+              "rom": "0x90988888",
+              "file_offset": "0x00968888"
+            },
+            "call": {
+              "rom": "0x9039AD64",
+              "file_offset": "0x0037AD64",
+              "runtime": "0x9039AD64"
+            }
+          },
+          {
+            "opcode": "0x000F000A",
+            "payload": "0x0000015D",
+            "slot": {
+              "rom": "0x90988898",
+              "file_offset": "0x00968898"
+            },
+            "call": {
+              "rom": "0x9039B95C",
+              "file_offset": "0x0037B95C",
+              "runtime": "0x9039B95C"
+            }
+          }
+        ]
+      },
+      {
+        "phase": 2,
+        "script": {
+          "rom": "0x9095FE40",
+          "file_offset": "0x0093FE40"
+        },
+        "commands": [
+          {
+            "opcode": "0x00000007",
+            "payload": "0x00000000",
+            "slot": {
+              "rom": "0x9167A2D8",
+              "file_offset": "0x0165A2D8"
+            },
+            "call": {
+              "rom": "0x91667AF0",
+              "file_offset": "0x01647AF0",
+              "runtime": "0x100DD790"
+            }
+          },
+          {
+            "opcode": "0x0000000C",
+            "payload": "0x0000015D",
+            "slot": {
+              "rom": "0x9167A2EC",
+              "file_offset": "0x0165A2EC"
+            },
+            "call": {
+              "rom": "0x91667D20",
+              "file_offset": "0x01647D20",
+              "runtime": "0x100DD9C0"
+            }
+          }
+        ]
+      }
+    ],
+    "group_write": {
+      "rom": "0x91632D18",
+      "file_offset": "0x01612D18"
+    },
+    "setup_phase_0": [
+      {
+        "call": {
+          "rom": "0x91632EA4",
+          "file_offset": "0x01612EA4"
+        },
+        "target": {
+          "rom": "0x916366B0",
+          "file_offset": "0x016166B0"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x916366F4",
+          "file_offset": "0x016166F4"
+        },
+        "target": {
+          "rom": "0x9163D160",
+          "file_offset": "0x0161D160"
+        }
+      }
+    ],
+    "active_phase_1_2": [
+      {
+        "call": {
+          "rom": "0x9165E820",
+          "file_offset": "0x0163E820"
+        },
+        "target": {
+          "rom": "0x916366FC",
+          "file_offset": "0x016166FC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91636768",
+          "file_offset": "0x01616768"
+        },
+        "target": {
+          "rom": "0x9163D18C",
+          "file_offset": "0x0161D18C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91636778",
+          "file_offset": "0x01616778"
+        },
+        "target": {
+          "rom": "0x9163D1BC",
+          "file_offset": "0x0161D1BC"
+        }
+      }
+    ],
+    "rectangle_renderer": [
+      {
+        "call": {
+          "rom": "0x91667D5C",
+          "file_offset": "0x01647D5C"
+        },
+        "target": {
+          "rom": "0x91634388",
+          "file_offset": "0x01614388"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x916343A4",
+          "file_offset": "0x016143A4"
+        },
+        "target": {
+          "rom": "0x91633404",
+          "file_offset": "0x01613404"
+        }
+      }
+    ],
+    "static_later_path_draw": {
+      "call": {
+        "rom": "0x916010D0",
+        "file_offset": "0x015E10D0"
+      },
+      "target": {
+        "rom": "0x91625FA4",
+        "file_offset": "0x01605FA4"
+      },
+      "backend": {
+        "call": {
+          "rom": "0x91625FF8",
+          "file_offset": "0x01605FF8"
+        },
+        "target": {
+          "rom": "0x91616D08",
+          "file_offset": "0x015F6D08"
+        }
+      }
+    }
+  },
+  "selected_prefixes": [
+    {
+      "phase": 0,
+      "instructions": 112,
+      "stream": {
+        "rom": "0x9095FDD0",
+        "file_offset": "0x0093FDD0"
+      },
+      "stop_before": "0x100DD75C"
+    },
+    {
+      "phase": 1,
+      "instructions": 33,
+      "stream": {
+        "rom": "0x9095FE10",
+        "file_offset": "0x0093FE10"
+      },
+      "stop_before": "0x100DD790"
+    },
+    {
+      "phase": 2,
+      "instructions": 33,
+      "stream": {
+        "rom": "0x9095FE40",
+        "file_offset": "0x0093FE40"
+      },
+      "stop_before": "0x100DD790"
+    }
+  ],
+  "rectangle_abi": {
+    "instructions": 206,
+    "rgb_alpha": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "width": 640,
+    "height": 480,
+    "center": [
+      320,
+      240
+    ],
+    "stop_before": "0x10076B44"
+  },
+  "graphics_state_abi": {
+    "instructions": 256,
+    "api_parameter": "0x00001170",
+    "api_value": 0,
+    "stop_before": "0x100996C0"
+  },
+  "negative_no_attachment": {
+    "instructions": 223,
+    "result": "no color-transform request",
+    "stop_before": "0x1007660A"
+  },
+  "caps": {
+    "instructions": 512,
+    "seconds": 0.25
+  },
+  "limits": "Phase 0 is executed through its pure setup prefix. Phase 1 is re-entered at its drawn rectangle opcode using a declared warm host object; earlier setup and asset operations are not played. No GPU API response, frame writes, scanout, or real-camera boot order established."
+}
