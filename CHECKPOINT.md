@@ -114,3 +114,13 @@ the guarded fixture for resource 278, a separately seeded active-state event,
 and resource 150. The action bodies, active-state transition and physical present
 are not part of this test.
 [Stock registry, controls and repro](reports/d3300-c102-info-descriptor.md).
+
+## Milestone 12: stock GUI command reaches LCD layer method
+
+The late composition callback and real DPCN task agree on the
+`0x20062A09` command and its context pointer for a guarded LCD fixture.
+The last executed point is the task's call of the LCD layer method
+`0x902D442C`. A conditional call sequence below that method connects
+statically to the source-buffer queue verified in milestone 10. Live
+INFO layer selection, its pixels and first physical scanout remain open.
+[Command handlers, controls and repro](reports/d3300-c102-info-lcd-dispatch.md).

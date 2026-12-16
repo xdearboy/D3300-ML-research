@@ -116,6 +116,17 @@ class StockProbeTests(unittest.TestCase):
                          ["0x903CBCC4", "0x100D4614", "0x100D4A10"])
         self.assertIn("0x103851CC", actual["no_registry_guard"])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lcd_command(self):
+        from d3300_unicorn_info_lcd_dispatch import verify as verify_dispatch
+
+        expected = json.loads((ROOT / "reports/verified-unicorn-info-lcd-dispatch.json").read_text())
+        actual = verify_dispatch(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["producer"]["command"], "0x20062A09")
+        self.assertEqual(actual["producer"]["context"], actual["consumer"]["context"])
+        self.assertFalse(actual["negative_controls"]["wrong_service"]["command_branch_seen"])
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):
