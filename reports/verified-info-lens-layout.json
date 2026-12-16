@@ -1,0 +1,159 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "class": {
+    "registration": {
+      "rom": "0x915D298E",
+      "file_offset": "0x015B298E"
+    },
+    "object_size": 300,
+    "callback": {
+      "rom": "0x915CA0DC",
+      "file_offset": "0x015AA0DC"
+    },
+    "ram_callback": "0x1003FD7D",
+    "instructions": 169
+  },
+  "calls": [
+    {
+      "call": {
+        "rom": "0x915CA106",
+        "file_offset": "0x015AA106"
+      },
+      "target": {
+        "rom": "0x9161FE72",
+        "file_offset": "0x015FFE72"
+      }
+    },
+    {
+      "call": {
+        "rom": "0x915CA112",
+        "file_offset": "0x015AA112"
+      },
+      "target": {
+        "rom": "0x915D20AC",
+        "file_offset": "0x015B20AC"
+      }
+    },
+    {
+      "call": {
+        "rom": "0x915CA11E",
+        "file_offset": "0x015AA11E"
+      },
+      "target": {
+        "rom": "0x915C9FEC",
+        "file_offset": "0x015A9FEC"
+      }
+    }
+  ],
+  "warning": {
+    "name": "TXT_Err_Popup",
+    "id": 158,
+    "record": {
+      "rom": "0x90B8FDEA",
+      "file_offset": "0x00B6FDEA"
+    },
+    "body": {
+      "rom": "0x90B8FE03",
+      "file_offset": "0x00B6FE03"
+    },
+    "reader_consumed": 128,
+    "reader_overflow": false,
+    "reader_init_instructions": 8,
+    "instructions": 1320,
+    "fields_72_76": [
+      -214,
+      -190
+    ],
+    "fields_116_120": [
+      416,
+      40
+    ],
+    "style_168": [
+      38,
+      0,
+      16777215,
+      4294967295,
+      2147483648,
+      16777215
+    ],
+    "next_record": {
+      "rom": "0x90B8FE83",
+      "file_offset": "0x00B6FE83"
+    }
+  },
+  "guide_control": {
+    "name": "TXT_Guide",
+    "id": 228,
+    "record": {
+      "rom": "0x90B92500",
+      "file_offset": "0x00B72500"
+    },
+    "body": {
+      "rom": "0x90B92515",
+      "file_offset": "0x00B72515"
+    },
+    "reader_consumed": 128,
+    "reader_overflow": false,
+    "reader_init_instructions": 8,
+    "instructions": 1320,
+    "fields_72_76": [
+      -110,
+      -194
+    ],
+    "fields_116_120": [
+      420,
+      40
+    ],
+    "style_168": [
+      16,
+      0,
+      16777215,
+      4294967295,
+      2147483648,
+      16777215
+    ],
+    "next_record": {
+      "rom": "0x90B92595",
+      "file_offset": "0x00B72595"
+    }
+  },
+  "truncated_control": {
+    "name": "TXT_Err_Popup",
+    "id": 158,
+    "record": {
+      "rom": "0x90B8FDEA",
+      "file_offset": "0x00B6FDEA"
+    },
+    "body": {
+      "rom": "0x90B8FE03",
+      "file_offset": "0x00B6FE03"
+    },
+    "reader_consumed": 124,
+    "reader_overflow": true,
+    "reader_init_instructions": 8,
+    "instructions": 1306
+  },
+  "text_in_parsed_widget": {
+    "result": "copied",
+    "at": {
+      "rom": "0x915CAA44",
+      "file_offset": "0x015AAA44"
+    },
+    "resource": 150,
+    "bytes": 46,
+    "allocator_request": 47,
+    "native_byte_loop_visits": 46,
+    "sha256_with_terminator": "6e1b1a85f21b8d80c4921531443535f8df9199f50fa68772de6c7d954b93e684",
+    "text": "\u041e\u0431\u044a\u0435\u043a\u0442\u0438\u0432 \u043d\u0435 \u043f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d",
+    "before_allocator": 43,
+    "after_allocator": 251
+  },
+  "caps": {
+    "instructions": 5500,
+    "seconds": 0.25
+  },
+  "limits": "Stock widget-class registration and real per-record serialization. The already-selected type/name header and ancestor scene state are fixtures; local geometry is not screen coordinates or proof of final pixels."
+}

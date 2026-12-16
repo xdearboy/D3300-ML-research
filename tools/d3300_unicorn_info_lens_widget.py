@@ -57,8 +57,10 @@ def memory(data, raw_windows, source, resource, widget, stack=None):
     return mem, windows
 
 
-def copy_to_widget(data, source, resource, *, subtype=8, allocate=True):
-    widget = bytearray(288)
+def copy_to_widget(data, source, resource, *, subtype=8, allocate=True, widget_state=None, copied_widget=None):
+    widget = bytearray(widget_state if widget_state is not None else 288)
+    if widget_state is not None:
+        assert_equal(struct.unpack_from("<II", widget, 220), (0, 0), "parsed string starts empty")
     struct.pack_into("<I", widget, 36, subtype)
     struct.pack_into("<I", widget, 216, CONTEXT)
     prefix = ((DISPATCH, 0x9163E9C8), (WIDGET_SETTER, 0x915CAA06), (0x915CAA2C, 0x915CAA44),
@@ -93,10 +95,14 @@ def copy_to_widget(data, source, resource, *, subtype=8, allocate=True):
     if not allocate:
         assert_equal((pointer, length, visits), (0, 0, 0), "allocation failure cannot copy or set length")
         return {"result": "allocation-failure", "at": loc(end), "steps": len(trace)+len(tail_trace)}
-    actual = bytes(cpu.mem_read(pointer, length+1))
+    actual = bytes(cpu.mem_read(DEST, count+1))
     assert_equal((pointer, length, visits, actual), (DEST, count, count, source+b"\0"),
                  "stock widget stores exact writer bytes, then one byte terminator")
     assert_equal(cpu.reg_read(arm.UC_ARM_REG_R0), 1, "stock widget string copy returned success")
+    assert_equal(bytes(cpu.mem_read(WIDGET, 208)), bytes(widget[:208]),
+                 "copy preserves parsed geometry/style and object fields")
+    if copied_widget is not None:
+        copied_widget.append((bytes(cpu.mem_read(WIDGET, len(widget))), actual))
     return {"result": "copied", "at": loc(end), "resource": resource, "bytes": length,
             "allocator_request": count+1, "native_byte_loop_visits": visits,
             "sha256_with_terminator": hashlib.sha256(actual).hexdigest(),

@@ -292,6 +292,75 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual([row["native_byte_loop_visits"] for row in actual["positive"]], [34, 46])
         self.assertEqual([row["result"] for row in actual["negative"]], ["wrong-widget", "allocation-failure"])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_layout(self):
+        from d3300_unicorn_info_lens_layout import verify as verify_layout
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-layout.json").read_text())
+        actual = verify_layout(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["warning"]["reader_consumed"], 128)
+        self.assertFalse(actual["warning"]["reader_overflow"])
+        self.assertTrue(actual["truncated_control"]["reader_overflow"])
+        self.assertEqual(actual["text_in_parsed_widget"]["native_byte_loop_visits"], 46)
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_position(self):
+        from d3300_unicorn_info_lens_position import verify as verify_position
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-position.json").read_text())
+        actual = verify_position(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["row44"]["requested_x"], actual["screen_space"]["output"][0])
+        self.assertEqual(actual["wrong_parent_control"]["output"], actual["local_space"]["output"])
+        self.assertNotEqual(actual["different_position_control"]["output"], actual["local_space"]["output"])
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_font(self):
+        from d3300_unicorn_info_lens_font import verify as verify_font
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-font.json").read_text())
+        actual = verify_font(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual([row["font_selection"]["preserved_utf16_bytes"] for row in actual["cases"]], [34, 46])
+        self.assertEqual({row["font_selection"]["hif"]["rom"] for row in actual["cases"]}, {"0x905B8470"})
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_scale(self):
+        from d3300_unicorn_info_lens_scale import verify as verify_scale
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-scale.json").read_text())
+        actual = verify_scale(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["stock"]["scale_16_16"], [27 * 65536, 36 * 65536])
+        self.assertEqual(actual["percent_control"]["scale_16_16"], [1415577, 45 * 65536])
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_line(self):
+        from d3300_unicorn_info_lens_line import verify as verify_line
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-line.json").read_text())
+        preview = os.environ.get("D3300_VERIFY_HIF_FULL") == "1"
+        if not preview:
+            for row in expected["captions"]:
+                del row["host_preview"]
+        actual = verify_line(self.stock, preview=preview)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["stock_widget_box"], [106, 430, 416, 40])
+        self.assertEqual([row["fit"][0]["units"] for row in actual["captions"]], [17, 23])
+        self.assertEqual([row["fit"][1]["remaining"] for row in actual["captions"]], [3, 11])
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_lens_align(self):
+        from d3300_unicorn_info_lens_align import verify as verify_align
+
+        expected = json.loads((ROOT / "reports/verified-info-lens-align.json").read_text())
+        actual = verify_align(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual([x["native"]["glyph_origins_16_16"][0] for x in actual["cases"]], [[0, 11<<16]]*2)
+        self.assertEqual([x["center_control"]["glyph_origins_16_16"][0][0] for x in actual["cases"]],
+                         [105<<16, 35<<16])
+
 
 if __name__ == "__main__":
     unittest.main()

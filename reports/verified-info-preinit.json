@@ -1,0 +1,47 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "deferred_selectors": [
+    14,
+    0,
+    3
+  ],
+  "posted_subtypes": [
+    0,
+    3,
+    12
+  ],
+  "flags_36_to_56": [
+    "000000",
+    "101100",
+    "101101",
+    "111101",
+    "111111"
+  ],
+  "sysc_completion": "0x20030001",
+  "jfbs_key": 84,
+  "jfbs_steps": 3952,
+  "system_and_ui": {
+    "field": 2,
+    "44": 1,
+    "order": "preinit",
+    "OPNO42": 1,
+    "OPNO25": 0,
+    "controller_modes": [
+      9,
+      1
+    ],
+    "foreground_stop": "0x901FAE8E",
+    "steps": 38754,
+    "pc_sha256_le32": "9c059e65a35a640989f593f95802b7667402ad537f45f28c07166063469873b3"
+  },
+  "card_zero_flags": [
+    "000000",
+    "100000",
+    "100001",
+    "110001"
+  ],
+  "premature_activation_count": 0,
+  "parser_state_2_replies": 0
+}

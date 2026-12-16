@@ -1,0 +1,135 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock_viewport": [
+    640,
+    480
+  ],
+  "stock_widget_box": [
+    106,
+    430,
+    416,
+    40
+  ],
+  "native_line_fit": {
+    "rom": "0x902F8B24",
+    "file_offset": "0x002D8B24"
+  },
+  "native_advance": {
+    "rom": "0x915C7ADE",
+    "file_offset": "0x015A7ADE"
+  },
+  "captions": [
+    {
+      "language": 3,
+      "text": "Lens not attached",
+      "scale_16_16": [
+        1769472,
+        2359296
+      ],
+      "advance_16_16": {
+        " ": 540000,
+        "L": 1035936,
+        "a": 1141344,
+        "c": 921024,
+        "d": 1251072,
+        "e": 1126656,
+        "h": 1222560,
+        "n": 1232928,
+        "o": 1250208,
+        "s": 814752,
+        "t": 793152
+      },
+      "fit": [
+        {
+          "width": 416,
+          "units": 17,
+          "remaining": 0,
+          "extent_16_16": 16956864,
+          "instructions": 11722,
+          "stock_hif_advances": 15
+        },
+        {
+          "width": 208,
+          "units": 14,
+          "remaining": 3,
+          "extent_16_16": 13356576,
+          "instructions": 10209,
+          "stock_hif_advances": 13
+        }
+      ],
+      "host_preview": {
+        "pixel_bbox": [
+          81,
+          0,
+          334,
+          31
+        ],
+        "nonzero_pixels": 2897,
+        "sha256_alpha": "29c3cc5179e8512db7a485835c7f1d5f354324fac62a0aad8a33d342c788b601",
+        "host_baseline": 29
+      }
+    },
+    {
+      "language": 15,
+      "text": "Объектив не присоединен",
+      "scale_16_16": [
+        1769472,
+        2359296
+      ],
+      "advance_16_16": {
+        " ": 540000,
+        "О": 1599264,
+        "б": 1236384,
+        "в": 1143072,
+        "д": 1115424,
+        "е": 1126656,
+        "и": 1221696,
+        "к": 1117152,
+        "н": 1194912,
+        "о": 1250208,
+        "п": 1232064,
+        "р": 1253664,
+        "с": 921024,
+        "т": 1022976,
+        "ъ": 1212192
+      },
+      "fit": [
+        {
+          "width": 416,
+          "units": 23,
+          "remaining": 0,
+          "extent_16_16": 25939872,
+          "instructions": 19429,
+          "stock_hif_advances": 22
+        },
+        {
+          "width": 208,
+          "units": 12,
+          "remaining": 11,
+          "extent_16_16": 13080960,
+          "instructions": 11283,
+          "stock_hif_advances": 13
+        }
+      ],
+      "host_preview": {
+        "pixel_bbox": [
+          11,
+          1,
+          403,
+          38
+        ],
+        "nonzero_pixels": 4579,
+        "sha256_alpha": "d95865f35174f8503912ffa0034d44930b08a096930224f3db496684c42f227a",
+        "host_baseline": 29
+      }
+    }
+  ],
+  "caps": {
+    "instructions": 65000,
+    "seconds": 0.75
+  },
+  "limits": "Actual font selection, finite advance and stock line fit. The context matrix, zero extra tracking and cold one-slot cache are explicit host fixtures. Final stock scene alignment, blending and physical display are not established."
+}

@@ -1,0 +1,89 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "binding": {
+    "renderer_constructor": {
+      "rom": "0x9163B6A4",
+      "file_offset": "0x0161B6A4"
+    },
+    "slot": {
+      "rom": "0x9166A6E0",
+      "file_offset": "0x0164A6E0"
+    },
+    "callback": {
+      "rom": "0x9163BCBC",
+      "file_offset": "0x0161BCBC"
+    },
+    "factory_steps": 8,
+    "bind_steps": 25
+  },
+  "cases": [
+    {
+      "language": 3,
+      "entry": {
+        "rom": "0x9163BCBC",
+        "file_offset": "0x0161BCBC"
+      },
+      "selector": 150,
+      "caption_bytes": 34,
+      "first_style_word": 38,
+      "surface_size_fixture": [
+        640,
+        480
+      ],
+      "operation": 4,
+      "native_metadata_setter_instructions": 6,
+      "native_layout_call_instructions": 233,
+      "font_selection": {
+        "entry": {
+          "rom": "0x9163BD20",
+          "file_offset": "0x0161BD20"
+        },
+        "hif": {
+          "rom": "0x905B8470",
+          "file_offset": "0x00598470"
+        },
+        "hif_size": 170957,
+        "native_renderer_instructions": 367,
+        "preserved_utf16_bytes": 34
+      }
+    },
+    {
+      "language": 15,
+      "entry": {
+        "rom": "0x9163BCBC",
+        "file_offset": "0x0161BCBC"
+      },
+      "selector": 150,
+      "caption_bytes": 46,
+      "first_style_word": 38,
+      "surface_size_fixture": [
+        640,
+        480
+      ],
+      "operation": 4,
+      "native_metadata_setter_instructions": 6,
+      "native_layout_call_instructions": 233,
+      "font_selection": {
+        "entry": {
+          "rom": "0x9163BD20",
+          "file_offset": "0x0161BD20"
+        },
+        "hif": {
+          "rom": "0x905B8470",
+          "file_offset": "0x00598470"
+        },
+        "hif_size": 170957,
+        "native_renderer_instructions": 449,
+        "preserved_utf16_bytes": 46
+      }
+    }
+  ],
+  "caps": {
+    "instructions": 3200,
+    "seconds": 0.25
+  },
+  "limits": "Stock renderer pointer installation, original native mode-2 widget ABI and its real character/font selection branch. Allocation, frame context and callback prologue are fixtures. No glyph placement, first visible frame or LCD presentation."
+}

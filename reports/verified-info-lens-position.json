@@ -1,0 +1,120 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "owner": {
+    "name": "GR_Err_Popup_",
+    "id": 156,
+    "body": {
+      "rom": "0x90B8FCF2",
+      "file_offset": "0x00B6FCF2"
+    },
+    "local_bounds": [
+      -320,
+      -240,
+      640,
+      480
+    ],
+    "anchor": [
+      320,
+      240,
+      0
+    ],
+    "prefix_instructions": 79,
+    "numeric_instructions": 487
+  },
+  "parent": {
+    "name": "ST_NORMAL",
+    "type": 46,
+    "id": 157,
+    "rom": "0x90B8FDBE",
+    "file_offset": "0x00B6FDBE"
+  },
+  "caption_id": 158,
+  "caption_box_wh": [
+    416,
+    40
+  ],
+  "row44": {
+    "status": "0x7800005C",
+    "descriptor": 98,
+    "requested_x": 106,
+    "instructions": 25
+  },
+  "screen_space": {
+    "entry": {
+      "rom": "0x9162029A",
+      "file_offset": "0x0160029A"
+    },
+    "mode": 2,
+    "parent_type": 46,
+    "output": [
+      106,
+      430,
+      0
+    ],
+    "instructions": 76
+  },
+  "local_space": {
+    "entry": {
+      "rom": "0x9162029A",
+      "file_offset": "0x0160029A"
+    },
+    "mode": 1,
+    "parent_type": 46,
+    "output": [
+      -214,
+      -190,
+      0
+    ],
+    "instructions": 25
+  },
+  "wrong_parent_control": {
+    "entry": {
+      "rom": "0x9162029A",
+      "file_offset": "0x0160029A"
+    },
+    "mode": 2,
+    "parent_type": 45,
+    "output": [
+      -214,
+      -190,
+      0
+    ],
+    "instructions": 36
+  },
+  "native_x_write": {
+    "entry": {
+      "rom": "0x91620230",
+      "file_offset": "0x01600230"
+    },
+    "mode": 2,
+    "parent_type": 46,
+    "output": [
+      -214,
+      -190,
+      0
+    ],
+    "instructions": 66
+  },
+  "different_position_control": {
+    "entry": {
+      "rom": "0x91620230",
+      "file_offset": "0x01600230"
+    },
+    "mode": 2,
+    "parent_type": 46,
+    "output": [
+      -258,
+      -187,
+      0
+    ],
+    "instructions": 66
+  },
+  "caps": {
+    "instructions": 3500,
+    "seconds": 0.25
+  },
+  "limits": "Real asset geometry, native owner and widget readers, bounded original coordinate conversion; prelinked host parent pointers and warm cached status. Coordinates are in the asset's 640x480 space, not a visible frame or cold-boot proof."
+}

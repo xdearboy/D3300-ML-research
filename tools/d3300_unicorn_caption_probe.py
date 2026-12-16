@@ -16,8 +16,8 @@ from d3300_thumb_caption_probe import (
 
 def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
             windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None,
-            thumb: bool = True, vfp: bool = False, wall_seconds: float = WALL_SECONDS):
-    """Strict ARM/Thumb Unicorn binding; interrupts fail closed without a caller model."""
+            thumb: bool = True, vfp: bool = False, wall_seconds: float = WALL_SECONDS, snapshot=None):
+    """Strict ARM/Thumb binding; optional (PC, address, size, output) snapshots only read declared RAM."""
     try:
         import unicorn as u
         from unicorn import arm_const as a
@@ -63,6 +63,13 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
             stop(f"execute outside declared CPU slice at {h(address)}")
             return
         trace.append(address)
+        if snapshot is not None and address == snapshot[0]:
+            _, at, count, output = snapshot
+            try:
+                memory.access(at, count, "r", address)
+                output.append(bytes(uc.mem_read(at, count)))
+            except (ProbeFault, u.UcError) as exc:
+                stop(str(exc))
 
     def memory_hook(_uc, access, address, size, _value, _arg) -> None:
         try:

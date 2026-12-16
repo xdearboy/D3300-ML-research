@@ -61,7 +61,7 @@ RO = L_CODEC + (
 )
 
 
-def setup(data, ram):
+def setup(data, ram, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0):
     mem = Memory()
     for lo, hi in WIN:
         mem.map(lo, read(data, lo, hi-lo), "rx")
@@ -88,7 +88,7 @@ def setup(data, ram):
     mem.map(0x1011E0F4, pack(1, 0, 0x20009000), "r")
     mem.map(0x20009000, pack(0x91524090, 0x20009040), "r")
     mem.map(0x20009040+44, pack(0x91532900, UI_PORT), "r")
-    mem.map(BUS, pack(0x9154B3DC, 0, 2, 1)+bytes(36)+pack(SYSTEM_PORT), "rw")
+    mem.map(BUS, pack(0x9154B3DC, 0, 2, 1)+bytes(36)+pack(system_port, jf_port), "rw")
     for obj, ptr in ((0x2000A000, P0), (0x2000A008, 0x2000A010), (0x2000A030, P1)):
         mem.map(obj, pack(0x91524090, ptr), "r")
     mem.map(0x2000A010, bytes(32), "rw")
@@ -116,7 +116,10 @@ def setup(data, ram):
     for pc, obj in CTORS:
         cpu, arm, _ = run_cpu(mem, registers(obj), pc, RET, WIN, limit=8000)
         returned(mem, cpu, arm, 0, RET, at_call=True)
-    for addr, val in ((SYS+280, SYS+108), (SYS+300, 0), (AP+1804, 0), (AP+1004, 0)):
+    if seed_release:
+        put(mem, SYS+280, pack(SYS+108))
+        put(mem, SYS+300, pack(0))
+    for addr, val in ((AP+1804, 0), (AP+1004, 0)):
         put(mem, addr, pack(val))
     return mem
 
@@ -152,9 +155,12 @@ def seen(trace, *pcs):
 
 
 class Probe:
-    def __init__(self, data, ram, switch42, switch25):
+    windows = WIN
+
+    def __init__(self, data, ram, switch42, switch25, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0):
         self.data = data
-        self.mem = setup(data, ram)
+        self.system_port = system_port
+        self.mem = setup(data, ram, seed_release=seed_release, system_port=system_port, jf_port=jf_port)
         self.switches = {46: 0, 42: switch42, 0: 0, 9: 0, 25: switch25}
         self.wire = []
         self.trace = []
@@ -166,7 +172,7 @@ class Probe:
             wire = transfer(self.data, env)
             assert_equal(wire, env[8:24]+env[29:45], "serializer")
             dest = {0x90031986: UI_PORT, 0x90024CC6: UI_PORT, 0x9002D580: APP_PORT,
-                    0x900384D6: APP_PORT, 0x900236E4: SYSTEM_PORT}[lr]
+                    0x900384D6: APP_PORT, 0x900236E4: self.system_port}[lr]
             assert_equal(r0, dest, "port")
             self.wire.append(wire)
         elif target == 0x90111440:
@@ -196,12 +202,12 @@ class Probe:
     def walk(self, pc, args, stops=(), stop=RET):
         regs, path = registers(*args), []
         for target, lr, result in stops:
-            cpu, arm, trace = run_cpu(self.mem, regs, pc, target, WIN, limit=8000)
+            cpu, arm, trace = run_cpu(self.mem, regs, pc, target, self.windows, limit=8000)
             path.extend(trace)
             regs = returned(self.mem, cpu, arm, result, lr)
             self.boundary(cpu, arm, target, lr)
             pc = lr
-        cpu, arm, trace = run_cpu(self.mem, regs, pc, stop, WIN, limit=8000)
+        cpu, arm, trace = run_cpu(self.mem, regs, pc, stop, self.windows, limit=8000)
         returned(self.mem, cpu, arm, 0, RET, at_call=True)
         path.extend(trace)
         self.trace.extend(path)
@@ -258,18 +264,23 @@ class Probe:
 def scenario(data, sample, order, switch42=1, switch25=0):
     summary, packet, ram = sample
     p = Probe(data, ram, switch42, switch25)
-    cpu, path = p.system(p.supplied(0x54), RELEASE)
+    return rollout(p, summary, packet, order, p.supplied(0x54))
+
+
+def rollout(p, summary, packet, order, release_message, release_stops=RELEASE):
+    switch42, switch25 = p.switches[42], p.switches[25]
+    cpu, path = p.system(release_message, release_stops)
     seen(path, 0x9032C276, 0x90326168, 0x9032C4BC, 0x90322068, 0x90327A70,
          0x902414FE, 0x903248B4, 0x9032461C, 0x900F03BE, 0x900F03A4, 0x90024C36)
     assert_equal((peek(cpu, SYS+280), peek(cpu, AP+632), peek(cpu, AP+944),
-                  cpu.mem_read(AP+136, 1)[0]), (SYS+144, AP+64, 0, 1), "Run, Initial/1")
+                  cpu.mem_read(AP+136, 1)[0]), (SYS+144, AP+64, int(order == "preinit"), 1), "Run, Initial/1")
     if order == "early":
         cpu, path = p.system(packet)
         seen(path, 0x903327B4, 0x90332354)
         assert_equal((peek(cpu, AP+944), peek(cpu, AP+632)), (1, AP+64), "early latch")
 
     cpu, _ = p.ui(p.wire[0], ())
-    assert_equal(peek(cpu, UI+192), SYSTEM_PORT, "system port binding")
+    assert_equal(peek(cpu, UI+192), p.system_port, "system port binding")
     modes = [p.activation(P0, 9)]
     # Explicit host callbacks: no real asynchronous app completion or list mutation.
     p.walk(0x90023BD6, (UI,), PENDING+((PORT, 0x900384D6, OK),))
@@ -293,7 +304,7 @@ def scenario(data, sample, order, switch42=1, switch25=0):
                      (0, AP+364, len(ids)), "timer without record message")
     end = None
     if order != "missing":
-        trigger = p.supplied(204) if order == "early" else packet
+        trigger = p.supplied(204) if order in ("early", "preinit") else packet
         if switch42 == 0:
             cpu, path = p.system(trigger, SELECT)
             seen(path, 0x903327B4, 0x9032948E, 0x90328344, 0x90328416)

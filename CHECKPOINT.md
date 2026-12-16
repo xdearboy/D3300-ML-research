@@ -259,3 +259,64 @@ exactly bytes+1, copy every byte, terminate and record its pointer and
 length in the widget. Wrong type and allocation failure reject the copy.
 Widget and allocator state are fixtures; this stops before text layout.
 [Renderer bridge and guards](reports/d3300-c102-info-lens-widget.md).
+
+## Milestone 27: the real warning widget, not an empty slot, holds the text
+
+Unmodified stock class registration yields a 300-byte type-8 text object.
+Its binary deserializer reads all 128 body bytes of the named
+`TXT_Err_Popup` from the original base INFO asset and lands exactly at the
+next icon. The earlier Russian formatter result reaches this populated
+widget with geometry unchanged. A separate stock guide parses differently;
+a 4-byte short record triggers the stock reader's overflow bit.
+[Asset, widget fields and reader proof](reports/d3300-c102-info-lens-layout.md).
+
+## Milestone 28: original widget coordinates are in the lower INFO area
+
+Unmodified group parsing derives the warning owner's 320,240 anchor
+from the asset. The stock coordinate getter maps parsed local position
+−214,−190 into 106,430 in this 640×480 asset, with a 416×40 box.
+The warm no-lens row independently passes X=106 into its named-widget
+geometry helper. A wrong parent type gives only local coordinates, and
+the original setter responds to changed X and Y. No physical frame claim.
+[Group tree, stock coordinate conversion and controls](reports/d3300-c102-info-lens-position.md).
+
+## Milestone 29: parsed text widget reaches the stock HIF renderer
+
+The original type-2 scene binding points the real widget callback at
+the A32 font renderer installed by stock code. It receives the actual
+EN/RU UTF-16 output, style word 38 and operation 4. Its original
+character/font-selection branch keeps the exact text span and selects
+the previously rasterized 170,957-byte HIF from the real locale callback.
+Glyph placement and screen composition remain unresolved.
+[Renderer factory, real callback ABI and HIF selection](reports/d3300-c102-info-lens-font.md).
+
+## Milestone 30: original font descriptor receives its X/Y scale
+
+The resumed native A32 renderer replaces parsed style word 38 with
+stock locale metadata size 36 and applies per-axis factors 75%/100%.
+The stock ARM/VFP arithmetic, kernel division and descriptor setter
+yield exactly 27×36 engine units; changed style factors change both
+outputs. This is a verified font transform, not measured pixel bounds
+or a full layout. Next target: stock per-character advances.
+[Locale metadata, fixed-point arithmetic and control](reports/d3300-c102-info-lens-scale.md).
+
+## Milestone 31: actual original warning fits its real widget
+
+The original HIF advance helper and text fit loop consume all 17 EN or
+23 RU UTF-16 units inside the stock 416-pixel box. Independent byte
+parsing reproduces every advance and both narrower negative controls.
+Optional crops use the stock software-rasterized glyphs and original
+advance/scale, but line anchoring, bottom baseline and composition are
+explicitly host-side. This is not a camera screenshot or cold boot.
+[Exact native fit, crop reproduction and limits](reports/d3300-c102-info-lens-line.md).
+
+## Milestone 32: original paragraph code places every native glyph
+
+The actual asset and locale choose a 480×40 internal render extent for
+the 416×40 warning widget, left alignment and integer glyph origins.
+Stock paragraph measurement reaches all 17/23 matrix placements. Each
+X agrees with an independent rounding of the cumulative 16.16 advances;
+forcing center changes the first X to 105/35. Optional new crops use
+those actual local transforms and stock glyph alpha, with only final
+composition on the host. First boot, full INFO and LCD remain open.
+[Real placement and full measurement](reports/d3300-c102-info-lens-align.md).
