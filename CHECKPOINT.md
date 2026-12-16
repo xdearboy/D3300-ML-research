@@ -102,3 +102,15 @@ the stock T-Kernel event veneer. That is a display-driver queue boundary,
 not scanout. The earlier GUI creation callback precedes event-0 descriptor
 dispatch; its relation to the proven LCD submission remains open.
 [Exact path, controls and repro](reports/d3300-c102-display-queue.md).
+
+## Milestone 11: INFO descriptor install and stock action dispatch
+
+The startup GUI initializer carries the actual ROM descriptor registry at
+`0x91253D9C` into the A32 dispatcher. The optional creation callback binds two
+CGUICText scratch pointers, not a framebuffer. On the tested conditional path,
+seven ordinary INFO resources share the same first active-state actions; resource
+150 takes a different entry. Actual ARM instructions reach the first action in
+the guarded fixture for resource 278, a separately seeded active-state event,
+and resource 150. The action bodies, active-state transition and physical present
+are not part of this test.
+[Stock registry, controls and repro](reports/d3300-c102-info-descriptor.md).

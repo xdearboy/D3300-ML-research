@@ -45,12 +45,11 @@ and event behavior are not established, so this report does not infer an
 ordinary INFO callback to the proven driver entry. The separate mode-9
 LCD control reply and alternate GUI completion records also do not prove it.
 
-The next narrow experiment is to recover the producer of
-`[0x103851C8+4]` or an independently backed event-0 descriptor for one
-known ordinary INFO selection, then trace which action produces the layer
-descriptor consumed by the controller. Do not inject a fictitious descriptor
-or use controller return codes to infer physical refresh. The actual wake
-recipient, MMIO, first scanout, and post-power-on ordering remain unobserved.
+The [follow-up on stock INFO](d3300-c102-info-descriptor.md) identifies the
+producer of `[0x103851C8+4]` and verifies the first dispatch target for
+one ordinary INFO resource. The action producing the layer descriptor
+consumed by this controller is not demonstrated. The actual wake recipient,
+MMIO, first scanout, and post-power-on ordering remain unobserved.
 
 ## Reproduce
 

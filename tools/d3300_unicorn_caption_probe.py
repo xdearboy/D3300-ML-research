@@ -15,14 +15,16 @@ from d3300_thumb_caption_probe import (
 
 
 def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
-            windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None):
+            windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None,
+            thumb: bool = True):
     """Strict ARM/Thumb Unicorn binding; interrupts fail closed without a caller model."""
     try:
         import unicorn as u
         from unicorn import arm_const as a
     except ImportError as exc:
         raise ProbeFault("Unicorn unavailable; use a separately authorized isolated Unicorn 2.1.4 wheel") from exc
-    uc = u.Uc(u.UC_ARCH_ARM, u.UC_MODE_THUMB | u.UC_MODE_LITTLE_ENDIAN)
+    mode = u.UC_MODE_THUMB if thumb else u.UC_MODE_ARM
+    uc = u.Uc(u.UC_ARCH_ARM, mode | u.UC_MODE_LITTLE_ENDIAN)
     uc.ctl_set_cpu_model(a.UC_CPU_ARM_CORTEX_A9)
     permission = {"r": u.UC_PROT_READ, "w": u.UC_PROT_WRITE, "x": u.UC_PROT_EXEC}
     pages = {}
@@ -82,7 +84,7 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
     uc.hook_add(u.UC_HOOK_MEM_INVALID, invalid_hook)
     uc.hook_add(u.UC_HOOK_INTR, interrupt_hook)
     try:
-        uc.emu_start(entry | 1, stop_pc, timeout=int(WALL_SECONDS * 1_000_000), count=limit)
+        uc.emu_start(entry | int(thumb), stop_pc, timeout=int(WALL_SECONDS * 1_000_000), count=limit)
     except u.UcError as exc:
         raise ProbeFault(fault[0] if fault else f"Unicorn error: {exc}") from exc
     if fault:
