@@ -192,3 +192,22 @@ target state cleared, only eight words are staged; the busy control never
 writes registers. The stop is immediately before the completion wait,
 not a claim that a GPU consumed commands.
 [Command-ring words, selectors and boundaries](reports/d3300-c102-info-gpu-flip.md).
+
+## Milestone 20: stock INFO rectangle emits four closed edge primitives
+
+The stock generated contour is consumed by the original fill-path walker,
+which installs a stock float callback and writes the four exact edge
+packets to allocated command RAM. Half-width changes only X coordinates;
+empty-path emits nothing. These are actual CPU-produced device inputs,
+not rasterized screen pixels.
+[Contour coordinates, commands and controls](reports/d3300-c102-info-gpu-contour.md).
+
+## Milestone 21: stock accelerator aperture and completion IRQ contract
+
+Original hardware initialization sets the GPU register base to
+`0xA1100000` and prepares IRQ 159. The flip replay now submits to that
+numeric register bank inside the emulator. A separate bounded replay of
+the real handler acknowledges only the injected matching completion bit,
+then reaches the signal for the same stock semaphore that submit waits
+on. Completion is injected, not a GPU raster result.
+[Initializer and IRQ evidence](reports/d3300-c102-info-gpu-irq.md).

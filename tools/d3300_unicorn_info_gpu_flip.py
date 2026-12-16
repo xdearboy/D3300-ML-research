@@ -52,7 +52,7 @@ def store_packet(selector, value):
     return (0x48000001 | selector << 12, value)
 
 
-def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=False):
+def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=False, aperture=MMIO):
     original = ((0x9163DFF0, 0x9163E0B8), (0x916487F0, 0x91648818), (0x91656B0C, 0x91656B18),
                 (0x9165A97C, 0x9165A99C), (0x916236B0, 0x916236D8),
                 (0x9161E464, 0x9161E4F0), (0x9161E4F0, 0x9161E538),
@@ -79,11 +79,11 @@ def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=Fal
     for addr in (FRONT, BACK, BLOCK, SURFACE, VG, VG_CTX+1108, CTX):
         mem.map(addr, state[addr], "rw" if addr in (BLOCK, SURFACE) else "r")
     mem.map(RING_PTR, struct.pack("<I", GPU_RAM), "r")
-    mem.map(RING_PTR-4, struct.pack("<I", MMIO), "r")
+    mem.map(RING_PTR-4, struct.pack("<I", aperture), "r")
     mem.map(IRQ_MASK, bytes(4), "r" if busy else "rw")
-    mem.map(MMIO+0x20, struct.pack("<I", 2 if busy else 0), "r")
-    mem.map(MMIO+0x0C, b"\xCC"*8, "r" if busy else "rw")
-    mem.map(MMIO+0x50, b"\xCC"*8, "r" if busy else "rw")
+    mem.map(aperture+0x20, struct.pack("<I", 2 if busy else 0), "r")
+    mem.map(aperture+0x0C, b"\xCC"*8, "r" if busy else "rw")
+    mem.map(aperture+0x50, b"\xCC"*8, "r" if busy else "rw")
     mem.map(EGL_API, struct.pack("<I", VG_API), "r")
     mem.map(SWAP_VG, reset_word(data, SWAP_VG), "r")
     mem.map(0x10142410, bytes(4), "rw")
@@ -123,9 +123,9 @@ def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=Fal
     assert_equal(idx, new_index, "stock EGL surface flip")
     assert_equal(target, pair[idx], "same original A32 swap updates target once")
     assert_equal(struct.unpack("<I", cpu.mem_read(GPU+104, 4))[0] & 1, 0, "flush clears queued address flag")
-    irq_regs = struct.unpack("<2I", cpu.mem_read(MMIO+0x0C, 8))
+    irq_regs = struct.unpack("<2I", cpu.mem_read(aperture+0x0C, 8))
     assert_equal(irq_regs, (0x1000000, 0x1000000), "stock command IRQ mask and clear registers")
-    submission = struct.unpack("<2I", cpu.mem_read(MMIO+0x50, 8))
+    submission = struct.unpack("<2I", cpu.mem_read(aperture+0x50, 8))
     assert_equal(submission, (offset, count-1), "stock hardware ABI submitted exact command range")
     out = query(data, "side-88" if idx else "side-92", fields=pair)
     assert_equal(out["output"], h(pair[pre_index]), "query ABI returns previous target for publication")
@@ -137,7 +137,7 @@ def execute(data, state, ring, pair, pre_index, *, clean_targets=False, busy=Fal
             "stop_before": h(STOP)}
 
 
-def verify(data):
+def verify(data, *, aperture=MMIO):
     exact_image(data)
     anchors = stock(data)
     state, sizes, _ = plan_pool(data)
@@ -151,9 +151,9 @@ def verify(data):
     targets = [bind(data, desc, bpp, pair, i, command_state=True)[0] for i in (0, 1)]
     return {"image": {"size": SIZE, "sha256": SHA256}, "stock": anchors,
             "ring_capacity": info["words_per_slot"],
-            "flips": [execute(data, state, ring, pair, i) for i, state in enumerate(targets)],
-            "negative_clean_targets": execute(data, targets[0], ring, pair, 0, clean_targets=True),
-            "negative_busy": execute(data, targets[0], ring, pair, 0, busy=True),
+            "flips": [execute(data, state, ring, pair, i, aperture=aperture) for i, state in enumerate(targets)],
+            "negative_clean_targets": execute(data, targets[0], ring, pair, 0, clean_targets=True, aperture=aperture),
+            "negative_busy": execute(data, targets[0], ring, pair, 0, busy=True, aperture=aperture),
             "caps": {"instructions": LIMIT, "seconds": WALL_SECONDS},
             "limits": "Warm no-depth/stencil stock CPU spans and explicit ready status/write sinks. "
                       "Stops before completion wait; no command interpretation, GPU pixels, or physical accesses."}

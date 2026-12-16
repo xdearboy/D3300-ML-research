@@ -1,0 +1,169 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock": {
+    "init": {
+      "call": {
+        "rom": "0x91657718",
+        "file_offset": "0x01637718"
+      },
+      "target": {
+        "rom": "0x9165AEEC",
+        "file_offset": "0x0163AEEC"
+      }
+    },
+    "aperture_store": {
+      "rom": "0x9165AF00",
+      "file_offset": "0x0163AF00"
+    },
+    "ring_reset": {
+      "rom": "0x9165AF08",
+      "file_offset": "0x0163AF08"
+    },
+    "irq_argument": {
+      "rom": "0x9165AF40",
+      "file_offset": "0x0163AF40"
+    },
+    "irq_descriptor": {
+      "rom": "0x916C7B44",
+      "file_offset": "0x016A7B44"
+    },
+    "irq_entry": {
+      "rom": "0x9164F844",
+      "file_offset": "0x0162F844"
+    },
+    "registration": {
+      "call": {
+        "rom": "0x9165AF44",
+        "file_offset": "0x0163AF44"
+      },
+      "target": {
+        "rom": "0x915C4420",
+        "file_offset": "0x015A4420"
+      },
+      "actual_rom": {
+        "rom": "0x915C4418",
+        "file_offset": "0x015A4418"
+      },
+      "runtime": "0x1003A0C0"
+    },
+    "create_semaphore": {
+      "call": {
+        "rom": "0x9165AF68",
+        "file_offset": "0x0163AF68"
+      },
+      "target": {
+        "rom": "0x915C3EF8",
+        "file_offset": "0x015A3EF8"
+      },
+      "actual_rom": {
+        "rom": "0x915C3EF0",
+        "file_offset": "0x015A3EF0"
+      },
+      "runtime": "0x10039B98"
+    },
+    "semaphore_descriptor": {
+      "rom": "0x916C7B54",
+      "file_offset": "0x016A7B54"
+    },
+    "signal": {
+      "call": {
+        "rom": "0x9164F8B0",
+        "file_offset": "0x0162F8B0"
+      },
+      "target": {
+        "rom": "0x915C3F38",
+        "file_offset": "0x015A3F38"
+      },
+      "actual_rom": {
+        "rom": "0x915C3F30",
+        "file_offset": "0x015A3F30"
+      },
+      "runtime": "0x10039BD8"
+    },
+    "wait": {
+      "call": {
+        "rom": "0x9164F78C",
+        "file_offset": "0x0162F78C"
+      },
+      "target": {
+        "rom": "0x915C3F60",
+        "file_offset": "0x015A3F60"
+      },
+      "actual_rom": {
+        "rom": "0x915C3F58",
+        "file_offset": "0x015A3F58"
+      },
+      "runtime": "0x10039C00"
+    }
+  },
+  "initialize": {
+    "init_steps": 13,
+    "gpu_aperture": "0xA1100000",
+    "ring_past_init": "0x00000000",
+    "config_register": "0xA200007C",
+    "config_final_value": 2,
+    "registration_steps": 2,
+    "irq": 159,
+    "handler_pointer": "0x100C54E4",
+    "handler_attribute": 1
+  },
+  "observed_submit_writes": {
+    "0xA110000C": "0x01000000",
+    "0xA1100010": "0x01000000",
+    "0xA1100050": "0x00000080",
+    "0xA1100054": 23
+  },
+  "matching_completion": {
+    "steps": 50,
+    "status": "0x01000000",
+    "mask": "0x00000000",
+    "acknowledgement": "0x01000000",
+    "stop": "0x9164F8B0",
+    "would_signal": true,
+    "signal_arguments": [
+      291,
+      1
+    ]
+  },
+  "hardware_wait": {
+    "steps": 15,
+    "backend_mode": 1,
+    "wait_arguments": [
+      291,
+      1,
+      "0xFFFFFFFF"
+    ],
+    "stop": "0x9164F78C"
+  },
+  "controls": {
+    "unmasked_status": {
+      "steps": 10,
+      "status": "0x00000002",
+      "mask": "0x01000000",
+      "acknowledgement": "0x00000000",
+      "stop": "0x9164F8C4",
+      "would_signal": false
+    },
+    "no_status": {
+      "steps": 10,
+      "status": "0x00000000",
+      "mask": "0x01000000",
+      "acknowledgement": "0x00000000",
+      "stop": "0x9164F8C4",
+      "would_signal": false
+    },
+    "mode2_wait": {
+      "steps": 11,
+      "backend_mode": 2,
+      "wait_bypassed": true
+    }
+  },
+  "caps": {
+    "instructions": 256,
+    "seconds": 0.25
+  },
+  "limits": "Stock numerical device addresses in isolated Unicorn; immutable injected status and CPU writes only. Doesn't execute OS IRQ registration, signal, or wait, identify the GPU model, or render any pixels."
+}

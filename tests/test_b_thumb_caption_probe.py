@@ -207,6 +207,29 @@ class StockProbeTests(unittest.TestCase):
         self.assertEqual(actual["negative_clean_targets"]["synthetic_registers"]["0x54"], 7)
         self.assertTrue(actual["negative_busy"]["stopped_in_poll"])
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_gpu_outline_packets(self):
+        from d3300_unicorn_info_gpu_contour import verify as verify_outline
+
+        expected = json.loads((ROOT / "reports/verified-info-gpu-contour.json").read_text())
+        actual = verify_outline(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["ordinary"]["words"][2::5], ["0x80000004"] * 4)
+        self.assertFalse(actual["controls"]["empty_path"]["words"])
+
+    @unittest.skipUnless(importlib.util.find_spec("unicorn"), "optional independently authorized Unicorn wheel")
+    def test_unicorn_stock_info_gpu_hardware_irq(self):
+        from d3300_unicorn_info_gpu_irq import verify as verify_irq
+
+        expected = json.loads((ROOT / "reports/verified-info-gpu-irq.json").read_text())
+        actual = verify_irq(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["initialize"]["irq"], 159)
+        self.assertEqual(actual["observed_submit_writes"]["0xA1100054"], 23)
+        self.assertEqual(actual["matching_completion"]["signal_arguments"],
+                         actual["hardware_wait"]["wait_arguments"][:2])
+        self.assertFalse(actual["controls"]["no_status"]["would_signal"])
+
     @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
                          "requires the upstream-fixed Unicorn native library")
     def test_unicorn_stock_hif_full_frame_raster(self):
