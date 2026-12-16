@@ -40,7 +40,8 @@ ROM_CODE = (
     (0x915CC70A, 0x915CC9CE),  # rest of scan loop and renderer dispatcher
     (0x915CCCA4, 0x915CD06C),  # fixed-point path transform
     (0x915CD466, 0x915CD4DE),  # optional clipping helper
-    (0x915CD8BC, 0x915CD910),  # signed fixed-point division helper
+    (0x915CD808, 0x915CD83C),  # normalization for curved-edge fixed-point arithmetic
+    (0x915CD8B4, 0x915CD92C),  # signed fixed-point division helpers
     (0x915CF100, 0x915CF2E4),  # scratch/edge pool initialization
     (0x915D0A6C, 0x915D0C8A),  # XOR subpixel coverage callbacks
     (0x915D0C90, 0x915D0EC0),  # other scan coverage callbacks
@@ -49,12 +50,14 @@ CODE = RUNTIME_CODE + tuple((rt(a), rt(b)) for a, b in ROM_CODE)
 
 
 class RasterFixture(Fixture):
-    def __init__(self, data: bytes, font: bytes):
+    def __init__(self, data: bytes, font: bytes, *, matrix=MATRIX, wall_seconds=WALL_SECONDS):
         super().__init__(data, font)
+        self.matrix, self.wall_seconds = matrix, wall_seconds
         for a, b in ROM_CODE:
             self.mem.map(rt(a), read(data, a, b-a), "x")
         for a, b in ((0x915CC702, 0x915CC70A), (0x915CC9D0, 0x915CC9F0),
-                     (0x915D0EC0, 0x915D0EC4), (0x915D0C8C, 0x915D0C90)):
+                     (0x915D0EC0, 0x915D0EC4), (0x915D0C8C, 0x915D0C90),
+                     (0x915CDB2C, 0x915CDB30)):
             self.mem.map(rt(a), read(data, a, b-a), "r")
         for literal in (0x915D0C8C, 0x915D0EC0):
             ptr = u32(data, literal)
@@ -80,7 +83,7 @@ class RasterFixture(Fixture):
         for n, value in enumerate((3, WIDTH, HEIGHT, WIDTH, FRAME)):
             self.put(CONTEXT+172+n*4, value)
         self.put(CONTEXT+192, 1)
-        for n, value in enumerate(MATRIX):
+        for n, value in enumerate(self.matrix):
             self.put(CONTEXT+32+4*n, value)
 
     def raster_call(self, entry: int, *args: int, limit: int = INSTR_CAP):
@@ -88,7 +91,8 @@ class RasterFixture(Fixture):
         regs[:len(args)] = args
         regs[4:12] = [0x32100000+n for n in range(8)]
         regs[13], regs[14] = SP, RETURN|1
-        cpu, arm, trace = run_cpu(self.mem, regs, rt(entry), RETURN, CODE, limit=limit)
+        cpu, arm, trace = run_cpu(self.mem, regs, rt(entry), RETURN, CODE, limit=limit,
+                                  wall_seconds=self.wall_seconds)
         assert_equal(cpu.reg_read(arm.UC_ARM_REG_SP), SP, "stock renderer balanced stack")
         for n in range(4, 12):
             assert_equal(cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{n}")), regs[n], f"callee saved r{n}")
@@ -100,7 +104,7 @@ class RasterFixture(Fixture):
     def pixels(self) -> tuple[int, ...]:
         return struct.unpack("<"+"I"*(WIDTH*HEIGHT), self.get(FRAME, WIDTH*HEIGHT*4))
 
-    def stock_path(self, char: str) -> tuple[list[tuple[int, int]], dict]:
+    def stock_path(self, char: str, *, expected_outline=None) -> tuple[list[tuple[int, int]], dict]:
         self.load_font()
         rc, lookup = self.call(0x915C7CF6, (FONT_DESC, ord(char), RESULT+8))
         assert_equal(rc, 0, "codepoint lookup")
@@ -109,7 +113,8 @@ class RasterFixture(Fixture):
         assert_equal(rc, 0, "stock outline-to-path")
         output = self.mem.read(FONT_DESC+24, 4, 0)
         n, contours, xy, _ = struct.unpack("<4I", self.get(output, 16))
-        expected = reference(self.get(FONT, FONT_SIZE), char)
+        expected = expected_outline or reference(self.get(FONT, FONT_SIZE), char)
+        assert_equal(h(offset), expected["glyph_offset"], "stock path uses the same outline resource")
         assert_equal(contours, len(expected["contour_ends"]), "stock path contour count")
         assert_equal(
             list(struct.iter_unpack("<ii", self.get(xy, n*8))),
@@ -118,11 +123,11 @@ class RasterFixture(Fixture):
         )
         _, transform = self.raster_call(0x915CCF32, FONT_DESC, 0, 0)
         points = list(struct.iter_unpack("<ii", self.get(xy, n*8)))
-        assert_equal(points, [project(x, y) for x, y in expected["points"]], "stock viewport transform")
+        assert_equal(points, [project(x, y, self.matrix) for x, y in expected["points"]], "stock viewport transform")
         return points, {"lookup": len(lookup), "outline_to_path": len(path), "transform": len(transform)}
 
-    def render(self, char: str, *, destination: int = FRAME):
-        _, steps = self.stock_path(char)
+    def render(self, char: str, *, destination: int = FRAME, expected_outline=None):
+        _, steps = self.stock_path(char, expected_outline=expected_outline)
         self.put(CONTEXT+188, destination)
         _, init = self.raster_call(0x915CF144, RENDER, WIDTH, COVERAGE)
         rc, trace = self.raster_call(SCAN, CONTEXT)
@@ -133,9 +138,9 @@ class RasterFixture(Fixture):
         return self.pixels(), {**steps, "initialize": len(init), "scan_and_blend": len(trace)}, counts
 
 
-def project(x: int, y: int) -> tuple[int, int]:
+def project(x: int, y: int, matrix=MATRIX) -> tuple[int, int]:
     """Reference geometry derived directly from fixed-point viewport parameters."""
-    a, _, dx, _, d, dy, _ = MATRIX
+    a, _, dx, _, d, dy, _ = matrix
     return ((32*x*a) >> 16)+dx, ((32*y*d) >> 16)+dy
 
 

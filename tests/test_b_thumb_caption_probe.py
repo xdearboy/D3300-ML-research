@@ -250,6 +250,17 @@ class StockProbeTests(unittest.TestCase):
         expected = json.loads((ROOT / "reports/verified-unicorn-hif-raster.json").read_text())
         self.assertEqual(frame_proof(self.stock, check_layout(self.stock)), expected)
 
+    @unittest.skipUnless(importlib.util.find_spec("unicorn") and os.environ.get("D3300_VERIFY_HIF_FULL"),
+                         "requires the upstream-fixed Unicorn native library")
+    def test_unicorn_stock_lens_caption_glyphs(self):
+        from d3300_unicorn_lens_caption_raster import verify as verify_caption
+
+        expected = json.loads((ROOT / "reports/verified-lens-caption-raster.json").read_text())
+        actual = verify_caption(self.stock)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual["bitmaps"]), 24)
+        self.assertEqual(sum(row["whitespace_occurrences"] for row in actual["messages"]), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

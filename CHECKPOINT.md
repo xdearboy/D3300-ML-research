@@ -220,3 +220,13 @@ The original flip and isolated actual rectangle packets both reach
 synthetic submit registers at the authentic slot address. This is still
 CPU-produced data prior to GPU consumption.
 [Actual command-pool addresses and submissions](reports/d3300-c102-info-gpu-command-pool.md).
+
+## Milestone 23: complete glyph coverage for the stock lens-warning words
+
+Original locale lookup returns both full captions with the same actual
+HIF pointer. Unmodified original font software now rasterizes all 24
+visible letters, including native quadratic outlines, into guarded host
+RAM. Independent coverage and exact stock bitmap hashes are recorded.
+This is per-glyph software output with a diagnostic transform, not
+the actual caption layout or the camera's first INFO frame.
+[Caption lookup, raster and numeric checks](reports/d3300-c102-lens-caption-raster.md).

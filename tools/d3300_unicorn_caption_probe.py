@@ -16,7 +16,7 @@ from d3300_thumb_caption_probe import (
 
 def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
             windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None,
-            thumb: bool = True, vfp: bool = False):
+            thumb: bool = True, vfp: bool = False, wall_seconds: float = WALL_SECONDS):
     """Strict ARM/Thumb Unicorn binding; interrupts fail closed without a caller model."""
     try:
         import unicorn as u
@@ -87,8 +87,10 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
     uc.hook_add(u.UC_HOOK_MEM_READ | u.UC_HOOK_MEM_WRITE, memory_hook)
     uc.hook_add(u.UC_HOOK_MEM_INVALID, invalid_hook)
     uc.hook_add(u.UC_HOOK_INTR, interrupt_hook)
+    if not 0 < wall_seconds <= 1:
+        raise ProbeFault("CPU time limit outside the allowed test range")
     try:
-        uc.emu_start(entry | int(thumb), stop_pc, timeout=int(WALL_SECONDS * 1_000_000), count=limit)
+        uc.emu_start(entry | int(thumb), stop_pc, timeout=int(wall_seconds * 1_000_000), count=limit)
     except u.UcError as exc:
         raise ProbeFault(fault[0] if fault else f"Unicorn error: {exc}") from exc
     if fault:
