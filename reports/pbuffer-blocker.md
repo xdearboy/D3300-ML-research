@@ -172,3 +172,37 @@ past that graphics poll, generate any additional completion, or prove pixels.
 ```sh
 python3 -B tools/probe_pbuffer_native.py "$D3300_B_FIRMWARE" --capture-caller
 ```
+
+### Independent callers support a shared engine-state check
+
+A static scan of the stock B ROM window `0x91610000–0x91660000` finds 42
+aligned candidate instruction sequences that select offset `0x20`, call
+the same access routine, and test `0x2A4`. 31 have an immediate nonzero
+back-edge to the same status read; nine have such a back-edge with intervening
+instructions, and two have another branch form. These are pattern counts,
+not a complete control-flow index or runtime execution count.
+
+- The routine at `0x9164381C` reaches its own `0x2A4` loop at
+  `0x91643838` on a straight-line entry that does no call or submit. Setup
+  and resource allocation calls are downstream, not prerequisites for this
+  copy of the poll. This rules out interpreting the query as an
+  acknowledgement reserved for the pbuffer packet.
+- The alternate submit routine entered at `0x91618F90` also invokes the
+  same wait wrapper, and its caller independently polls the same
+  `0x2A4` mask after the return. In the pbuffer path the mask gates
+  progress to the pending-resource release loop at `0x9163F5A0`.
+- Other stock callers extract separate two-bit fields at bits 24–25 and
+  26–27 from the same word. A masked-zero result is not proof that the
+  entire status word is zero.
+
+This is strong static evidence for a shared engine-state gate (a quiescence
+check in those callers), not names for bits 2/5/7/9, their device-side
+transitions, or the values the actual GPU returns after this batch.
+Independently observing the first `+0x20` value after the completion IRQ,
+and any subsequent values until its `0x2A4` bits clear, on an authorized
+device trace or validated hardware model would discriminate between
+immediate and delayed readiness. No such trace is available here.
+
+```sh
+python3 -B tools/d3300_info_gpu_status_callers.py "$D3300_B_FIRMWARE"
+```
