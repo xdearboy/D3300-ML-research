@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Guarded warm EGL pbuffer path for the stock Nikon D3300 warning image."""
+from __future__ import annotations
+
+import argparse
+import json
+import struct
+from pathlib import Path
+
+from d3300_info_boot_path import loc
+from d3300_info_table_evidence import SHA256, SIZE, h, read, u32
+from d3300_thumb_caption_probe import ProbeFault
+from d3300_unicorn_caption_probe import run_cpu
+from d3300_unicorn_hif_glyph import RETURN, SP, rom, rt
+from d3300_unicorn_info_gpu_binding import VG, reset_word
+from d3300_unicorn_info_gpu_command_pool import COMMAND_BASE
+from d3300_unicorn_info_gpu_submit import RING
+from probe_glyph_geometry import prepare
+
+DISPLAY, DISPLAYS, API_STATE, CFG_TABLE = 0x101424C8, 0x10142414, 0x101423FC, 0x100F0928
+ATTRS, CHOICE, OLD = 0x100E0504, 0x22500000, 0x22501000
+INIT, CHOOSE, CREATE, PBUFFER = 0x91649130, 0x916475BC, 0x91647844, 0x91648044
+VG_API = 0x30A1
+
+
+def need(ok, why):
+    if not ok:
+        raise ProbeFault(why)
+
+
+def ptr(run, address):
+    return run.f.mem.read(address, 4, 0)
+
+
+def call(run, entry, *args, end=RETURN):
+    return run.native(rt(entry), args, thumb=False, stop=RETURN if end == RETURN else rt(end))
+
+
+def egl_setup(data, run):
+    code = (
+        (0x9030DAC8, 0x9030DADA, False), (0x902A3FF0, 0x902A4046, False),
+        (0x91618E48, 0x91618E4C, True), (0x91618E50, 0x91618E54, True),
+        (0x91656AF8, 0x91656B18, True), (0x91656E50, 0x91656E9C, True),
+        (0x91656FD4, 0x91656FFC, True), (0x91657048, 0x91657090, True),
+        (0x91657098, 0x916570C0, True), (0x916490EC, 0x9164925C, True),
+        (0x916493AC, 0x916493F0, True), (0x916475BC, 0x916476F0, True),
+        (0x9163D25C, 0x9163DB94, True), (0x9163DB94, 0x9163DFA0, True),
+        (0x91647844, 0x91647938, True), (0x916487F0, 0x91648A98, True),
+        (0x9164865C, 0x916487F0, True), (0x9165A7D0, 0x9165A7D8, True),
+        (0x91623538, 0x91623560, True), (0x91623584, 0x916235A4, True),
+    )
+    for a, b, gui in code:
+        run.code(a, b, gui=gui)
+    for a, n in ((0x91618E4C, 4), (0x91618E54, 4), (0x91656B18, 4), (0x91656FD0, 4),
+                 (0x916493F0, 8), (0x9164906C, 128), (0x91623E2C, 4)):
+        run.literal(a, n)
+    def reset(address, n):
+        return b"".join(reset_word(data, x) for x in range(address, address+n, 4))
+    state = bytearray(reset(API_STATE, DISPLAY+4-API_STATE))
+    # Warm platform initialization flag only. The new EGL display registry
+    # and stock config list are still created by original instructions.
+    struct.pack_into("<I", state, DISPLAYS+4-API_STATE, 1)
+    run.f.mem.map(API_STATE, state, "rw")
+    need(ptr(run, DISPLAYS) == 0, "fresh EGL list before original initializer")
+    run.f.mem.map(CFG_TABLE, read(data, rom(CFG_TABLE), 30*132), "r")
+    run.f.mem.map(ATTRS, read(data, rom(ATTRS), 17*4), "r")
+    run.f.mem.map(CHOICE, bytes(16), "rw")
+    ok, init = call(run, INIT, DISPLAY, CHOICE+8, CHOICE+12)
+    need(ok == 1 and (ptr(run, CHOICE+8),ptr(run, CHOICE+12)) == (1,3), "stock EGL initialization")
+    display_record = ptr(run, ptr(run, DISPLAYS))
+    need((ptr(run, display_record+4), ptr(run, display_record+8), ptr(run, display_record+12)) ==
+         (DISPLAY, CFG_TABLE, 30), "original display has real fixed config table")
+    run.f.put(SP, CHOICE+4)
+    ok, choose = call(run, CHOOSE, DISPLAY, ATTRS, CHOICE, 1)
+    need(ok == 1 and ptr(run, CHOICE+4) == 1, "stock chooses exactly requested one config")
+    config = ptr(run, CHOICE)
+    need(CFG_TABLE <= config < CFG_TABLE+30*132 and (config-CFG_TABLE)%132 == 0, "chosen stock EGL config")
+    samples = [ptr(run, config+64), ptr(run, config+68)]
+    need((ptr(run, config), samples) == (23, [1,4]), "exact firmware warning EGL config")
+    ok, bound = call(run, 0x9164865C, VG_API)
+    need(ok == 1 and ptr(run, API_STATE) == VG_API, "original OpenVG API binding")
+    # This warm fixture already has the GPU ring from the stock successful
+    # allocator; its success branch returns exactly 1 at 0x9161F200.
+    run.f.put(VG, 1)
+    ctx, creator = call(run, CREATE, DISPLAY, config, 0, 0)
+    need(ctx != 0 and ptr(run, ctx+4) != 0, "real native EGL context allocation")
+    need(ptr(run, ctx+8) == config, "original EGL context references chosen config")
+    return {"display_record": h(display_record), "config": h(config), "id": ptr(run, config),
+            "stock_sample_buffer_and_samples": samples,
+            "config_steps": len(choose), "display_steps": len(init), "bind_steps": len(bound),
+            "context_steps": len(creator), "new_context": h(ctx), "vg_context": h(ptr(run,ctx+4))}
+
+
+def create_pbuffer(run, setup, glyph_image, old_vg):
+    for a, b in (
+        (0x91648044, 0x916482A0), (0x9164B09C, 0x9164B140),
+        (0x91648EE0, 0x91648EF4), (0x91648EF4, 0x91648F14),
+        (0x9165AAD8, 0x9165AB68), (0x91623808, 0x91623988),
+        (0x91642CFC, 0x91642D20), (0x9164A21C, 0x9164A500),
+        (0x9164A51C, 0x9164A764), (0x9165AA48, 0x9165AAC8),
+        (0x916236D8, 0x91623764), (0x9161E538, 0x9161E5B4), (0x9165A67C, 0x9165A708),
+        (0x9165D004, 0x9165D080), (0x9165A96C, 0x9165A97C), (0x916235A4, 0x916235E8),
+        (0x9161B72C, 0x9161B818), (0x9163F4D4, 0x9163F5C4),
+        (0x91641034, 0x916410C4), (0x9163F44C, 0x9163F46C),
+    ):
+        run.code(a, b)
+    for address, n in ((0x9164B1A4, 8), (0x9164A500, 28), (0x9161DD90, 16),
+                       (0x9165D100, 8), (0x916410C4, 12), (0x91640398, 28), (0x9161AA34, 4)):
+        run.literal(address, n)
+    table = u32(run.data, 0x9161DD90)
+    run.f.mem.map(table, read(run.data, rom(table), 16), "r")
+    # A warm caller wrapper points to the actual old VG context holding the
+    # already-allocated image. This is the sole synthetic EGL current object.
+    config = int(setup["config"], 16)
+    run.f.mem.map(OLD, struct.pack("<3I", 0, old_vg, config)+bytes(36), "rw")
+    run.f.put(API_STATE+16, OLD)
+    run.f.put(SP, 0)
+    image = int(glyph_image["image_handle"], 16)
+    args = (DISPLAY, 0x3096, image, config)
+    regs = [*args]+[0]*9+[SP, RETURN]
+    cpu, arm, trace = run_cpu(run.f.mem, regs, rt(PBUFFER), rt(0x9164F74C), tuple(run.windows),
+                              limit=70000, wall_seconds=1, thumb=False, vfp=True)
+    anchors = (0x916493AC, 0x916493DC, 0x9163DEE4, 0x9164B09C, 0x9164B0E8,
+               0x9164A21C, 0x9164A58C, 0x9165A6C4, 0x9165D004, 0x9161B72C,
+               0x9163F4D4, 0x9163F4F8)
+    visited = [trace.index(rt(pc)) for pc in anchors]
+    need(visited == sorted(visited), "orig validation, pbuffer assembly then aux allocation and flush")
+    need([cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}")) for i in (0,1)] == [32,2],
+         "driver polls original graphics status offset and bit")
+    old_at_stop, vg_at_stop = [struct.unpack("<I", cpu.mem_read(at, 4))[0] for at in (API_STATE+16, VG+8)]
+    need((old_at_stop, vg_at_stop) == (OLD, old_vg), "new pbuffer and VG context never became current")
+    before = len(glyph_image["queued_words"])
+    base, capacity, count, slot = struct.unpack("<4I", cpu.mem_read(RING, 16))
+    need((base, capacity, slot) == (COMMAND_BASE, 2048, 0) and before < count < 128,
+         "known original clear is followed by native flush command words")
+    words = struct.unpack(f"<{count}I", cpu.mem_read(base, count*4))
+    need([h(w) for w in words[:before]] == glyph_image["queued_words"], "unchanged stock clear prefix")
+    try:
+        call(run, PBUFFER, *args)
+    except ProbeFault as fault:
+        need(str(fault) == f"unmapped/protected memory at 0xA1100020 (4 bytes), PC={h(rt(0x9164F754))}",
+             f"unexpected pbuffer blocker: {fault}")
+    else:
+        raise ProbeFault("pbuffer accepted an unmodeled accelerator status")
+    added = words[before:]
+    need(added == (0x46041001, 0, 0x48318001, 1, 0x46041001, 0, 0x48022001, 1),
+         "exact native pending state and flush suffix")
+    controls = []
+    for name, cargs, expected in (
+        ("null_client_image", (DISPLAY, 0x3096, 0, config), 0x300C),
+        ("unregistered_config", (DISPLAY, 0x3096, image, config+4), 0x3005),
+    ):
+        run.f.put(SP, 0)
+        out, negative = call(run, PBUFFER, *cargs)
+        need((out, ptr(run, API_STATE+20), ptr(run, RING+8)) == (0, expected, before),
+             "original rejection happens without allocating/queuing any pbuffer state")
+        controls.append({"name": name, "egl_error": h(expected), "steps": len(negative), "added_words": 0})
+    return {"entry": loc(PBUFFER), "steps_to_poll": len(trace), "image": h(image),
+            "visited_anchors": [{"stock": loc(pc), "index": index} for pc, index in zip(anchors, visited)],
+            "first_hardware_instruction": loc(0x9164F754), "address": "0xA1100020",
+            "native_appended_words": [h(w) for w in added],
+            "combined_pending_words": count, "pbuffer_returned": False, "became_current": False,
+            "same_old_context_at_stop": h(old_at_stop), "controls": controls}
+
+
+def main():
+    arg = argparse.ArgumentParser(description=__doc__)
+    arg.add_argument("stock", type=Path)
+    ns = arg.parse_args()
+    with ns.stock.open("rb") as stream:
+        data = stream.read(SIZE+1)
+    run, glyph, font, font_obj, image = prepare(data)
+    vg_ctx = ptr(run, VG+8)
+    result = egl_setup(data, run)
+    blocked = create_pbuffer(run, result, image, vg_ctx)
+    print(json.dumps({"stock_b": {"size": SIZE, "sha256": SHA256},
+                      "native_egl": result, "native_pbuffer": blocked,
+                      "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, "
+                                "render batch, IRQ or pixels"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
