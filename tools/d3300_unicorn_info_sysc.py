@@ -226,7 +226,11 @@ def verify(data):
         rtti(data, table, name, slots)
     assert_equal(thumb_branch(data, 0x90326FE6), 0x90320026, "WMA post site")
     assert_equal((u32(data, 0x9145ED74), u32(data, 0x9145ED80)), (0x20030071, 0xA3), "notice key")
-    p = Bind(data)
+    return drive(Bind(data))
+
+
+def drive(p):
+    data = p.data
     p.start()
     p.init_switches()
     p.boot_rx()

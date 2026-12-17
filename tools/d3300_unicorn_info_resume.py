@@ -61,7 +61,7 @@ RO = L_CODEC + (
 )
 
 
-def setup(data, ram, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0):
+def setup(data, ram, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0, services=None):
     mem = Memory()
     for lo, hi in WIN:
         mem.map(lo, read(data, lo, hi-lo), "rx")
@@ -72,7 +72,10 @@ def setup(data, ram, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0):
         src = reset_copy(data, 0x903531F8, dest, size)
         mem.map(dest, read(data, src, size), "rw" if dest == 0x1013F248 else "r")
     mem.map(0x20001000, bytes(4096), "rw")
-    mem.map(0x103DBBE4, b"\xA5"*(0x103DCAD0-0x103DBBE4), "rw")
+    size = 0x103DCAD0-0x103DBBE4
+    if services is not None:
+        assert_equal(len(services), size, "initial service span")
+    mem.map(0x103DBBE4, b"\xA5"*size if services is None else services, "rw")
     mem.map(0x103FBA7C, b"\xA5"*(76+12+43*20), "rw")
     mem.map(0x104B15FC, bytes(132), "rw")
     mem.map(0x104B14CC, bytes(40), "rw")
@@ -119,8 +122,9 @@ def setup(data, ram, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0):
     if seed_release:
         put(mem, SYS+280, pack(SYS+108))
         put(mem, SYS+300, pack(0))
-    for addr, val in ((AP+1804, 0), (AP+1004, 0)):
-        put(mem, addr, pack(val))
+    if services is None:
+        for addr in (AP+1804, AP+1004):
+            put(mem, addr, pack(0))
     return mem
 
 
@@ -156,11 +160,13 @@ def seen(trace, *pcs):
 
 class Probe:
     windows = WIN
+    initial_services = None
 
     def __init__(self, data, ram, switch42, switch25, *, seed_release=True, system_port=SYSTEM_PORT, jf_port=0):
         self.data = data
         self.system_port = system_port
-        self.mem = setup(data, ram, seed_release=seed_release, system_port=system_port, jf_port=jf_port)
+        self.mem = setup(data, ram, seed_release=seed_release, system_port=system_port,
+                         jf_port=jf_port, services=self.initial_services)
         self.switches = {46: 0, 42: switch42, 0: 0, 9: 0, 25: switch25}
         self.wire = []
         self.trace = []

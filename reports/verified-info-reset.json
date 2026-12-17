@@ -1,0 +1,44 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "dma_completion": "modeled",
+  "program_sha256": "29440ab61e5d1a14604775466da340ccd2fcf630c489902d8741efeb4d2a8a82",
+  "setup_steps": 219,
+  "ack_steps": 19,
+  "wait_back_edge": "0x90020214",
+  "zero_requests": [
+    {
+      "start": "0x10145F60",
+      "end_exclusive": "0x104DC070",
+      "stores": 29379
+    },
+    {
+      "start": "0x1011D040",
+      "end_exclusive": "0x1011D408",
+      "stores": 8
+    }
+  ],
+  "services": [
+    "0x103DBBE4",
+    "0x103DCAD0"
+  ],
+  "word_addresses": [
+    "0x103DC3C4",
+    "0x103DC6E4"
+  ],
+  "dirty_retained": [
+    "0xA5A5A5A5",
+    "0xA5A5A5A5"
+  ],
+  "clear_retained": [
+    0,
+    0
+  ],
+  "controller_modes": [
+    9,
+    1
+  ],
+  "foreground_stop": "0x901FAE8E",
+  "steps": 76730,
+  "pc_sha256_le32": "04c3d7287d916c5f943f55a0b1438b9051e8ec013ccfc349b070cd1f2f4421e0"
+}
