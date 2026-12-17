@@ -12,6 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from d3300_info_table_evidence import RAM, SPAN, assert_equal, read, u32
 from d3300_thumb_caption_probe import Memory, exact_image
 from d3300_unicorn_caption_probe import run_cpu
+from d3300_unicorn_display_queue import SVC, rom
+from d3300_unicorn_info_group import publish_group
+from d3300_unicorn_info_property596 import FACTORY, MANAGER, OPERATOR, STORAGE, constructors
 from d3300_unicorn_info_descriptor import COPY, RESET, SP, origin, rt
 from d3300_unicorn_info_lcd_dispatch import make
 from d3300_unicorn_info_lens_writer import FIXTURE_ROW, GRAPHICS, STATUS, replay
@@ -30,7 +33,13 @@ def val(cpu, address):
     return struct.unpack("<I", cpu.mem_read(address, 4))[0]
 
 
-def decode(data, bits):
+def sample(bits, earlier=0):
+    # Synthetic decoder-neutral value; zero at +38 takes the error branch.
+    return bytes(20)+word(earlier)+word(bits)+bytes(10)+bytes([30])+bytes(13)
+
+
+def decode_snapshot(data, snapshot):
+    assert_equal(len(snapshot), 52, "source snapshot size")
     # Synthetic one-node ring; original decoder and its 316-byte copy.
     obj, node, source = 0x10492714, 0x20003000, 0x20004000
     windows = ((0x9019CD66, 0x9019DF80), (0x90274B08, 0x90274B6C))
@@ -41,13 +50,91 @@ def decode(data, bits):
     mem.map(0x20001000, bytes(4096), "rw")
     mem.map(obj+0x2B4, word(node), "rw")
     mem.map(node, struct.pack("<4I", node, node, 0, source), "r")
-    mem.map(source, bytes(24)+word(bits)+bytes(24), "r")
+    mem.map(source, bytes(snapshot), "r")
     mem.map(0x104B9044, bytes(316), "rw")
     regs = [0]*15
     regs[0], regs[13] = obj, SP
-    cpu, _, trace = run_cpu(mem, regs, 0x9019CD66, 0x9019DE50, windows, limit=1200)
+    cpu, arm, trace = run_cpu(mem, regs, 0x9019CD66, 0x9019DE50, windows, limit=1200)
     assert_equal(0x9019D9A6 in trace, True, "snapshot word +24")
-    return val(cpu, NORM)
+    return bytes(cpu.mem_read(0x104B9044, 316)), cpu.reg_read(arm.UC_ARM_REG_R6)
+
+
+def decode(data, bits):
+    normalized, status = decode_snapshot(data, sample(bits))
+    assert_equal(status, 0xF0000000, "decoder status")
+    return struct.unpack_from("<I", normalized, 4*47)[0]
+
+
+def scan(data, bank):
+    # Start at the call instruction's setup: caller's own service guards are out of scope.
+    direct = (
+        (0x901FA782, 0x901FA8C6), (0x901FA90E, 0x901FA914),
+        (0x9025864E, 0x902593D4), (0x90259428, 0x902599CC),  # predicate and getters
+        (0x90274A7E, 0x90274A82), (0x90165FF0, 0x90165FF4),
+        (0x901660D6, 0x90166118), (0x90166188, 0x901661C6), (0x9027476A, 0x902747C6),
+        (0x90225FD8, 0x90225FDC), (0x90225FE8, 0x90225FEC),
+        (0x9028FEAA, 0x9028FEB0), (0x901698F2, 0x90169900),
+        (0x901696A4, 0x901696B4), (0x901696C2, 0x9016976C), (0x9016A5B6, 0x9016A5EA),
+    )
+    relocated = ((0x10036D6C, 0x10036D78), (0x10039C94, 0x10039CB8), (0x10039CBC, 0x10039CD8))
+    mem = Memory()
+    for lo, hi in direct:
+        mem.map(lo, read(data, lo, hi-lo), "x")
+    for lo, hi in relocated:
+        mem.map(lo, read(data, rom(lo), hi-lo), "x")
+    for address in (0x10039CB8, 0x10039CD8):
+        mem.map(address, read(data, rom(address), 4), "r")
+    for address, n in ((0x90225FDC, 4), (0x90225FEC, 4), (0x9028FEC8, 4), (0x91536408, 4),
+                       (0x90169B20, 8), (0x9144B9E8, 4), (0x9146F6D0, 1706*20), (0x901FAAE8, 4),
+                       (0x901663A8, 8), (0x91516DB4, 4), (0x902593D4, 84), (0x901696B4, 14)):
+        mem.map(address, read(data, address, n), "r")
+    mem.map(0x10138B84, read(data, origin(0x10138B84, RESET), 14*8), "r")
+    pointer, obj, _, _ = constructors(data)
+    mem.map(OPERATOR, obj, "r")
+    mem.map(FACTORY, pointer, "r")
+    mem.map(RAM, read(data, origin(RAM, COPY), SPAN), "r")
+    mem.map(MANAGER, read(data, 0x90166D28, 4), "r")
+    mem.map(MANAGER+92, struct.pack("<II", 7, 1), "r")
+    mem.map(0x20001000, bytes(4096), "rw")
+    mem.map(INFO+36, word(0x20003000), "r")
+    mem.map(INFO+124, bytes(1), "r")
+    mem.map(INFO+252, word(NONE), "rw")
+    mem.map(0x20003000, bytes(200), "rw")
+    mem.map(0x103DCAD0, read(data, 0x9146BD7C, 10668), "r")
+    # Two synthetic warm-view properties outside the 79-element group.
+    assert_equal(len(bank), 4008, "populated property bank")
+    warm = bytearray(bank)
+    for key in (1358, 1363):
+        at = u32(data, 0x9146F6D0+20*key) - STORAGE
+        struct.pack_into("<I", warm, at, 1)
+    mem.map(STORAGE, warm, "r")
+
+    locks = []
+
+    def mutex(cpu, arm, number):
+        pc = cpu.reg_read(arm.UC_ARM_REG_PC)
+        fn = cpu.reg_read(arm.UC_ARM_REG_R1)
+        args = cpu.reg_read(arm.UC_ARM_REG_R0)
+        lock = len(locks) % 2 == 0
+        assert_equal((number, pc, fn), (2, SVC+4, 0x802F0200 if lock else 0x80300100), "mutex ABI")
+        payload = word(7) + (word(1000) if lock else b"")
+        mem.access(args, len(payload), "r", pc)
+        assert_equal(bytes(cpu.mem_read(args, len(payload))), payload, "synthetic handle and timeout")
+        locks.append(fn)
+        cpu.reg_write(arm.UC_ARM_REG_R0, 0)
+
+    regs = [0]*15
+    regs[4], regs[13] = INFO, SP
+    cpu, arm, trace = run_cpu(mem, regs, 0x901FA90E, 0x901FA914, direct+relocated,
+                              limit=8500, wall_seconds=1, interrupt=mutex)
+    index = cpu.reg_read(arm.UC_ARM_REG_R0)
+    assert_equal(cpu.reg_read(arm.UC_ARM_REG_SP), SP, "balanced selector stack")
+    assert_equal(0x901FA78A in trace, True, "selector initializes row zero")
+    assert_equal(trace.count(0x901FA7A0), index+1, "visited every index through match")
+    reads = trace.count(0x90166188)
+    assert_equal((len(locks), trace.count(0x9016A5B6)+trace.count(0x9016A5D0)),
+                 (2*reads, reads), "balanced mutex calls and typed read per getter")
+    return index, reads
 
 
 def publish(data, normalized):
@@ -171,7 +258,7 @@ class LensStatus(unittest.TestCase):
         self.assertEqual(struct.unpack("<3I", read(data, ENTRY, 12)), (KEY, 4, NORM))
         self.assertEqual(u32(data, origin(STATUS, RESET)), 0x78000050)
         self.assertEqual((u32(data, 0x900EFA98), u32(data, 0x9012F7A0)), (0x9012FA95,)*2)
-        for bits, expected in ((0, 0), (1, 1), (2, 2), (3, 0), (0xFFFF_FFFE, 2)):
+        for bits, expected in ((0, 0), (1, 1), (2, 2), (0x102, 2)):
             with self.subTest(bits=bits):
                 normalized = decode(data, bits)
                 stored = publish(data, normalized)
@@ -185,6 +272,22 @@ class LensStatus(unittest.TestCase):
                     result = replay(data, 15, status)
                     self.assertEqual((result["resource"], result["text"]), (150, "Объектив не присоединен"))
                     self.assertIsNone(replay(data, 15, status, enabled=False)["text"])
+
+    def test_error_copy_is_not_a_healthy_snapshot(self):
+        for snapshot, value in ((sample(3), 0), (sample(0xFFFF_FFFE), 2), (bytes(24)+word(2)+bytes(24), 2)):
+            normalized, status = decode_snapshot(self.data, snapshot)
+            self.assertEqual(status, 0xF0000009)
+            self.assertEqual(struct.unpack_from("<I", normalized, 4*47)[0], value)
+
+    def test_priority_from_first_candidate(self):
+        for earlier, row, reads in ((0, 34, 33), (1<<29, 5, 7), (1<<30, 6, 8),
+                                    (1<<27, 7, 9), (1<<31, 8, 10)):
+            with self.subTest(word20=earlier):
+                normalized, status = decode_snapshot(self.data, sample(2, earlier))
+                self.assertEqual(status, 0xF0000000)
+                bank = publish_group(self.data, normalized)
+                self.assertEqual(struct.unpack_from("<I", bank, BANK-STORAGE)[0], 2)
+                self.assertEqual(scan(self.data, bank), (row, reads))
 
     def test_other_active_rows(self):
         for index, expected, resource in ((38, 0x7800005D, 154), (33, 0x78000050, 0), (NONE, 0x78000050, 0)):

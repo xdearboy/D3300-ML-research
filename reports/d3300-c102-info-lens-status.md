@@ -1,14 +1,16 @@
 # D3300 C1.02 B: what populates the no-lens warning?
 
 **A conditional producer, not a sensor trace.** In the stock INFO path,
-when candidate **34** (zero-based) is reached, property **102** equal to
-**2** selects the no-lens status. GUI input **44** refreshes the cache
+the selector starts at index zero and returns **34** on the tested
+warm-state fixture. Property **102** equal to **2** is necessary for
+that candidate, but a higher-priority warning can win. GUI input **44** refreshes the cache
 and **45** uses it to select locale resource **150**. These numbers
 belong to different tables. Property **596** is a separate view gate.
 
 The [bounded regression](../tests/test_b_info_lens_status.py) starts with
-a synthetic 52-byte snapshot and carries each result into the next
-original-instruction slice. It never seeds the positive case with a
+a synthetic 52-byte snapshot. One test follows the isolated candidate
+through to the warning text. Another publishes the whole group and runs
+the priority selector from its first instruction to return. It never seeds the positive case with a
 warning code. Use decoded B with the exact digest checked by the existing
 probe, and the same optional Unicorn 2.1.4 environment:
 
@@ -22,7 +24,11 @@ python3 -B -m unittest -v tests.test_b_info_lens_status
    reads the word at snapshot +24 at `0x9019D9A6`. The two low bits
    0/1/2/3 become 0/1/2/0 at SP+192 (3 takes the error branch). The
    316-byte copy from SP+4 puts that word at `0x104B9100`. Descriptor
-   47 at `0x914ED558` is exactly (102, 4, that address).
+   47 at `0x914ED558` is exactly (102, 4, that address). The positive
+   fixture sets byte +38 to 30. A zero there takes `0x9019DBE0`,
+   leaving R6 equal to `0xF0000009` rather than `0xF0000000` at
+   `0x9019DE50`, even though the decoder still copies the fields.
+   The error controls inspect that copy without assuming publication.
 2. The group loop at `0x90169A48` feeds the descriptor to `0x9016976C`.
    Store `0x103E0428` is constructed at `0x900FA63C` and registered
    via `0x900406AA`. Its configuration at `0x9144B9E8` references the
@@ -37,6 +43,33 @@ python3 -B -m unittest -v tests.test_b_info_lens_status
    With an empty previous selection and the tested view state, the
    success path stores 34 at INFO+252 at `0x901FAA22`. Nonmatches
    continue the scan; they do not prove an empty screen.
+
+## Does the priority scan actually reach 34?
+
+Yes, for this synthetic case. The [group replay](../tools/d3300_unicorn_info_group.py)
+publishes **all 79** normalized fields to a fresh bank. The test sets
+two other CINFO values, **1358** and **1363**, to 1. Neither is in that
+group. These warm inputs keep the earlier branches at `0x9025953E` and
+`0x90259974` independent of an unmodeled service lookup (ID 56).
+They are not claimed to be power-on defaults.
+
+The caller at `0x901FA90E` enters `0x901FA782`, which initializes the
+index to zero. The test runs until the return to `0x901FA914`, with the
+original CINFO reads and a single modeled boundary: alternating mutex
+lock/unlock calls return success after checking the SVC, IDs and payloads.
+View byte +124 and the predicate object's flags start clear. In each case
+below **property 102 is 2**; only one earlier snapshot bit changes.
+
+| Little-endian word at +20 | Competing key | Returned row | CINFO reads |
+| --- | ---: | ---: | ---: |
+| 0 | none | 34 | 33 |
+| bit 29 | 99 | 5 | 7 |
+| bit 30 | 98 | 6 | 8 |
+| bit 27 | 103 | 7 | 9 |
+| bit 31 | 97 | 8 | 10 |
+
+This shows why a test that starts at 34 alone is insufficient. It does
+not identify those bits with physical faults.
 
 ## From the active row to the text
 
@@ -63,8 +96,9 @@ Row 33 and index −1 reset a stale warning to the default. **A missing
 graphics callback instead leaves the previous word untouched.**
 
 The host supplies a synthetic ring, initialized objects, inactive
-optional store history, successful lock boundary, service-copy layout,
-scan position, view property 596, locale and GUI storage. The group
-test starts at descriptor 47 and stops before notification. Neither
-prior rows nor scheduling, a physical lens event, A-to-B transport,
-cold boot or first visible LCD frame are demonstrated.
+optional store history, a successful lock boundary, service-copy layout,
+locale and GUI storage. Only the isolated candidate test starts at
+descriptor 47 and supplies the view gate. The full group replay stops
+before notification flush. Caller guards before `0x901FA90E`,
+scheduling, a physical lens event, A-to-B transport, cold boot and
+the first visible LCD frame remain outside this proof.
