@@ -41,6 +41,26 @@ pbuffer, attachment or GPU status is seeded.
    No `eglMakeCurrent` on the new object was attempted; there was no valid
    returned pbuffer to pass.
 
+## Ready-only trace of the same submission
+
+Run the optional `--capture-ready` case to continue the **same native
+pbuffer constructor**, which regenerates the same 67-word batch rather
+than staging test words in the generic submit helper. The emulated
+device supplies only `status+0x20 = 0` (not busy); the host also declares
+hardware backend mode and a synthetic semaphore ID. No completion status,
+interrupt or kernel return is supplied.
+
+After 1,121 original instructions the call stops at the instruction that
+would enter the kernel semaphore wait (ROM `0x9164F78C`). In order the
+original firmware checks status, writes the completion bit `0x01000000`
+to acknowledgement and mask offsets `+0x10` and `+0x0C`, then writes
+`+0x50 = 0x2DD00000` and `+0x54 = 66` (count minus one). The original
+wait requests one count of the configured A3DSEM with an indefinite
+timeout. The 67 exact words are still pending in slot zero, and the old
+EGL/VG context is still current. This proves CPU-side submission order
+for **clear plus flush**, not device consumption or glyph submission.
+It does not establish a first frame, real or emulated.
+
 ## Minimum next evidence
 
 - Independently establish what the **combined 67-word batch** does, including
@@ -68,6 +88,7 @@ export PYTHONPATH=/path/to/unpacked/unicorn-wheel:$PWD/tools
 export LIBUNICORN_PATH=/path/to/pinned/arm/unicorn/build
 python3 -B tools/probe_pbuffer_native.py "$D3300_B_FIRMWARE" \
   | diff -u reports/verified-pbuffer-blocker.json -
+python3 -B tools/probe_pbuffer_native.py --capture-ready "$D3300_B_FIRMWARE"
 ```
 
 All tracing is local/offline with explicit executable ranges and per-slice

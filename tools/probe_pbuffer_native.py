@@ -15,6 +15,7 @@ from d3300_unicorn_hif_glyph import RETURN, SP, rom, rt
 from d3300_unicorn_info_gpu_binding import VG, reset_word
 from d3300_unicorn_info_gpu_command_pool import COMMAND_BASE
 from d3300_unicorn_info_gpu_submit import RING
+from d3300_unicorn_info_gpu_irq import BIT, DEV, IRQ_MASK, MODE, SEMAPHORE
 from probe_glyph_geometry import prepare
 
 DISPLAY, DISPLAYS, API_STATE, CFG_TABLE = 0x101424C8, 0x10142414, 0x101423FC, 0x100F0928
@@ -91,7 +92,7 @@ def egl_setup(data, run):
             "context_steps": len(creator), "new_context": h(ctx), "vg_context": h(ptr(run,ctx+4))}
 
 
-def create_pbuffer(run, setup, glyph_image, old_vg):
+def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False):
     for a, b in (
         (0x91648044, 0x916482A0), (0x9164B09C, 0x9164B140),
         (0x91648EE0, 0x91648EF4), (0x91648EF4, 0x91648F14),
@@ -155,7 +156,7 @@ def create_pbuffer(run, setup, glyph_image, old_vg):
         need((out, ptr(run, API_STATE+20), ptr(run, RING+8)) == (0, expected, before),
              "original rejection happens without allocating/queuing any pbuffer state")
         controls.append({"name": name, "egl_error": h(expected), "steps": len(negative), "added_words": 0})
-    return {"entry": loc(PBUFFER), "steps_to_poll": len(trace), "image": h(image),
+    result = {"entry": loc(PBUFFER), "steps_to_poll": len(trace), "image": h(image),
             "visited_anchors": [{"stock": loc(pc), "index": index} for pc, index in zip(anchors, visited)],
             "first_hardware_instruction": loc(0x9164F754), "address": "0xA1100020",
             "native_appended_words": [h(w) for w in added],
@@ -163,16 +164,64 @@ def create_pbuffer(run, setup, glyph_image, old_vg):
             "same_old_context_at_stop": h(old_at_stop), "controls": controls}
 
 
+    if capture_ready:
+        result["ready_only_submission"] = capture_pbuffer_wait(run, regs, words, old_vg)
+    return result
+
+
+def capture_pbuffer_wait(run, regs, combined_words, old_vg):
+    """Continue the same native 67-word pbuffer path with ready only, never IRQ."""
+    aperture = ptr(run, DEV+4)
+    for a, b in (
+        (0x9164F6D0, 0x9164F6EC), (0x9164F768, 0x9164F790),
+        (0x9164F7A8, 0x9164F7D8), (0x916580D8, 0x916580F0),
+    ):
+        run.code(a, b)
+    for address in (0x9164F728, 0x9164F8D0, 0x9164F8F8, 0x916581C8):
+        run.literal(address)
+    run.f.mem.map(MODE+8, struct.pack("<I", 1), "r")
+    run.f.mem.map(IRQ_MASK, bytes(4), "rw")
+    dev, at = run.f.mem.access(DEV, 4, "r", 0)
+    # This fixture seeds only the kernel semaphore ID (not a signal or its
+    # completion). DEV's aperture was initialized by stock code.
+    struct.pack_into("<I", dev.data, at, SEMAPHORE)
+    run.f.mem.map(aperture+0x20, bytes(4), "r")
+    observed_offsets = (0x0C, 0x10, 0x50, 0x54)
+    sentinel = b"\xCC"*4
+    for off in observed_offsets:
+        run.f.mem.map(aperture+off, sentinel, "rw")
+    cpu, arm, trace = run_cpu(run.f.mem, regs, rt(PBUFFER), rt(0x9164F78C), tuple(run.windows),
+                              limit=4096, wall_seconds=1, thumb=False, vfp=True)
+    order = (0x9164F754, 0x9163F500, 0x9163F510, 0x9163F524, 0x9163F528)
+    indexes = [trace.index(rt(pc)) for pc in order]
+    need(indexes == sorted(set(indexes)), "ready poll, interrupt arm, address, count, then wait")
+    values = tuple(struct.unpack("<I", cpu.mem_read(aperture+off, 4))[0] for off in observed_offsets)
+    need(values == (BIT, BIT, COMMAND_BASE, len(combined_words)-1), "native synchronous submit register values")
+    need(tuple(cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}")) for i in range(3)) ==
+         (SEMAPHORE, 1, 0xFFFFFFFF), "native wait uses matching A3DSEM and indefinite timeout")
+    need(struct.unpack("<4I", cpu.mem_read(RING, 16)) ==
+         (COMMAND_BASE, 2048, len(combined_words), 0), "ring not retired before completion")
+    raw = struct.pack(f"<{len(combined_words)}I", *combined_words)
+    need(cpu.mem_read(COMMAND_BASE, len(raw)) == raw, "exact clear-plus-flush batch submitted")
+    need([struct.unpack("<I", cpu.mem_read(at, 4))[0] for at in (API_STATE+16, VG+8)] ==
+         [OLD, old_vg], "no pbuffer completion or context activation before wait")
+    return {"steps_to_kernel_wait": len(trace), "write_order_anchors": [loc(pc) for pc in order],
+            "registers": {h(aperture+off): h(value) for off, value in zip(observed_offsets, values)},
+            "pending_words_at_wait": len(combined_words), "wait": loc(0x9164F78C),
+            "irq_injected": False, "pbuffer_returned": False, "pixels_proven": False}
+
+
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("stock", type=Path)
+    arg.add_argument("--capture-ready", action="store_true")
     ns = arg.parse_args()
     with ns.stock.open("rb") as stream:
         data = stream.read(SIZE+1)
     run, glyph, font, font_obj, image = prepare(data)
     vg_ctx = ptr(run, VG+8)
     result = egl_setup(data, run)
-    blocked = create_pbuffer(run, result, image, vg_ctx)
+    blocked = create_pbuffer(run, result, image, vg_ctx, capture_ready=ns.capture_ready)
     print(json.dumps({"stock_b": {"size": SIZE, "sha256": SHA256},
                       "native_egl": result, "native_pbuffer": blocked,
                       "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, "
