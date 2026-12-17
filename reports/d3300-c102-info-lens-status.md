@@ -1,0 +1,70 @@
+# D3300 C1.02 B: what populates the no-lens warning?
+
+**A conditional producer, not a sensor trace.** In the stock INFO path,
+when candidate **34** (zero-based) is reached, property **102** equal to
+**2** selects the no-lens status. GUI input **44** refreshes the cache
+and **45** uses it to select locale resource **150**. These numbers
+belong to different tables. Property **596** is a separate view gate.
+
+The [bounded regression](../tests/test_b_info_lens_status.py) starts with
+a synthetic 52-byte snapshot and carries each result into the next
+original-instruction slice. It never seeds the positive case with a
+warning code. Use decoded B with the exact digest checked by the existing
+probe, and the same optional Unicorn 2.1.4 environment:
+
+```sh
+python3 -B -m unittest -v tests.test_b_info_lens_status
+```
+
+## From the snapshot to the active row
+
+1. The [display worker](D3300_C102_info_disp_data.md) at `0x9019CD66`
+   reads the word at snapshot +24 at `0x9019D9A6`. The two low bits
+   0/1/2/3 become 0/1/2/0 at SP+192 (3 takes the error branch). The
+   316-byte copy from SP+4 puts that word at `0x104B9100`. Descriptor
+   47 at `0x914ED558` is exactly (102, 4, that address).
+2. The group loop at `0x90169A48` feeds the descriptor to `0x9016976C`.
+   Store `0x103E0428` is constructed at `0x900FA63C` and registered
+   via `0x900406AA`. Its configuration at `0x9144B9E8` references the
+   20-byte records at `0x9146F6D0`. Record 102 (`0x9146FEC8`) selects
+   bank word `0x103DF5A8`, type 12, count 1. In the **reset copy**,
+   the type-12 slots in `0x10138B14` and `0x10138B84` resolve to
+   Thumb writer `0x9016A3AC` and reader `0x9016A5D0`. The test executes
+   both, not an assumed alias between the snapshot and the property bank.
+3. Starting at candidate 34 in `0x901FA7A0`, dispatch at `0x902593D0`
+   reaches `0x902595C2`. The getter at `0x90259252` requests ID 102,
+   size 4 through CINFOManager slot 0. Only 2 passes `0x902598C0`.
+   With an empty previous selection and the tested view state, the
+   success path stores 34 at INFO+252 at `0x901FAA22`. Nonmatches
+   continue the scan; they do not prove an empty screen.
+
+## From the active row to the text
+
+The following binding is static; the test **supplies** the resulting
+warm objects. `CSTBLInfoView` installs the secondary vtable
+`0x915192C4` at +32 at `0x901F9D18`. Ordinary base setup
+`0x901FB006` (also child `0x901FA628`) passes this interface to
+configuration +28, then packet +48 and context +48. The base callback
+block receives `0x9012FA95` at +20 at `0x900EF942`; the constructor
+copies it to graphics +128 and stores the context at +252
+(`0x9012B110..0x9012B126`). The special context key
+`0x78000396` from `0x90129500` is not the queried key.
+
+After the property gate, input 44 calls `0x9022577C` with key
+`0x7800004F` and destination `0x101246E4`. Graphics +148 calls
+`0x9012FA94`; the context delegates to the +32 interface. The thunk
+`0x901FCF42` restores INFO. `0x901FCA66` writes default `0x78000050`
+and, for a non-sentinel index and type byte 2 at row +8, `0x901FCD04`
+writes the word at row +12. The [service-copy table](verified-info-table-backing.json)
+is `0x1010778C + 40 * index`. Row 34's word is backed by
+`0x91692048`: `0x7800005C`. The [input 45 writer](d3300-c102-info-lens-writer.md)
+returns Russian “Объектив не присоединен”. Row 38 yields 154.
+Row 33 and index −1 reset a stale warning to the default. **A missing
+graphics callback instead leaves the previous word untouched.**
+
+The host supplies a synthetic ring, initialized objects, inactive
+optional store history, successful lock boundary, service-copy layout,
+scan position, view property 596, locale and GUI storage. The group
+test starts at descriptor 47 and stops before notification. Neither
+prior rows nor scheduling, a physical lens event, A-to-B transport,
+cold boot or first visible LCD frame are demonstrated.

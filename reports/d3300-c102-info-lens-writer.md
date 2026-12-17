@@ -46,3 +46,7 @@ The camera property cache, lens status field, allocator result and
 language selector are explicitly supplied host inputs. This does not
 prove which stock producer completes them first, the screen position,
 actual GPU/LCD rendering or first physical boot frame.
+
+The [status follow-up](d3300-c102-info-lens-status.md) now connects
+a synthetic display snapshot to this cache through stock property 102
+and INFO candidate 34. Property 596 and boot timing remain separate.
