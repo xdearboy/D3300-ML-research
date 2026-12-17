@@ -1,0 +1,123 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "task": "OPNOMAIN",
+  "priority_argument": 38,
+  "host_expirations_per_case": 1,
+  "input_size": 18,
+  "power_updates": [
+    53,
+    57
+  ],
+  "repeat_zero_only": "0x20062C1A",
+  "cases": [
+    {
+      "switch_bits": [],
+      "delivered": false,
+      "opno42": "0xFFFFFFFF",
+      "opno25": "0xFFFFFFFF",
+      "pending": 3,
+      "switch_ids": [
+        42,
+        58
+      ],
+      "field": 2,
+      "44": 1,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 46781,
+      "pc_sha256_le32": "aa00d449b10378e1f52004769bb8c07dbbffab8e51c122beb54d74fd35a024b1"
+    },
+    {
+      "switch_bits": [],
+      "delivered": true,
+      "opno42": "0x00000000",
+      "opno25": "0xFFFFFFFF",
+      "pending": 0,
+      "switch_ids": [
+        42,
+        58
+      ],
+      "field": 2,
+      "44": 1,
+      "controller_modes": [
+        9
+      ],
+      "foreground_stop": null,
+      "steps": 39576,
+      "pc_sha256_le32": "d48e62cfb781121d3450f30e38bd1315af2eb565f43b079f12ce0b94ffc1d1c7"
+    },
+    {
+      "switch_bits": [
+        9
+      ],
+      "delivered": true,
+      "opno42": "0x00000001",
+      "opno25": "0xFFFFFFFF",
+      "pending": 0,
+      "switch_ids": [
+        42,
+        58
+      ],
+      "field": 2,
+      "44": 1,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 47466,
+      "pc_sha256_le32": "f8dc097bcea4c1163ebd8f4b9cd0488f1c6e91067c8f9c85c26218e02f2aeb70"
+    },
+    {
+      "switch_bits": [
+        9
+      ],
+      "delivered": true,
+      "opno42": "0x00000001",
+      "opno25": "0xFFFFFFFF",
+      "pending": 0,
+      "switch_ids": [
+        42,
+        58
+      ],
+      "field": 0,
+      "44": 0,
+      "controller_modes": [
+        9,
+        3
+      ],
+      "foreground_stop": "0x901FB44C",
+      "steps": 47647,
+      "pc_sha256_le32": "3fece9a70c6f00c3fe181f1f01e85e9f0d39e9d401f9c1dcaf86e165c130ac73"
+    },
+    {
+      "switch_bits": [
+        9,
+        22
+      ],
+      "delivered": true,
+      "opno42": "0x00000001",
+      "opno25": "0x00000001",
+      "pending": 0,
+      "switch_ids": [
+        25,
+        42,
+        58
+      ],
+      "field": 0,
+      "44": 0,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 48326,
+      "pc_sha256_le32": "5e2ef42fda8d882cbb462d12cc78b9b14bf662cb16a90e65aaa5bf9dfecde132"
+    }
+  ]
+}

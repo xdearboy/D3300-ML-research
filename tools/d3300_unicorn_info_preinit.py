@@ -66,6 +66,8 @@ RELEASE = (POST + LOCK + GET + LOCK*3 + ((0x90166408, 0x9032C598, OK),)
 
 class Preinit(Probe):
     windows = WIN+EXTRA
+    expected_writes = (1323, 1307, 1494, 1569, 1479)
+    power_opno = ((0x90151EB6, 0x9019ECF4, OK), (0x90151EB6, 0x9019ED22, OK))
 
     def __init__(self, data, ram, *, card=1, parser_state=0):
         super().__init__(data, ram, 1, 0, seed_release=False, system_port=SYS_PORT, jf_port=JF_PORT)
@@ -159,9 +161,7 @@ class Preinit(Probe):
         put(self.mem, C, bytes(16))
         for entry, obj, tag, size, handler, calls in (
             (0x9019F102, RISC, 24, 4, 0x9019F118, ()),
-            (0x9019EC1C, POWER, 3, 15, 0x9019EC32, ((0x9016620E, 0x9019ECC0, OK),
-                                                   (0x90151EB6, 0x9019ECF4, OK),
-                                                   (0x90151EB6, 0x9019ED22, OK))),
+            (0x9019EC1C, POWER, 3, 15, 0x9019EC32, ((0x9016620E, 0x9019ECC0, OK),)+self.power_opno),
         ):
             cpu, _ = self.walk(entry, (obj, C))
             assert_equal(bytes(cpu.mem_read(obj+4, 2)), bytes([tag, size]), "record type and width")
@@ -201,7 +201,7 @@ class Preinit(Probe):
         seen(path, 0x9032C116, 0x9032C120)
         self.system(system[4], LOCK)
         self.check("111101" if self.card else "110001")
-        assert_equal(self.writes, [1323, 1307, 1494, 1569, 1479], "suppressed zero assignments")
+        assert_equal(tuple(self.writes), self.expected_writes, "suppressed zero assignments")
         assert_equal(self.messages(JF_PORT), [], "no premature SYSC completion")
         if not self.card:
             assert_equal(self.messages(KR_PORT), [], "no callback or request")

@@ -307,7 +307,9 @@ def rollout(p, summary, packet, order, release_message, release_stops=RELEASE):
         trigger = p.supplied(204) if order in ("early", "preinit") else packet
         if switch42 == 0:
             cpu, path = p.system(trigger, SELECT)
-            seen(path, 0x903327B4, 0x9032948E, 0x90328344, 0x90328416)
+            # Early records latch in Initial; the later timer does not decode the record again.
+            seen(p.trace if order in ("preinit", "early") else path, 0x903327B4)
+            seen(path, 0x9032948E, 0x90328344, 0x90328416)
             assert_equal((peek(cpu, AP+944), peek(cpu, AP+632)), (1, AP+364), "OPNO/42")
         else:
             mode = 1 if (summary["44"] or switch25) else 3
