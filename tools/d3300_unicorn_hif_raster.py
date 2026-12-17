@@ -50,7 +50,8 @@ CODE = RUNTIME_CODE + tuple((rt(a), rt(b)) for a, b in ROM_CODE)
 
 
 class RasterFixture(Fixture):
-    def __init__(self, data: bytes, font: bytes, *, matrix=MATRIX, wall_seconds=WALL_SECONDS):
+    def __init__(self, data: bytes, font: bytes, *, matrix=MATRIX, wall_seconds=WALL_SECONDS,
+                 viewport=(WIDTH, HEIGHT), initial_frame=None):
         super().__init__(data, font)
         self.matrix, self.wall_seconds = matrix, wall_seconds
         for a, b in ROM_CODE:
@@ -71,16 +72,27 @@ class RasterFixture(Fixture):
         # the software path/coverage fields. No new MMIO ranges are declared.
         next(r for r in self.mem.regions if r.base == CONTEXT).data.extend(bytes(64))
         self.mem.map(ARENA, bytes(4096), "rw")
-        self.mem.map(COVERAGE, bytes((WIDTH+2)*8), "rw")
-        self.mem.map(SURFACE, struct.pack("<5I", 3, WIDTH, HEIGHT, WIDTH, FRAME), "r")
-        self.mem.map(FRAME, bytes(WIDTH*HEIGHT*4), "rw")
+        # Only the original glyph tile and the measured warning surface fit
+        # these checked fixtures. The latter is a host software reference only.
+        if viewport not in ((WIDTH, HEIGHT), (480, 40)):
+            raise ProbeFault("unsupported software viewport")
+        self.width, self.height = viewport
+        size = self.width*self.height*4
+        if initial_frame is None:
+            initial_frame = bytes(size)
+        if len(initial_frame) != size:
+            raise ProbeFault("wrong software framebuffer size")
+        descriptor = (3, self.width, self.height, self.width, FRAME)
+        self.mem.map(COVERAGE, bytes((self.width+2)*8), "rw")
+        self.mem.map(SURFACE, struct.pack("<5I", *descriptor), "r")
+        self.mem.map(FRAME, initial_frame, "rw")
         self.put(CONTEXT+8192+500, 4096)
         self.put(CONTEXT+8192+504, ARENA)
         self.put(CONTEXT+8800, WORK)
         self.put(CONTEXT+144, FONT_DESC)
         self.put(CONTEXT+8192+600, FONT_TYPE3)
         self.put(CONTEXT+116, 0xFFFFFFFF)
-        for n, value in enumerate((3, WIDTH, HEIGHT, WIDTH, FRAME)):
+        for n, value in enumerate(descriptor):
             self.put(CONTEXT+172+n*4, value)
         self.put(CONTEXT+192, 1)
         for n, value in enumerate(self.matrix):
@@ -102,7 +114,8 @@ class RasterFixture(Fixture):
         return cpu.reg_read(arm.UC_ARM_REG_R0), trace
 
     def pixels(self) -> tuple[int, ...]:
-        return struct.unpack("<"+"I"*(WIDTH*HEIGHT), self.get(FRAME, WIDTH*HEIGHT*4))
+        count = self.width*self.height
+        return struct.unpack(f"<{count}I", self.get(FRAME, count*4))
 
     def stock_path(self, char: str, *, expected_outline=None) -> tuple[list[tuple[int, int]], dict]:
         self.load_font()
@@ -129,7 +142,7 @@ class RasterFixture(Fixture):
     def render(self, char: str, *, destination: int = FRAME, expected_outline=None):
         _, steps = self.stock_path(char, expected_outline=expected_outline)
         self.put(CONTEXT+188, destination)
-        _, init = self.raster_call(0x915CF144, RENDER, WIDTH, COVERAGE)
+        _, init = self.raster_call(0x915CF144, RENDER, self.width, COVERAGE)
         rc, trace = self.raster_call(SCAN, CONTEXT)
         assert_equal(rc, 0, "stock raster routine")
         counts = {h(pc): trace.count(rt(pc)) for pc in (0x915CC7DA, 0x915CC6D6, BLEND)}
