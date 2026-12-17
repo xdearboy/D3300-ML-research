@@ -135,6 +135,7 @@ class Switch(Timed):
         return self.mem.read(obj+4, 4, 0, "r")
 
     def send(self, raw):
+        before = len(self.events)
         self.input = pack(raw)+bytes(14)
         put(self.mem, C, self.input)
         self.walk(0x9019A96C, (SW, C))
@@ -145,7 +146,7 @@ class Switch(Timed):
         cpu, path = self.walk(0x9019A9B2, (SW, C+32), stops)
         seen(path, 0x9019B1D8, 0x9019B200, 0x9019A98A, 0x90151EB6, 0x90151E32)
         assert_equal((peek(cpu, LATCH+4), peek(cpu, C+32)), (1, SW+384), "record accepted")
-        assert_equal(self.events[2:], expected, "switch queue order")
+        assert_equal(self.events[before:], expected, "switch queue order")
         assert_equal((self.state(42), self.state(25)), (0xFFFFFFFF, 0xFFFFFFFF), "not yet delivered")
         if change:
             seen(path, 0x9019AC12, 0x9019AC2C, 0x9019B1D8)

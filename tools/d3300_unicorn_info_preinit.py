@@ -206,6 +206,9 @@ class Preinit(Probe):
         if not self.card:
             assert_equal(self.messages(KR_PORT), [], "no callback or request")
             return
+        self.finish_preinit()
+
+    def finish_preinit(self):
         request, = self.messages(KR_PORT)
         assert_equal(request, pack(0x61A67, 0, 0, 0x6000001A, SYS_PORT)+bytes(12), "callback address")
         put(self.mem, C, request)

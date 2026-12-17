@@ -1,0 +1,97 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "storage_io": false,
+  "waiting_flags": [
+    "000000",
+    "100000",
+    "100001",
+    "110001"
+  ],
+  "waiting_ui_messages": 0,
+  "cases": [
+    {
+      "callback": null,
+      "id56": 0,
+      "flags": [
+        "000000",
+        "101100",
+        "101101",
+        "111101",
+        "111111"
+      ],
+      "worker": null,
+      "jfbs_key": 84,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 50448,
+      "pc_sha256_le32": "42a352f95ffa09e7e48e1bd225dc651637a27eb22db57ff1398d27f57d7db5e3"
+    },
+    {
+      "callback": 1,
+      "id56": 1,
+      "flags": [
+        "000000",
+        "100000",
+        "100001",
+        "110001",
+        "111101",
+        "111111"
+      ],
+      "worker": {
+        "operation": "0xF0000000",
+        "reply": "0x10061601",
+        "reply_status": "0xF0000000",
+        "system_key": 113,
+        "handler": "0x9032030C",
+        "priority_arguments": [
+          59,
+          53
+        ]
+      },
+      "jfbs_key": 84,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 52242,
+      "pc_sha256_le32": "7bf0869752804cde6b802848fccbc98d2788c3e4b10502ff1832706dc719be6c"
+    },
+    {
+      "callback": 1,
+      "id56": 1,
+      "flags": [
+        "000000",
+        "100000",
+        "100001",
+        "110001",
+        "111101",
+        "111111"
+      ],
+      "worker": {
+        "operation": "0xF0000005",
+        "reply": "0x10061601",
+        "reply_status": "0xF0000009",
+        "system_key": 115,
+        "handler": "0x90320340",
+        "priority_arguments": [
+          59,
+          53
+        ]
+      },
+      "jfbs_key": 84,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 52262,
+      "pc_sha256_le32": "1ab79e9677b2245c5a87a6a07c2538ab872bb2296e2f1ee97418928aa13292ec"
+    }
+  ]
+}
