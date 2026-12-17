@@ -125,3 +125,29 @@ python3 -B tools/probe_pbuffer_native.py --capture-irq "$D3300_B_FIRMWARE"
 All tracing is local/offline with explicit executable ranges and per-slice
 wall/instruction caps. This handoff contains source and normalized outputs
 only; no distributed firmware, camera access, hardware fills, or target interrupts.
+
+### CPU-side retirement after one modeled wait return
+
+`--capture-resume` continues the exact suspended CPU after the joined handler
+test. Only the matching modeled completion can take this path; the zero and
+unrelated status controls run the original handler, do not signal, and leave
+the submit suspended. For the matching case the fixture transfers the handler's
+mask/ack writes and models a successful kernel return at the original call
+boundary. All subsequent instructions are stock, on the saved CPU, under the
+same execution and memory guards.
+
+The CPU executes 48 instructions from the wait continuation through the
+submit epilogue boundary. It clears the submit flag and mask, retires all 67
+words, advances from slot 0 to slot 1 using the existing fixture slot table,
+and leaves the old command words and current EGL/VG contexts unchanged. The
+probe stops before the submit's final return instruction.
+
+This demonstrates CPU-side bookkeeping conditional on a successful wait. It
+does not execute the kernel scheduler, prove independent GPU completion or
+consumption, return a pbuffer, bind the new context, or produce LCD pixels.
+The next boundary is the caller after the submit epilogue, not the physical
+screen.
+
+```sh
+python3 -B tools/probe_pbuffer_native.py "$D3300_B_FIRMWARE" --capture-resume
+```

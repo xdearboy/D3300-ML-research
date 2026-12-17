@@ -14,7 +14,7 @@ from d3300_unicorn_caption_probe import run_cpu
 from d3300_unicorn_hif_glyph import RETURN, SP, rom, rt
 from d3300_unicorn_info_gpu_binding import VG, reset_word, setup as irq_memory
 from d3300_unicorn_info_gpu_command_pool import COMMAND_BASE
-from d3300_unicorn_info_gpu_submit import RING
+from d3300_unicorn_info_gpu_submit import RING, SLOT_TABLE
 from d3300_unicorn_info_gpu_irq import BIT, DEV, IRQ_MASK, MODE, SEMAPHORE
 from d3300_unicorn_info_gpu_source import registers
 from probe_glyph_geometry import prepare
@@ -93,7 +93,7 @@ def egl_setup(data, run):
             "context_steps": len(creator), "new_context": h(ctx), "vg_context": h(ptr(run,ctx+4))}
 
 
-def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capture_irq=False):
+def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capture_irq=False, capture_resume=False):
     for a, b in (
         (0x91648044, 0x916482A0), (0x9164B09C, 0x9164B140),
         (0x91648EE0, 0x91648EF4), (0x91648EF4, 0x91648F14),
@@ -165,13 +165,15 @@ def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capt
             "same_old_context_at_stop": h(old_at_stop), "controls": controls}
 
 
-    if capture_ready or capture_irq:
-        result["ready_only_submission"] = capture_pbuffer_wait(run, regs, words, old_vg, capture_irq=capture_irq)
+    if capture_ready or capture_irq or capture_resume:
+        result["ready_only_submission"] = capture_pbuffer_wait(
+            run, regs, words, old_vg, capture_irq=capture_irq or capture_resume, capture_resume=capture_resume,
+        )
     return result
 
 
-def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False):
-    """Continue the same native 67-word pbuffer path with ready only, never IRQ."""
+def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False, capture_resume=False):
+    """Capture the native 67-word submit before entering the kernel wait."""
     aperture = ptr(run, DEV+4)
     for a, b in (
         (0x9164F6D0, 0x9164F6EC), (0x9164F768, 0x9164F790),
@@ -191,6 +193,11 @@ def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False
     sentinel = b"\xCC"*4
     for off in observed_offsets:
         run.f.mem.map(aperture+off, sentinel, "rw")
+    if capture_resume:
+        for lo, hi in ((0x9164F790, 0x9164F798), (0x9164F7D8, 0x9164F80C), (0x91657BA8, 0x91657BB4)):
+            run.code(lo, hi)
+        run.literal(0x91657BB8)
+        run.f.mem.map(IRQ_MASK-4, b"\xCC"*4, "rw")
     cpu, arm, trace = run_cpu(run.f.mem, regs, rt(PBUFFER), rt(0x9164F78C), tuple(run.windows),
                               limit=4096, wall_seconds=1, thumb=False, vfp=True)
     order = (0x9164F754, 0x9163F500, 0x9163F510, 0x9163F524, 0x9163F528)
@@ -213,11 +220,11 @@ def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False
     if capture_irq:
         # Capture *from the live waiting CPU*, never reconstructing the device
         # fields, software mask, or old ack from expectations.
-        result["completion_replays"] = irq_at_same_wait(run, cpu, arm, aperture, raw)
+        result["completion_replays"] = irq_at_same_wait(run, cpu, arm, aperture, raw, capture_resume=capture_resume)
     return result
 
 
-def irq_at_same_wait(run, waiting, arm, aperture, raw):
+def irq_at_same_wait(run, waiting, arm, aperture, raw, *, capture_resume=False):
     """Fork three guarded handler-body slices from one unchanged submit snapshot."""
     wait_sem = waiting.reg_read(arm.UC_ARM_REG_R0)
     ranges = ((DEV, 8), (IRQ_MASK, 4), (aperture+0x0C, 8), (aperture+0x50, 8),
@@ -233,6 +240,7 @@ def irq_at_same_wait(run, waiting, arm, aperture, raw):
     need(saved[COMMAND_BASE] == raw, "snapshot contains submitted packet")
     windows = ((0x9164F850, 0x9164F8B0), (0x9164F6D0, 0x9164F6EC), (0x9164F718, 0x9164F728))
     cases = []
+    resumed = None
     for status in (0, 2, BIT):
         mem, code = irq_memory(run.data, windows, (0x9164F8D0, 0x9164F8F8, 0x9164F728))
         for address, payload in saved.items():
@@ -255,9 +263,61 @@ def irq_at_same_wait(run, waiting, arm, aperture, raw):
         cases.append({"injected_status": h(status), "handler_steps": len(trace), "stop_before": loc(stop),
                       "mask_ack_writes": [[h(off), h(value)] for off, _, value in observed],
                       "signal_call_args": args})
+        if capture_resume and signal:
+            resumed = resume_after_modeled_wait(waiting, arm, handler, aperture, raw)
+    if resumed is not None:
+        return {"cases": cases, "handler_body_entry": loc(windows[0][0]),
+                "snapshot_pending_words": len(raw)//4, "kernel_calls_executed": 0,
+                "modeled_wait_return": resumed, "device_consumption_verified": False}
     return {"cases": cases, "handler_body_entry": loc(windows[0][0]),
             "snapshot_pending_words": len(raw)//4, "kernel_calls_executed": 0,
             "waiting_task_resumed": False, "device_consumption_verified": False}
+
+
+def resume_after_modeled_wait(waiting, arm, handler, aperture, raw):
+    """Continue the waiting CPU, with one explicitly modeled kernel result."""
+    import unicorn as u
+
+    stop = rt(0x9163F56C)
+    original_wait = rt(0x9164F78C)
+    resume_at = original_wait + 4
+    need(waiting.reg_read(arm.UC_ARM_REG_PC) == original_wait, "unchanged suspended CPU")
+    need(struct.unpack("<4I", waiting.mem_read(RING, 16)) ==
+         (COMMAND_BASE, 2048, len(raw)//4, 0), "packet still pending at modeled return")
+    # Transfer only the acknowledged handler stores into the suspended CPU.
+    # This return models a one-waiter successful semaphore rendezvous, not
+    # native scheduling or independently generated hardware completion.
+    for address in (IRQ_MASK, aperture+0x0C, aperture+0x10):
+        waiting.mem_write(address, bytes(handler.mem_read(address, 4)))
+    waiting.reg_write(arm.UC_ARM_REG_R0, 0)
+    waiting.reg_write(arm.UC_ARM_REG_LR, resume_at)
+    old_context = bytes(waiting.mem_read(API_STATE+16, 4)), bytes(waiting.mem_read(VG+8, 4))
+    trace = []
+    hook = waiting.hook_add(u.UC_HOOK_CODE, lambda _u, pc, _n, _d: trace.append(pc))
+    try:
+        # Original run_cpu instruction and memory guard hooks stay installed.
+        waiting.emu_start(resume_at, stop, timeout=1_000_000, count=128)
+    finally:
+        waiting.hook_del(hook)
+    need(waiting.reg_read(arm.UC_ARM_REG_PC) == stop, "did not reach stock submit epilogue")
+    anchors = (0x9164F790, 0x9164F794, 0x9163F52C, 0x9164F7D8,
+               0x9163F538, 0x91657BAC, 0x9163F544, 0x9163F554, 0x9163F568)
+    indices = [trace.index(rt(at)) for at in anchors]
+    need(indices == sorted(set(indices)), "native post-wait order")
+    slot_offsets = struct.unpack("<3I", waiting.mem_read(SLOT_TABLE, 12))
+    need(slot_offsets[0] == COMMAND_BASE and slot_offsets[1] != slot_offsets[0],
+         "captured slot table addresses distinguish old and next ring slots")
+    retired = struct.unpack("<4I", waiting.mem_read(RING, 16))
+    need(retired == (slot_offsets[1], 2048, 0, 1), "native ring advanced from slot 0 to 1")
+    need(bytes(waiting.mem_read(COMMAND_BASE, len(raw))) == raw, "retired packet words not rewritten")
+    need(struct.unpack("<2I", waiting.mem_read(IRQ_MASK-4, 8)) == (0, 0),
+         "stock post-wait submit flag and mask clear")
+    need((bytes(waiting.mem_read(API_STATE+16, 4)), bytes(waiting.mem_read(VG+8, 4))) == old_context,
+         "submit retirement does not activate the new EGL or VG context")
+    return {"modeled_kernel_result": 0, "native_instructions": len(trace),
+            "anchors": [loc(at) for at in anchors], "stopped_before": loc(0x9163F56C),
+            "ring_before": [h(COMMAND_BASE), 2048, len(raw)//4, 0],
+            "ring_after": [h(retired[0]), *retired[1:]], "pbuffer_returned": False}
 
 
 def main():
@@ -265,17 +325,19 @@ def main():
     arg.add_argument("stock", type=Path)
     arg.add_argument("--capture-ready", action="store_true")
     arg.add_argument("--capture-irq", action="store_true", help="replay three modeled device statuses from the actual ready/wait snapshot")
+    arg.add_argument("--capture-resume", action="store_true", help="model one successful kernel wait return after the matching IRQ")
     ns = arg.parse_args()
     with ns.stock.open("rb") as stream:
         data = stream.read(SIZE+1)
     run, glyph, font, font_obj, image = prepare(data)
     vg_ctx = ptr(run, VG+8)
     result = egl_setup(data, run)
-    blocked = create_pbuffer(run, result, image, vg_ctx, capture_ready=ns.capture_ready, capture_irq=ns.capture_irq)
+    blocked = create_pbuffer(run, result, image, vg_ctx, capture_ready=ns.capture_ready, capture_irq=ns.capture_irq,
+                             capture_resume=ns.capture_resume)
     print(json.dumps({"stock_b": {"size": SIZE, "sha256": SHA256},
                       "native_egl": result, "native_pbuffer": blocked,
                       "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, " +
-                                ("render batch or pixels; joined handler inputs are explicitly modeled" if ns.capture_irq else
+                                ("render batch or pixels; joined handler inputs are explicitly modeled" if ns.capture_irq or ns.capture_resume else
                                  "render batch, IRQ or pixels")}, indent=2))
 
 
