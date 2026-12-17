@@ -85,7 +85,8 @@ def locale_hook(data):
     return pointer, len(trace)
 
 
-def replay(data, selector, status, *, enabled=True, callback_live=True, rendered_bytes=None):
+def replay(data, selector, status, *, enabled=True, callback_live=True, rendered_bytes=None,
+           run_formatter=run_cpu):
     configured, configure_steps = locale_hook(data)
     mem = memory_for(data, None)
     actual_text = bytearray(mem.read(OBJECT+n, 1, 0) for n in range(12))
@@ -127,7 +128,7 @@ def replay(data, selector, status, *, enabled=True, callback_live=True, rendered
     regs[:4] = GRAPHICS, FIXTURE_ROW, 0, PAYLOAD
     regs[13], regs[14] = STACK_TOP, RET
     windows = (*WINDOWS, *plain, *((rt(a), rt(b)) for a, b in relocated))
-    cpu, _, trace = run_cpu(mem, regs, WRITER, RET, windows, thumb=False, limit=LIMIT)
+    cpu, _, trace = run_formatter(mem, regs, WRITER, RET, windows, thumb=False, limit=LIMIT)
     command, _ = struct.unpack("<2I", cpu.mem_read(PAYLOAD, 8))
     ptr, _, length, resource = struct.unpack("<4I", cpu.mem_read(TEXT_RECORD, 16))
     status_out = struct.unpack("<I", cpu.mem_read(PRIVATE, 4))[0]
