@@ -71,6 +71,22 @@ not extend it, and the caption is present at 1124 ms but gone at 1125 ms.
 The entry probe does not run later rendering, the scheduler, LCD
 scanout, or a whole firmware boot.
 
+## First accepted caption in the host replay
+
+The strip regression supplies a host sink at the boundary **after** the
+original firmware's selected bytes reach native text layout and **before**
+the replay publishes the widget. With the no-lens status seeded, the sink
+declines the first candidate at 80 ms. The candidate buffer is discarded
+and the timer remains unarmed. Its first accepted caption, at 125 ms,
+is already `D3VO.RU`. The accepted caption remains custom at 1124 ms
+and restores the stock Russian warning at 1125 ms. Thus there is no
+intervening stock caption in the fixture's accepted sequence.
+
+The sink models presentation acceptance. It is not the camera scheduler,
+the native GPU submission interface, or a physical LCD frame. The
+foreground setup probe above and the strip-render probe are separate
+slices; their order on real power-on remains unverified.
+
 ## Physical check still missing
 
 The [D3300 Reference Manual, p. 238](https://download.nikonimglib.com/archive2/E7vrv00ZwHJt02sHgtZ15XIHOb30/D3300RM_%28En%2903.pdf#page=258)

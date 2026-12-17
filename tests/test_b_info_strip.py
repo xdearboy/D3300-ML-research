@@ -58,6 +58,35 @@ class NativeStrip(unittest.TestCase):
             self.assertEqual(draw["first_glyph"]["text_unit"], ord(frame["text"][0]))
             self.assertEqual(draw["first_glyph"]["openvg_entry"]["rom"], "0x915CFC66")
 
+    def test_first_accepted_info_is_custom_even_after_backpressure(self):
+        run = Replay(self.data, "D3VO.RU")
+        accepted = []
+        attempted = []
+
+        def sink(frame):
+            # A changed text must already have been laid out by the native
+            # renderer, not inferred from the host's input payload.
+            if "draw" in frame:
+                self.assertEqual(frame["draw"]["text"], frame["text"])
+            attempted.append((frame["ms"], frame["text"]))
+            if frame["ms"] == 80:
+                return False
+            accepted.append((frame["ms"], frame["text"]))
+            return True
+
+        self.assertIsNone(run.frame(80, LENS_ABSENT, present=sink))
+        self.assertIsNone(run.last)
+        self.assertEqual(run.strip.content, b"")
+        self.assertIsNone(run.timer.text_at(1, 80))
+        first = run.frame(125, LENS_ABSENT, present=sink)
+        self.assertFalse(first["widget"]["release_requested"])
+        self.assertEqual(first["draw"]["placed"], 7)
+        run.frame(1124, LENS_ABSENT, present=sink)
+        run.frame(1125, LENS_ABSENT, present=sink)
+        self.assertEqual(attempted[0], (80, "D3VO.RU"))
+        self.assertEqual(accepted, [(125, "D3VO.RU"), (1124, "D3VO.RU"),
+                                    (1125, "Объектив не присоединен")])
+
     def test_cli_hide_and_no_partial_output(self):
         cli = self.cli("D3VO", "--restore", "blank")
         self.assertEqual(cli.returncode, 0, cli.stderr)

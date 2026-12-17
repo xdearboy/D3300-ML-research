@@ -181,7 +181,12 @@ class Replay:
         self.timer.begin_boot(1, 0)
         self.last = None
 
-    def frame(self, now_ms, status, *, bank=None):
+    def frame(self, now_ms, status, *, bank=None, present=None):
+        """Compose and check a native candidate before calling a host-only sink.
+
+        Return None if the sink declines it. Do not retain the candidate widget
+        or consume the one-shot on a declined presentation.
+        """
         if status not in (LENS_ABSENT, EMPTY, ADJACENT):
             raise ProbeFault("unsupported INFO fixture")
         observed = []
@@ -202,6 +207,7 @@ class Replay:
         frame = {"ms": now_ms, "stock_resource": resource or None, "formatter_steps": steps,
                  "mode": "overlay" if overlay else "warning" if stock else "blank",
                  "text": source.decode("utf-16le") if source else None}
+        candidate = self.strip
         if self.last != (source, selector):
             # Reject the entire candidate (e.g. overflow) before publishing any partial host state.
             candidate = copy.copy(self.strip)
@@ -209,8 +215,10 @@ class Replay:
             if source:
                 frame["draw"] = candidate.render(selector)
                 assert_equal(frame["draw"]["text"], frame["text"], "selected bytes reached native layout")
-            self.strip, self.last = candidate, (source, selector)
-        self.timer = timer
+        if present is not None and not present(frame):
+            self.timer.observe("ordinary-info-output", 1, now_ms, accepted=False)
+            return None
+        self.strip, self.last, self.timer = candidate, (source, selector), timer
         return frame
 
 
