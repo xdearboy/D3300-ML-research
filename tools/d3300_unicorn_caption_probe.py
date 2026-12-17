@@ -16,8 +16,8 @@ from d3300_thumb_caption_probe import (
 
 def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
             windows: tuple[tuple[int, int], ...], *, limit: int = LIMIT, interrupt=None,
-            thumb: bool = True, vfp: bool = False, wall_seconds: float = WALL_SECONDS, snapshot=None):
-    """Strict ARM/Thumb binding; optional (PC, address, size, output) snapshots only read declared RAM."""
+            thumb: bool = True, vfp: bool = False, wall_seconds: float = WALL_SECONDS, snapshot=None, write_watch=None):
+    """Guarded slices; snapshot reads, and optional (address set, list) word-store observations."""
     try:
         import unicorn as u
         from unicorn import arm_const as a
@@ -71,9 +71,12 @@ def run_cpu(memory: Memory, registers: list[int], entry: int, stop_pc: int,
             except (ProbeFault, u.UcError) as exc:
                 stop(str(exc))
 
-    def memory_hook(_uc, access, address, size, _value, _arg) -> None:
+    def memory_hook(_uc, access, address, size, value, _arg) -> None:
         try:
-            memory.access(address, size, "r" if access == u.UC_MEM_READ else "w", uc.reg_read(a.UC_ARM_REG_PC))
+            pc = uc.reg_read(a.UC_ARM_REG_PC)
+            memory.access(address, size, "r" if access == u.UC_MEM_READ else "w", pc)
+            if access == u.UC_MEM_WRITE and write_watch is not None and address in write_watch[0]:
+                write_watch[1].append((address, size, value, pc))
         except ProbeFault as exc:
             stop(str(exc))
 

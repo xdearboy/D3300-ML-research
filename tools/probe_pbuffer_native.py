@@ -12,10 +12,11 @@ from d3300_info_table_evidence import SHA256, SIZE, h, read, u32
 from d3300_thumb_caption_probe import ProbeFault
 from d3300_unicorn_caption_probe import run_cpu
 from d3300_unicorn_hif_glyph import RETURN, SP, rom, rt
-from d3300_unicorn_info_gpu_binding import VG, reset_word
+from d3300_unicorn_info_gpu_binding import VG, reset_word, setup as irq_memory
 from d3300_unicorn_info_gpu_command_pool import COMMAND_BASE
 from d3300_unicorn_info_gpu_submit import RING
 from d3300_unicorn_info_gpu_irq import BIT, DEV, IRQ_MASK, MODE, SEMAPHORE
+from d3300_unicorn_info_gpu_source import registers
 from probe_glyph_geometry import prepare
 
 DISPLAY, DISPLAYS, API_STATE, CFG_TABLE = 0x101424C8, 0x10142414, 0x101423FC, 0x100F0928
@@ -92,7 +93,7 @@ def egl_setup(data, run):
             "context_steps": len(creator), "new_context": h(ctx), "vg_context": h(ptr(run,ctx+4))}
 
 
-def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False):
+def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capture_irq=False):
     for a, b in (
         (0x91648044, 0x916482A0), (0x9164B09C, 0x9164B140),
         (0x91648EE0, 0x91648EF4), (0x91648EF4, 0x91648F14),
@@ -164,12 +165,12 @@ def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False):
             "same_old_context_at_stop": h(old_at_stop), "controls": controls}
 
 
-    if capture_ready:
-        result["ready_only_submission"] = capture_pbuffer_wait(run, regs, words, old_vg)
+    if capture_ready or capture_irq:
+        result["ready_only_submission"] = capture_pbuffer_wait(run, regs, words, old_vg, capture_irq=capture_irq)
     return result
 
 
-def capture_pbuffer_wait(run, regs, combined_words, old_vg):
+def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False):
     """Continue the same native 67-word pbuffer path with ready only, never IRQ."""
     aperture = ptr(run, DEV+4)
     for a, b in (
@@ -205,27 +206,77 @@ def capture_pbuffer_wait(run, regs, combined_words, old_vg):
     need(cpu.mem_read(COMMAND_BASE, len(raw)) == raw, "exact clear-plus-flush batch submitted")
     need([struct.unpack("<I", cpu.mem_read(at, 4))[0] for at in (API_STATE+16, VG+8)] ==
          [OLD, old_vg], "no pbuffer completion or context activation before wait")
-    return {"steps_to_kernel_wait": len(trace), "write_order_anchors": [loc(pc) for pc in order],
+    result = {"steps_to_kernel_wait": len(trace), "write_order_anchors": [loc(pc) for pc in order],
             "registers": {h(aperture+off): h(value) for off, value in zip(observed_offsets, values)},
             "pending_words_at_wait": len(combined_words), "wait": loc(0x9164F78C),
             "irq_injected": False, "pbuffer_returned": False, "pixels_proven": False}
+    if capture_irq:
+        # Capture *from the live waiting CPU*, never reconstructing the device
+        # fields, software mask, or old ack from expectations.
+        result["completion_replays"] = irq_at_same_wait(run, cpu, arm, aperture, raw)
+    return result
+
+
+def irq_at_same_wait(run, waiting, arm, aperture, raw):
+    """Fork three guarded handler-body slices from one unchanged submit snapshot."""
+    wait_sem = waiting.reg_read(arm.UC_ARM_REG_R0)
+    ranges = ((DEV, 8), (IRQ_MASK, 4), (aperture+0x0C, 8), (aperture+0x50, 8),
+              (RING, 16), (COMMAND_BASE, len(raw)))
+    saved = {}
+    for address, size in ranges:
+        # Some registers were explicitly declared as adjacent four-byte cells.
+        for off in range(0, size, 4):
+            run.f.mem.access(address+off, 4, "r", 0)
+        saved[address] = bytes(waiting.mem_read(address, size))
+    need(struct.unpack("<2I", saved[DEV]) == (wait_sem, aperture), "same driver/semaphore as submitter")
+    need(struct.unpack("<2I", saved[aperture+0x0C]) == (BIT, BIT), "mask and old ack really armed at wait")
+    need(saved[COMMAND_BASE] == raw, "snapshot contains submitted packet")
+    windows = ((0x9164F850, 0x9164F8B0), (0x9164F6D0, 0x9164F6EC), (0x9164F718, 0x9164F728))
+    cases = []
+    for status in (0, 2, BIT):
+        mem, code = irq_memory(run.data, windows, (0x9164F8D0, 0x9164F8F8, 0x9164F728))
+        for address, payload in saved.items():
+            mem.map(address, payload, "rw" if address in (IRQ_MASK, aperture+0x0C) else "r")
+        mem.map(aperture+0x14, struct.pack("<I", status), "r")
+        signal = status == BIT
+        stop = 0x9164F8B0 if signal else 0x9164F8C4
+        stores = []
+        handler, a, trace = run_cpu(mem, registers(thumb=False), rt(0x9164F850), rt(stop), code,
+                                    thumb=False, limit=256, write_watch=({aperture+0x0C, aperture+0x10}, stores))
+        observed = [(address-aperture, size, value) for address, size, value, _ in stores]
+        need(observed == ([(16, 4, BIT), (12, 4, 0)] if signal else []),
+             f"IRQ {h(status)}: expected actual mask/ack stores, observed {observed}")
+        masks = [struct.unpack("<I", handler.mem_read(addr, 4))[0] for addr in (IRQ_MASK, aperture+0x0C)]
+        need(masks == [0 if signal else BIT]*2, "software and device masks agree after handler")
+        need(bytes(handler.mem_read(COMMAND_BASE, len(raw))) == raw and
+             bytes(handler.mem_read(RING, 16)) == saved[RING], "no packet retirement from this slice")
+        args = [handler.reg_read(getattr(a, f"UC_ARM_REG_R{i}")) for i in range(2)] if signal else None
+        need(not signal or args == [wait_sem, 1], "actual signal arguments match suspended submit")
+        cases.append({"injected_status": h(status), "handler_steps": len(trace), "stop_before": loc(stop),
+                      "mask_ack_writes": [[h(off), h(value)] for off, _, value in observed],
+                      "signal_call_args": args})
+    return {"cases": cases, "handler_body_entry": loc(windows[0][0]),
+            "snapshot_pending_words": len(raw)//4, "kernel_calls_executed": 0,
+            "waiting_task_resumed": False, "device_consumption_verified": False}
 
 
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("stock", type=Path)
     arg.add_argument("--capture-ready", action="store_true")
+    arg.add_argument("--capture-irq", action="store_true", help="replay three modeled device statuses from the actual ready/wait snapshot")
     ns = arg.parse_args()
     with ns.stock.open("rb") as stream:
         data = stream.read(SIZE+1)
     run, glyph, font, font_obj, image = prepare(data)
     vg_ctx = ptr(run, VG+8)
     result = egl_setup(data, run)
-    blocked = create_pbuffer(run, result, image, vg_ctx, capture_ready=ns.capture_ready)
+    blocked = create_pbuffer(run, result, image, vg_ctx, capture_ready=ns.capture_ready, capture_irq=ns.capture_irq)
     print(json.dumps({"stock_b": {"size": SIZE, "sha256": SHA256},
                       "native_egl": result, "native_pbuffer": blocked,
-                      "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, "
-                                "render batch, IRQ or pixels"}, indent=2))
+                      "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, " +
+                                ("render batch or pixels; joined handler inputs are explicitly modeled" if ns.capture_irq else
+                                 "render batch, IRQ or pixels")}, indent=2))
 
 
 if __name__ == "__main__":

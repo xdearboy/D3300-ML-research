@@ -61,6 +61,36 @@ EGL/VG context is still current. This proves CPU-side submission order
 for **clear plus flush**, not device consumption or glyph submission.
 It does not establish a first frame, real or emulated.
 
+## Replay the completion handler from this submitter's state
+
+`--capture-irq` includes the ready-only run, then forks three small,
+independent Unicorn handler-body slices from its **one** stopped wait.
+Driver aperture and semaphore ID, both masks, old acknowledgement, address,
+count, ring header and packet bytes are copied from the waiting CPU, not
+regenerated from expected constants. Code is from the unmodified B image.
+Each new handler slice has a fixture stack and receives a host-supplied
+status at device offset `+0x14`. This is a snapshot join, not an IRQ
+delivered to a running kernel.
+
+| Injected status | Original handler instructions | Device writes observed | Stops before |
+| --- | ---: | --- | --- |
+| 0 | 10 | none | exit path |
+| unrelated bit (2) | 10 | none | exit path |
+| masked completion (0x01000000) | 50 | `+0x10 = 0x01000000`, **then** `+0x0C = 0` | signal the same semaphore, count 1 |
+
+The acknowledgement register already contained this bit at entry. Reading
+its final value could not distinguish a fresh acknowledgement; the memory
+write hook records actual stores and their order. The command memory is
+read-only in the fork. The body starts after the platform IRQ entry wrapper.
+No kernel signal/wait or scheduling is executed, no task resumes, and the
+test does **not** make the device consume the packet or change pixels.
+
+The smallest missing link for a hardware-backed claim is independent
+evidence that the device consumes **this** 67-word batch and asserts that
+status. A separate kernel signal/wakeup trace would settle CPU resumption
+but would not establish consumption. Neither experiment demonstrates an LCD
+frame or the order of the camera's first screen.
+
 ## Minimum next evidence
 
 - Independently establish what the **combined 67-word batch** does, including
@@ -89,8 +119,9 @@ export LIBUNICORN_PATH=/path/to/pinned/arm/unicorn/build
 python3 -B tools/probe_pbuffer_native.py "$D3300_B_FIRMWARE" \
   | diff -u reports/verified-pbuffer-blocker.json -
 python3 -B tools/probe_pbuffer_native.py --capture-ready "$D3300_B_FIRMWARE"
+python3 -B tools/probe_pbuffer_native.py --capture-irq "$D3300_B_FIRMWARE"
 ```
 
 All tracing is local/offline with explicit executable ranges and per-slice
 wall/instruction caps. This handoff contains source and normalized outputs
-only; no firmware, camera access, hardware fills, IRQ injection.
+only; no distributed firmware, camera access, hardware fills, or target interrupts.
