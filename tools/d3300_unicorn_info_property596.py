@@ -13,6 +13,7 @@ from d3300_info_boot_path import thumb_branch
 from d3300_info_table_evidence import SHA256, SIZE, assert_equal, h, read, u32
 from d3300_thumb_caption_probe import Memory, ProbeFault, exact_image
 from d3300_unicorn_caption_probe import run_cpu
+from d3300_unicorn_display_queue import SVC, rom
 from d3300_unicorn_info_descriptor import (
     COPY, OBJECT, REGISTRY, RESET, RET, SCRATCH, SP, STACK, origin, rt, stock_init,
 )
@@ -131,7 +132,39 @@ def callback_pointer(data):
     return cb
 
 
-def on_miss(data, mem, cb):
+def cinfo_mutex(data, mem):
+    # Stock wrappers, synthetic handle 7. Only the two validated OS returns are modeled.
+    direct = ((0x901660D6, 0x90166118), (0x9027476A, 0x902747C6),
+              (0x90225FD8, 0x90225FDC), (0x90225FE8, 0x90225FEC))
+    relocated = ((0x10036D6C, 0x10036D78), (0x10039C94, 0x10039CB8), (0x10039CBC, 0x10039CD8))
+    for lo, hi in direct:
+        mem.map(lo, read(data, lo, hi-lo), "x")
+    for lo, hi in relocated:
+        mem.map(lo, read(data, rom(lo), hi-lo), "x")
+    for addr in (0x10039CB8, 0x10039CD8):
+        mem.map(addr, read(data, rom(addr), 4), "r")
+    for addr in (0x90225FDC, 0x90225FEC, 0x901663AC):
+        mem.map(addr, read(data, addr, 4), "r")
+    mem.map(MANAGER, read(data, 0x90166D28, 4), "r")
+    mem.map(MANAGER+92, words(7, 1), "r")
+    calls = []
+
+    def mutex(cpu, arm, number):
+        pc = cpu.reg_read(arm.UC_ARM_REG_PC)
+        fn = cpu.reg_read(arm.UC_ARM_REG_R1)
+        args = cpu.reg_read(arm.UC_ARM_REG_R0)
+        lock = not calls
+        assert_equal((number, pc, fn), (2, SVC+4, 0x802F0200 if lock else 0x80300100), "mutex ABI")
+        payload = words(7, 1000) if lock else words(7)
+        mem.access(args, len(payload), "r", pc)
+        assert_equal(bytes(cpu.mem_read(args, len(payload))), payload, "handle and timeout")
+        calls.append(fn)
+        cpu.reg_write(arm.UC_ARM_REG_R0, 0)
+
+    return direct+relocated, calls, mutex
+
+
+def on_miss(data, mem, cb, bank):
     # The writer fixture already maps the common cache-lookup windows.
     extra = ((0x9160F518, 0x9160F51C), (0x91636344, 0x9163638C),
              (0x9160DFEC, 0x9160E060), (0x916228C0, 0x916228EC),
@@ -145,25 +178,44 @@ def on_miss(data, mem, cb):
     mem.map(SLOT, cb if cb is not None else bytes(4), "r")
     if cb is not None:
         plain += [(0x90129718, 0x90129724), (0x90165208, 0x90165284),
-                  (0x90165410, 0x90165414), (0x90165544, 0x9016554C),
-                  (0x90166188, 0x901661A6), (0x901660F2, 0x90166118),
-                  (0x9027476A, 0x90274776), (0x9027478E, 0x90274794)]
-        for addr in (0x90129764, 0x915362E8, 0x91516DB4, 0x901663AC, 0x902747CC):
+                  (0x90165410, 0x90165414), (0x90165544, 0x9016554C)]
+        for addr in (0x90129764, 0x915362E8, 0x91516DB4):
             mem.map(addr, read(data, addr, 4), "r")
         mem.map(0x101273B0, words(APPLICATION), "r")
         mem.map(APPLICATION, words(u32(data, 0x90165514), 0, u32(data, 0x901663A8)), "r")
-        mem.map(MANAGER, read(data, 0x90166D28, 4), "r")
-        mem.map(MANAGER+0x60, bytes(4), "r")  # Explicitly uninitialized lock fixture.
+        if bank is None:
+            plain += [(0x90166188, 0x901661A6), (0x901660F2, 0x90166118),
+                      (0x9027476A, 0x90274776), (0x9027478E, 0x90274794)]
+            for addr in (0x901663AC, 0x902747CC):
+                mem.map(addr, read(data, addr, 4), "r")
+            mem.map(MANAGER, read(data, 0x90166D28, 4), "r")
+            mem.map(MANAGER+0x60, bytes(4), "r")  # Explicitly uninitialized lock fixture.
+        else:
+            plain += [(0x90166188, 0x901661C6), (0x9028FEAA, 0x9028FEB0), (0x901698F2, 0x90169900),
+                      (0x901696A4, 0x901696B4), (0x901696C2, 0x9016976C), (0x9016A5D0, 0x9016A5EA)]
+            for addr, count in ((0x9028FEC8, 4), (0x91536408, 4), (0x9144B9E8, 4),
+                                (0x9146FA40, 20), (0x90169B20, 8), (0x901696B4, 14)):
+                mem.map(addr, read(data, addr, count), "r")
+            mem.map(0x10138BE4, read(data, origin(0x10138BE4, RESET), 8), "r")
+            pointer, obj, _, _ = constructors(data)
+            mem.map(OPERATOR, obj, "r")
+            mem.map(FACTORY, pointer, "r")
+            mem.map(STORAGE, bank, "r")
     for lo, hi in plain:
         mem.map(lo, read(data, lo, hi-lo), "x")
     return tuple((rt(a), rt(b)) for a, b in extra) + tuple(plain)
 
 
-def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True, language=3):
+def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True, language=3, *, bank=None):
     property_read = view != 0x162
     miss = property_read and cache is None
-    read_error = miss and cb is not None
-    eligible = property_read and cache in (None, FIRST, FIRST+10)
+    getter = miss and cb is not None
+    mapped = FIRST if miss else cache
+    if bank is not None:
+        assert_equal((getter, len(bank)), (True, 4008), "bank requires a live getter and empty slot")
+        raw = struct.unpack_from("<I", bank, VALUE-STORAGE)[0]
+        mapped = FIRST+raw if raw < 12 else raw
+    eligible = property_read and mapped in (FIRST, FIRST+10)
 
     def formatter(mem, regs, entry, stop, windows, **options):
         obj = next(r for r in mem.regions if r.base == writer.GRAPHICS)
@@ -171,15 +223,20 @@ def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True,
         if cache is None:
             struct.pack_into("<HHI", obj.data, 308, 0xFFFF, 0, 0)
             obj.mode = "rw"
-            windows += on_miss(data, mem, cb)
+            windows += on_miss(data, mem, cb, bank)
+            if bank is not None:
+                extra, calls, options["interrupt"] = cinfo_mutex(data, mem)
+                windows += extra
         else:
             struct.pack_into("<I", obj.data, 312, cache)
         cpu, arm, trace = run_cpu(mem, regs, entry, stop, windows, **options)
         assert_equal((0x9022574C in trace, rt(0x9160DFEC) in trace, 0x90129718 in trace,
                       0x901661A0 in trace, 0x903DA0E4 in trace),
-                     (property_read, miss, read_error, read_error, eligible), "gate order")
+                     (property_read, miss, getter, getter and bank is None, eligible), "gate order")
+        if bank is not None:
+            assert_equal((len(calls), trace.count(0x9016A5D0)), (2, 1), "successful typed getter")
         if cache is None:
-            expected = (PROP, 0, FIRST) if miss else (0xFFFF, 0, 0)
+            expected = (PROP, 0, mapped) if miss else (0xFFFF, 0, 0)
             assert_equal(struct.unpack("<HHI", cpu.mem_read(writer.GRAPHICS+308, 8)),
                          expected, "initially empty cache slot")
         return cpu, arm, trace

@@ -20,40 +20,60 @@ unrelated decoder error at `0x9019DBE0`.
 | 2, 4, 5, 6, 7, 22, 23 | 1, 3, 4, 5, 6, 8, 9 | Other mapped values | Suppressed |
 | Remaining 23 codes | 0 | Not used in this test | Decoder error, not counted |
 
-R6 is checked at `0x9019DE50`, before publication, not treated as
-a final worker return. The 23 rejected codes copy a zero too, but
+The isolated decoder checks R6 at `0x9019DE50`, before publication,
+not as a final worker return. The 23 rejected codes copy a zero too, but
 take the `0x9019CDD4` error path. This test discards those inputs;
 it does not claim that the firmware itself discards them.
 
-## Whole-group control
+## From decoder to publication in one run
 
-[The fixture](../tools/d3300_unicorn_info_group.py) starts at
-`0x9016626C` on the successful-lock branch. The stock group method
-at `0x903513AC` supplies the count and descriptor pointer. The loop
-at `0x90169A28` calls the actual typed writers 79 times: 75 word
-fields, three unsigned bytes, one signed byte. The **entire** resulting
+[The worker fixture](../tools/d3300_unicorn_info_group.py) starts at
+`0x9019CD66` with a one-node ring and a blank destination. It runs the
+decoder, group writer, empty notification flush and unlock without a
+host handoff, stopping at `0x9019DE68` after the group call. Both R0
+and R6 must be `0xF0000000`. The output from the isolated decoder is
+used for comparison, **not** to seed this run.
+
+The stock method at `0x903513AC` supplies the count and descriptor
+pointer. The loop at `0x90169A28` calls the typed writers 79 times:
+75 word fields, three unsigned bytes, one signed byte. The **entire**
 4,008-byte property bank is compared with an independent projection
-over the original bank and the group descriptors, including every
-untouched byte. An all-ones canary also exercises the typed copies;
-it does not represent a valid camera state.
+over the original bank and the descriptors, including every untouched
+byte. A separate post-lock canary exercises the same copies with all
+bits set. It does not represent a valid camera state.
 
-The update operator has the stock vtable and four zero subscriber-mask
-words per key (layout at `0x900FA6F0`, `0x90132A54`, `0x900FA70E`).
-Optional history is inactive. The slice stops at `0x9016627E`, before
-the notification flush. No OS lock, notification delivery, or UI timing
-is established. The bank feeds the [priority scan](d3300-c102-info-lens-status.md)
-and both reads in separate slices. The scan starts at zero and selects
-34 for each of the nine non-error inputs, with keys 1358 and 1363 set
-to one and a host mutex-return fixture. Neither key comes from the
-group. For a denied property the test intentionally supplies
-the positive row-44 candidate to row 45 as a negative control; it does
-not assert that geometry row 44 would refresh in that case.
+The stock constructor at `0x900FA6F0` initializes the notification
+object. Subscriber masks are zero and optional history is inactive;
+`0x901329D8` runs once but does not deliver any events. The host checks
+the mutex SVCs, synthetic handle 7 and timeout 1000, and returns success.
+This does not test scheduling, lock contention or subscribers.
+
+## Two readers, no manual property override
+
+The same bank feeds two separate checks:
+
+* The [priority scan](d3300-c102-info-lens-status.md) starts at its
+  caller and stores 34 after 39 CINFO reads and five OPNO ID-56 reads
+  for every non-error selector. Non-group keys 1358 and 1363 retain
+  their initial zeroes.
+* The formatter starts with an **empty** property slot. In one execution
+  the installed callback calls CINFO, the type-12 reader reads key 44
+  from that bank, and the normalizer fills the slot. The Russian
+  resource-150 cases take 860 and 930 instructions for inputs 0 and
+  24 respectively. A second run starting from a warm property checks
+  the same decision. The [failed-read control](d3300-c102-info-property596.md)
+  also emits 150, but never reaches the typed reader.
+
+For a denied property the test intentionally supplies the positive
+row-44 candidate to row 45 as a negative control; it does not assert
+that geometry row 44 would refresh in that case.
 
 ```sh
 python3 -B -m unittest -v tests.test_b_info_group
 ```
 
 With the authorized decoded B and optional Unicorn available, the test
-checks all 32 selectors. It neither observes a real lens transition nor
-establishes which snapshot is first at startup or whether it reaches
-a physical LCD.
+checks all 32 selectors. The handoffs between publication, priority
+scan, status query and formatting remain synthetic. There is no
+observation of a real lens transition, the first snapshot at startup,
+or a physical LCD frame.

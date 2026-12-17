@@ -14,8 +14,8 @@ from d3300_thumb_caption_probe import Memory, exact_image
 from d3300_unicorn_caption_probe import run_cpu
 from d3300_unicorn_display_queue import SVC, rom
 from d3300_unicorn_info_group import publish_group
-from d3300_unicorn_info_property596 import FACTORY, MANAGER, OPERATOR, STORAGE, constructors
-from d3300_unicorn_info_descriptor import COPY, RESET, SP, origin, rt
+from d3300_unicorn_info_property596 import FACTORY, MANAGER, OPERATOR, STORAGE, constructors, fixture
+from d3300_unicorn_info_descriptor import COPY, RESET, RET, SP, origin, rt
 from d3300_unicorn_info_lcd_dispatch import make
 from d3300_unicorn_info_lens_writer import FIXTURE_ROW, GRAPHICS, STATUS, replay
 
@@ -65,10 +65,60 @@ def decode(data, bits):
     return struct.unpack_from("<I", normalized, 4*47)[0]
 
 
-def scan(data, bank):
-    # Start at the call instruction's setup: caller's own service guards are out of scope.
+def opno(data, target):
+    # COPNOHandler, COPNOProductManager, COPNODetectInfo (record #56), and handler binding.
+    manager, handler, record, slot = 0x1038DC54, 0x103C5978, 0x103E4210, 0x1012B908+8*56
+    assert_equal(u32(data, origin(slot, RESET)), record, "reset OP row 56")
+    windows = (
+        (0x90040728, 0x90040730), (0x900FDBA4, 0x900FDBC0), (0x901517B2, 0x901517F4),
+        (0x9015B22E, 0x9015B240), (0x900E62C0, 0x900E62CA), (0x9027470C, 0x90274714),
+        (0x902ADFA0, 0x902ADFC2), (0x90164C78, 0x90164C84), (0x90164C5A, 0x90164C72),
+        (0x900F44A4, 0x900F44AE), (0x901511B0, 0x901511B4),
+        (0x90165CD0, 0x90165CD8), (0x9011133C, 0x9011134E), (0x9011BBF0, 0x9011BC04),
+        (0x9011BA30, 0x9011BA40), (0x9027457C, 0x90274592),
+        (0x900FE192, 0x900FE19C), (0x9013D554, 0x9013D56C), (0x901AA6A4, 0x901AA6B4),
+        (0x902ADF86, 0x902ADF9A), (0x90040708, 0x90040716), (0x90165CBE, 0x90165CD0),
+    )
+    lits = ((0x9004073C, 8), (0x900FDFA8, 12), (0x901519B0, 4), (0x9015B2BC, 4),
+            (0x900E62E4, 4), (0x90164C74, 4), (0x90164C98, 4), (0x900F4510, 4),
+            (0x90165CE4, 12), (0x901114E4, 4), (0x9011BD3C, 4), (0x9011BBE4, 4),
+            (0x90274700, 4), (0x900FE218, 4), (0x9013D614, 4), (0x901AA6C0, 4),
+            (0x902ADF9C, 4))
+    mem, regs = fixture(data, windows, lits)
+    mem.map(manager, bytes(136), "rw")
+    mem.map(handler, bytes(52), "rw")
+    mem.map(record, bytes(28), "rw")
+    mem.map(0x10128704, bytes(8), "rw")
+    mem.map(0x20007000, bytes(4), "rw")
+    regs[0] = 0x20007000
+    # Carry guest-written object bytes across the four constructor slices.
+    for start, stop, addr, size in ((0x90040728, 0x90040730, manager, 136),
+                                   (0x90165CD0, 0x90165CD8, handler, 52),
+                                   (0x900FE192, 0x900FE19C, record, 28),
+                                   (0x90040708, RET, 0x10128704, 8)):
+        cpu, _, _ = run_cpu(mem, regs, start, stop, windows, limit=200)
+        region, offset = mem.access(addr, size, "w", start)
+        region.data[offset:offset+size] = cpu.mem_read(addr, size)
+    assert_equal((val(cpu, 0x10128704), val(cpu, handler+4)), (handler, manager), "OP binding")
+    assert_equal((val(cpu, manager+20), val(cpu, manager+24)), (0x1012B908, 62), "OP lookup table")
+    assert_equal((val(cpu, record), val(cpu, record+4), val(cpu, record+8)),
+                 (0x9151BC90, NONE, 0), "initial OP state")
+    product = cpu.mem_read(manager, 136)
+    struct.pack_into("<II", product, 40, 8, 1)  # initialized mutex fixture
+    target.map(manager, bytes(product), "r")
+    target.map(handler, bytes(cpu.mem_read(handler, 52)), "r")
+    target.map(record, bytes(cpu.mem_read(record, 28)), "r")
+    target.map(0x10128704, bytes(cpu.mem_read(0x10128704, 8)), "r")
+    target.map(slot, read(data, origin(slot, RESET), 8), "r")
+
+
+def scan(data, bank, *, expect_status=True):
+    # Enter the caller before its service guards. The expected type only sets the stop PC.
     direct = (
-        (0x901FA782, 0x901FA8C6), (0x901FA90E, 0x901FA914),
+        (0x901FA782, 0x901FA94A), (0x901FAA22, 0x901FAA26),
+        (0x90165CB2, 0x90165CB8), (0x90111440, 0x90111448), (0x901512CA, 0x9015138A),
+        (0x900FDBD2, 0x900FDBDA), (0x900FDC06, 0x900FDC0A), (0x90275E3C, 0x90275E46),
+        (0x9013D60A, 0x9013D612),
         (0x9025864E, 0x902593D4), (0x90259428, 0x902599CC),  # predicate and getters
         (0x90274A7E, 0x90274A82), (0x90165FF0, 0x90165FF4),
         (0x901660D6, 0x90166118), (0x90166188, 0x901661C6), (0x9027476A, 0x902747C6),
@@ -86,7 +136,9 @@ def scan(data, bank):
         mem.map(address, read(data, rom(address), 4), "r")
     for address, n in ((0x90225FDC, 4), (0x90225FEC, 4), (0x9028FEC8, 4), (0x91536408, 4),
                        (0x90169B20, 8), (0x9144B9E8, 4), (0x9146F6D0, 1706*20), (0x901FAAE8, 4),
-                       (0x901663A8, 8), (0x91516DB4, 4), (0x902593D4, 84), (0x901696B4, 14)):
+                       (0x901663A8, 8), (0x91516DB4, 4), (0x902593D4, 84), (0x901696B4, 14),
+                       (0x90165CE4, 4), (0x915171F8, 4), (0x91524B34, 8),
+                       (0x90151558, 4), (0x9151BCC4, 4)):
         mem.map(address, read(data, address, n), "r")
     mem.map(0x10138B84, read(data, origin(0x10138B84, RESET), 14*8), "r")
     pointer, obj, _, _ = constructors(data)
@@ -101,13 +153,14 @@ def scan(data, bank):
     mem.map(INFO+252, word(NONE), "rw")
     mem.map(0x20003000, bytes(200), "rw")
     mem.map(0x103DCAD0, read(data, 0x9146BD7C, 10668), "r")
-    # Two synthetic warm-view properties outside the 79-element group.
+    mem.map(INFO+48, word(0x20003000), "r")
+    mem.map(INFO+444, word(0), "r")
     assert_equal(len(bank), 4008, "populated property bank")
-    warm = bytearray(bank)
     for key in (1358, 1363):
         at = u32(data, 0x9146F6D0+20*key) - STORAGE
-        struct.pack_into("<I", warm, at, 1)
-    mem.map(STORAGE, warm, "r")
+        assert_equal(struct.unpack_from("<I", bank, at)[0], 0, "unchanged non-group key")
+    mem.map(STORAGE, bank, "r")
+    opno(data, mem)
 
     locks = []
 
@@ -117,22 +170,29 @@ def scan(data, bank):
         args = cpu.reg_read(arm.UC_ARM_REG_R0)
         lock = len(locks) % 2 == 0
         assert_equal((number, pc, fn), (2, SVC+4, 0x802F0200 if lock else 0x80300100), "mutex ABI")
-        payload = word(7) + (word(1000) if lock else b"")
-        mem.access(args, len(payload), "r", pc)
+        mem.access(args, 8 if lock else 4, "r", pc)
+        handle = val(cpu, args) if lock else locks[-1]
+        assert_equal(handle in (7, 8), True, "mutex handle")
+        payload = word(handle) + (word(1000 if handle == 7 else NONE) if lock else b"")
         assert_equal(bytes(cpu.mem_read(args, len(payload))), payload, "synthetic handle and timeout")
-        locks.append(fn)
+        locks.append(handle)
         cpu.reg_write(arm.UC_ARM_REG_R0, 0)
 
     regs = [0]*15
-    regs[4], regs[13] = INFO, SP
-    cpu, arm, trace = run_cpu(mem, regs, 0x901FA90E, 0x901FA914, direct+relocated,
-                              limit=8500, wall_seconds=1, interrupt=mutex)
-    index = cpu.reg_read(arm.UC_ARM_REG_R0)
-    assert_equal(cpu.reg_read(arm.UC_ARM_REG_SP), SP, "balanced selector stack")
+    regs[0], regs[13] = INFO, SP
+    stop = 0x901FAA26 if expect_status else 0x901FA94A
+    cpu, arm, trace = run_cpu(mem, regs, 0x901FA8C6, stop, direct+relocated,
+                              limit=10000, wall_seconds=1, interrupt=mutex)
+    index = cpu.reg_read(arm.UC_ARM_REG_R5)
+    assert_equal(val(cpu, INFO+252), index if expect_status else NONE, "active row before rendering")
+    assert_equal(cpu.reg_read(arm.UC_ARM_REG_SP), SP-32, "balanced selector stack")
     assert_equal(0x901FA78A in trace, True, "selector initializes row zero")
     assert_equal(trace.count(0x901FA7A0), index+1, "visited every index through match")
     reads = trace.count(0x90166188)
-    assert_equal((len(locks), trace.count(0x9016A5B6)+trace.count(0x9016A5D0)),
+    ops = trace.count(0x901512CA)
+    assert_equal(ops, 5 if expect_status else 3, "record 56 lookup count")
+    assert_equal((locks.count(8), trace.count(0x9013D60A)), (2*ops, ops), "OP reads")
+    assert_equal((locks.count(7), trace.count(0x9016A5B6)+trace.count(0x9016A5D0)),
                  (2*reads, reads), "balanced mutex calls and typed read per getter")
     return index, reads
 
@@ -280,14 +340,14 @@ class LensStatus(unittest.TestCase):
             self.assertEqual(struct.unpack_from("<I", normalized, 4*47)[0], value)
 
     def test_priority_from_first_candidate(self):
-        for earlier, row, reads in ((0, 34, 33), (1<<29, 5, 7), (1<<30, 6, 8),
-                                    (1<<27, 7, 9), (1<<31, 8, 10)):
+        for earlier, row, reads in ((0, 34, 39), (1<<29, 5, 10), (1<<30, 6, 11),
+                                    (1<<27, 7, 12), (1<<31, 8, 13)):
             with self.subTest(word20=earlier):
                 normalized, status = decode_snapshot(self.data, sample(2, earlier))
                 self.assertEqual(status, 0xF0000000)
                 bank = publish_group(self.data, normalized)
                 self.assertEqual(struct.unpack_from("<I", bank, BANK-STORAGE)[0], 2)
-                self.assertEqual(scan(self.data, bank), (row, reads))
+                self.assertEqual(scan(self.data, bank, expect_status=not earlier), (row, reads))
 
     def test_other_active_rows(self):
         for index, expected, resource in ((38, 0x7800005D, 154), (33, 0x78000050, 0), (NONE, 0x78000050, 0)):

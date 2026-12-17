@@ -3,15 +3,16 @@
 **A conditional producer, not a sensor trace.** In the stock INFO path,
 the selector starts at index zero and returns **34** on the tested
 warm-state fixture. Property **102** equal to **2** is necessary for
-that candidate, but a higher-priority warning can win. GUI input **44** refreshes the cache
-and **45** uses it to select locale resource **150**. These numbers
+that candidate, but a higher-priority warning can win. GUI input **44**
+refreshes the cache and **45** uses it to select locale resource **150**.
+These numbers
 belong to different tables. Property **596** is a separate view gate.
 
 The [bounded regression](../tests/test_b_info_lens_status.py) starts with
 a synthetic 52-byte snapshot. One test follows the isolated candidate
 through to the warning text. Another publishes the whole group and runs
-the priority selector from its first instruction to return. It never seeds the positive case with a
-warning code. Use decoded B with the exact digest checked by the existing
+the priority selector from its first instruction to return. Neither
+seeds the positive case with a warning code. Use decoded B with the exact digest checked by the existing
 probe, and the same optional Unicorn 2.1.4 environment:
 
 ```sh
@@ -47,26 +48,40 @@ python3 -B -m unittest -v tests.test_b_info_lens_status
 ## Does the priority scan actually reach 34?
 
 Yes, for this synthetic case. The [group replay](../tools/d3300_unicorn_info_group.py)
-publishes **all 79** normalized fields to a fresh bank. The test sets
-two other CINFO values, **1358** and **1363**, to 1. Neither is in that
-group. These warm inputs keep the earlier branches at `0x9025953E` and
-`0x90259974` independent of an unmodeled service lookup (ID 56).
-They are not claimed to be power-on defaults.
+publishes **all 79** normalized fields to a fresh bank. Non-group
+keys **1358** and **1363** retain their initial zeroes. This exercises
+the lookup of ID 56 rather than assuming it is unnecessary.
 
-The caller at `0x901FA90E` enters `0x901FA782`, which initializes the
-index to zero. The test runs until the return to `0x901FA914`, with the
-original CINFO reads and a single modeled boundary: alternating mutex
-lock/unlock calls return success after checking the SVC, IDs and payloads.
-View byte +124 and the predicate object's flags start clear. In each case
-below **property 102 is 2**; only one earlier snapshot bit changes.
+* `0x90040728`, `0x90165CD0`, `0x900FE192` and `0x90040708` construct
+  and bind the manager, handler and detect-info record in four slices.
+  The reset table at `0x1012B908` points slot 56 at `0x103E4210`;
+  its constructor puts `0xFFFFFFFF` at +4 and zero at +8.
+* `0x90258D4C` follows `COPNOHandler` slot +16 and
+  `COPNOProductManager` slot +48. The getter at `0x901512CA` copies
+  the two words via `0x90275E3C`. The caller tests the first against 1.
+  The record's initial value gives a false predicate, not a read error.
+* Execution starts at caller `0x901FA8C6`, before its service guards.
+  INFO+48 is non-null, +124 and +444 are zero, the previous selection
+  is −1 and the predicate object's flags start clear. The selector at
+  `0x901FA782` initializes its own index to zero. On the baseline it
+  returns 34, then the caller **writes 34 to INFO+252**. The test stops
+  before rendering at `0x901FAA26`; conflicting type-1 rows stop on
+  their distinct dispatch branch at `0x901FA94A`.
+* The host models only the mutex calls within this scan. Original
+  wrappers use two synthetic handles, with timeouts 1000 and −1.
+  The test checks the SVC, function IDs, argument blocks, balanced
+  locks and reads. There are five ID-56 reads on the baseline and
+  three on the competing cases.
+
+In every case **property 102 is 2**; only one earlier snapshot bit changes.
 
 | Little-endian word at +20 | Competing key | Returned row | CINFO reads |
 | --- | ---: | ---: | ---: |
-| 0 | none | 34 | 33 |
-| bit 29 | 99 | 5 | 7 |
-| bit 30 | 98 | 6 | 8 |
-| bit 27 | 103 | 7 | 9 |
-| bit 31 | 97 | 8 | 10 |
+| 0 | none | 34 | 39 |
+| bit 29 | 99 | 5 | 10 |
+| bit 30 | 98 | 6 | 11 |
+| bit 27 | 103 | 7 | 12 |
+| bit 31 | 97 | 8 | 13 |
 
 This shows why a test that starts at 34 alone is insufficient. It does
 not identify those bits with physical faults.
@@ -98,7 +113,9 @@ graphics callback instead leaves the previous word untouched.**
 The host supplies a synthetic ring, initialized objects, inactive
 optional store history, a successful lock boundary, service-copy layout,
 locale and GUI storage. Only the isolated candidate test starts at
-descriptor 47 and supplies the view gate. The full group replay stops
-before notification flush. Caller guards before `0x901FA90E`,
-scheduling, a physical lens event, A-to-B transport, cold boot and
-the first visible LCD frame remain outside this proof.
+descriptor 47 and supplies the view gate. The standalone priority controls
+start after taking the group lock and stop before the flush. The joint
+test in [the group report](d3300-c102-info-group.md) also exercises the
+empty flush. The supplied view state, task scheduling, a physical lens
+event, A-to-B transport, cold boot and the first visible LCD frame remain
+outside this proof.

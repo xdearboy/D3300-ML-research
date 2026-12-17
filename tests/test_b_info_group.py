@@ -43,20 +43,23 @@ class JointGate(unittest.TestCase):
                     self.assertEqual(status, 0xF0000009)
                     continue  # Discard decoder-error inputs; a zero value alone is not valid evidence.
                 self.assertEqual(status, 0xF0000000)
-                bank = publish_group(data, normalized)
+                bank = publish_group(data, normalized, snapshot=snapshot)
                 raw = struct.unpack_from("<I", bank, VALUE-STORAGE)[0]
                 prop = normalize(data, read_key(data, pointer, obj, raw)["output"])
                 self.assertEqual(prop, FIRST+selectors[bits])
                 self.assertEqual(fetch(data, struct.unpack_from("<I", bank, BANK-STORAGE)[0]), 2)
-                index, _ = scan(data, bank)
-                self.assertEqual(index, 34)
+                index, reads = scan(data, bank)
+                self.assertEqual((index, reads), (34, 39))
                 # Isolate row 45 even for denied gates: supply the strongest possible row-44
                 # result, not a claim that row 44 itself would run in those views.
                 candidate = query(data, index)
                 self.assertEqual(candidate, 0x7800005C)
                 steps = row45(data, cb, cache=prop, status=candidate, language=15)
                 self.assertEqual(steps, 536 if bits in (0, 24) else 68)
-                if steps == 536:
+                # A second execution starts with no cached property and reads the actual bank.
+                uncached = row45(data, cb, bank=bank, status=candidate, language=15)
+                if bits in (0, 24):
+                    self.assertEqual(uncached, 860 if bits == 0 else 930)
                     allowed.append(bits)
         self.assertEqual(allowed, [0, 24])
 
