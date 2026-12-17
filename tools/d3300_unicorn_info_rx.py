@@ -222,10 +222,12 @@ class Reception(Storage):
         obj = u32(self.data, RECEIVERS+kind*4)
         wake = ((RX_POST, 0x90168B6A, 0),)
         group = LOCK[:1]+((0x9013291C, 0x90169848, OK),)*5+((0x901329D8, 0x90166286, OK),)+LOCK[1:]
+        # A bound selector posts through the stock port wrapper before the post-hook.
+        direct = QUEUE if self.mem.read(PIPE, 4, 0) else ()
         calls = {
-            3: ((0x9016620E, 0x9019ECC0, OK),)+POST_SWITCH*2+LOCK+LOCK[:1]+wake+LOCK[1:],
-            24: LOCK*2,
-            45: group,
+            3: ((0x9016620E, 0x9019ECC0, OK),)+POST_SWITCH*2+direct+LOCK+LOCK[:1]+wake+LOCK[1:],
+            24: direct+LOCK*2,
+            45: group+direct,
             17: POST_SWITCH*3+((0x90045BA4, 0x9019B2EC, OK), (0x9017AA68, 0x900FD1E0, OK)),
         }
         self.input = FRAMES[kind]  # logger assertion only
@@ -265,24 +267,27 @@ class Reception(Storage):
         assert_equal((self.posts, self.events, self.mem.read(CNT, 4, 0)), ([], [], 0), "pending records")
         for _ in self.order:
             self.consume()
+        have_info, have_risc = 45 in self.order, 24 in self.order
+        expected_changes = [44, 47, 48, 823, 80] if have_info else []
         assert_equal((self.handled, self.tx, self.changes),
-                     (list(self.order), [(1, 1), (16, 31)], [44, 47, 48, 823, 80]), "stock dispatch")
+                     (list(self.order), [(1, 1), (16, 31)], expected_changes), "stock dispatch")
         assert_equal((self.state(42), self.state(25), self.mem.read(kr.CELL, 4, 0), self.mem.read(RAM+60, 4, 0)),
-                     (1, 0xFFFFFFFF, 1, 1), "switch and property state")
+                     (1, 0xFFFFFFFF, 1, int(have_info)), "switch and property state")
         assert_equal(self.posts, [], "no early port posts")
         ready = 3 in self.order
-        expected = (0, PIPE+104, PIPE+200 if ready else 0, PIPE+488)
+        expected = (0, PIPE+104 if have_risc else 0, PIPE+200 if ready else 0,
+                    PIPE+488 if have_info else 0)
         assert_equal(tuple(self.mem.read(PIPE+i, 4, 0) for i in (0, 24, 36, 80)), expected, "unbound buffer")
         hooks = ((0x90241394, 0x902415CE, OK), (0x90241398, 0x902415D2, OK))
         wait = ((RX_WAIT, 0x90168B3E, 0), (0x90225F80, 0x90168B16, 0))
         ports = ((0x902414C2, 0x902415DA, OK), (0x902414D6, 0x902415DE, OK))
-        steps = QUEUE*(3 if ready else 2)+hooks+(wait+ports if ready else ())
+        steps = QUEUE*(int(have_risc)+int(ready)+int(have_info))+hooks+(wait+ports if ready else ())
         cpu, path = self.walk(0x902415C4, (BUS,), steps, stop=0x902415E8 if ready else RX_WAIT)
         seen(path, 0x9024134A, 0x90323B6C, 0x900FA9F0, 0x9029BE70, 0x9029BE3C, 0x9024134E,
              0x90323B92, 0x900FA92C, 0x90168B2A)
         risc = pack(0x20061A00, 0, 0, 0x6000001A, 0x103)+bytes(12)
         power = pack(0x20061A00, 3, 0, 0x6000001A, 0x201)+bytes(12)
-        messages = [risc, power, info] if ready else [risc, info]
+        messages = ([risc] if have_risc else [])+([power] if ready else [])+([info] if have_info else [])
         assert_equal(self.posts, [(SYS_PORT, m) for m in messages], "deferred order")
         if ready:
             seen(path, 0x90168B04, 0x902415D6, 0x902415DE)

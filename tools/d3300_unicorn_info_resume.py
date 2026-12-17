@@ -268,7 +268,6 @@ def scenario(data, sample, order, switch42=1, switch25=0):
 
 
 def rollout(p, summary, packet, order, release_message, release_stops=RELEASE):
-    switch42, switch25 = p.switches[42], p.switches[25]
     cpu, path = p.system(release_message, release_stops)
     seen(path, 0x9032C276, 0x90326168, 0x9032C4BC, 0x90322068, 0x90327A70,
          0x902414FE, 0x903248B4, 0x9032461C, 0x900F03BE, 0x900F03A4, 0x90024C36)
@@ -302,6 +301,12 @@ def rollout(p, summary, packet, order, release_message, release_stops=RELEASE):
         seen(path, 0x9032948E, 0x90328344, 0x903284A6)
         assert_equal((peek(cpu, AP+944), peek(cpu, AP+632), len(p.wire)),
                      (0, AP+364, len(ids)), "timer without record message")
+    return finish_rollout(p, summary, packet, order, modes, ids)
+
+
+def finish_rollout(p, summary, packet, order, modes, ids):
+    """Allow a real delayed KR record to arrive after the Suspend timer."""
+    switch42, switch25 = p.switches[42], p.switches[25]
     end = None
     if order != "missing":
         trigger = p.supplied(204) if order in ("early", "preinit") else packet

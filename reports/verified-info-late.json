@@ -1,0 +1,226 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "cases": [
+    {
+      "delayed": 3,
+      "post_order": [
+        0,
+        12,
+        3,
+        "0x20030071",
+        "0x20030060",
+        "0x10061A67",
+        "0x10010401"
+      ],
+      "checkpoints": [
+        {
+          "state": "KRCCWKUP",
+          "rx": [
+            45,
+            24,
+            17
+          ],
+          "flags": "000000",
+          "latch": 0,
+          "44": 1,
+          "wakes": 0,
+          "timer_forwards": 0,
+          "ui_starts": 0,
+          "steps": 29101
+        },
+        {
+          "state": "release",
+          "rx": [
+            45,
+            24,
+            17,
+            3
+          ],
+          "flags": "111111",
+          "latch": 1,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 0,
+          "ui_starts": 0,
+          "steps": 48811
+        },
+        {
+          "state": "foreground gate",
+          "rx": [
+            45,
+            24,
+            17,
+            3
+          ],
+          "flags": "111111",
+          "latch": 1,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 1,
+          "ui_starts": 2,
+          "steps": 76687
+        }
+      ],
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 76687,
+      "pc_sha256_le32": "8329033d26d1d3e25728e088990a53ed0fa8b895ed1b547e4ed755cd65c9531b"
+    },
+    {
+      "delayed": 24,
+      "post_order": [
+        3,
+        12,
+        "0x20030071",
+        0,
+        "0x20030060",
+        "0x10061A67",
+        "0x10010401"
+      ],
+      "checkpoints": [
+        {
+          "state": "PreInit",
+          "rx": [
+            45,
+            3,
+            17
+          ],
+          "flags": "000001",
+          "latch": 1,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 0,
+          "ui_starts": 0,
+          "steps": 38972
+        },
+        {
+          "state": "release",
+          "rx": [
+            45,
+            3,
+            17,
+            24
+          ],
+          "flags": "111111",
+          "latch": 1,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 0,
+          "ui_starts": 0,
+          "steps": 48801
+        },
+        {
+          "state": "foreground gate",
+          "rx": [
+            45,
+            3,
+            17,
+            24
+          ],
+          "flags": "111111",
+          "latch": 1,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 1,
+          "ui_starts": 2,
+          "steps": 76677
+        }
+      ],
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 76677,
+      "pc_sha256_le32": "aca6c4bfe4b330cf31339b48ac036a1c896b818aa2d9e037b1f7bc71595bd8d4"
+    },
+    {
+      "delayed": 45,
+      "post_order": [
+        0,
+        3,
+        "0x20030071",
+        "0x20030060",
+        "0x10061A67",
+        "0x10010401",
+        12
+      ],
+      "checkpoints": [
+        {
+          "state": "release",
+          "rx": [
+            24,
+            3,
+            17
+          ],
+          "flags": "111111",
+          "latch": 0,
+          "44": 0,
+          "wakes": 1,
+          "timer_forwards": 0,
+          "ui_starts": 0,
+          "steps": 33163
+        },
+        {
+          "state": "Suspend after timer",
+          "rx": [
+            24,
+            3,
+            17
+          ],
+          "flags": "111111",
+          "latch": 0,
+          "44": 0,
+          "wakes": 1,
+          "timer_forwards": 1,
+          "ui_starts": 1,
+          "steps": 53285
+        },
+        {
+          "state": "record queued",
+          "rx": [
+            24,
+            3,
+            17,
+            45
+          ],
+          "flags": "111111",
+          "latch": 0,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 1,
+          "ui_starts": 1,
+          "steps": 67898
+        },
+        {
+          "state": "foreground gate",
+          "rx": [
+            24,
+            3,
+            17,
+            45
+          ],
+          "flags": "111111",
+          "latch": 1,
+          "44": 1,
+          "wakes": 1,
+          "timer_forwards": 1,
+          "ui_starts": 2,
+          "steps": 77411
+        }
+      ],
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 77411,
+      "pc_sha256_le32": "3078770d42170545ba7dc6577ac753ccdb900bde4fd7a23d76ebbed03ff3776c"
+    }
+  ]
+}

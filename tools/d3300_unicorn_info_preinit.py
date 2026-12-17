@@ -209,6 +209,9 @@ class Preinit(Probe):
         self.finish_preinit()
 
     def finish_preinit(self):
+        # A delayed InfoDispData record may leave this latch clear through Release.
+        latch = self.mem.read(AP+944, 4, 0)
+        assert_equal(latch in (0, 1), True, "initial latch value")
         request, = self.messages(KR_PORT)
         assert_equal(request, pack(0x61A67, 0, 0, 0x6000001A, SYS_PORT)+bytes(12), "callback address")
         put(self.mem, C, request)
@@ -220,7 +223,7 @@ class Preinit(Probe):
         seen(path, 0x9032C1EC, 0x9032C1F2, 0x9032C0A2, 0x9032C0BC, 0x9032C03C, 0x9032BFC2,
              0x9032C056, 0x90241470, 0x90323ABC, 0x90326168, 0x9032C24E)
         self.check("111111")
-        assert_equal((peek(cpu, AP+944), peek(cpu, SYS+108)), (1, 0x915402C8), "latched in Release")
+        assert_equal((peek(cpu, AP+944), peek(cpu, SYS+108)), (latch, 0x915402C8), "latch preserved through Release")
         assert_equal(self.messages(JF_PORT), [pack(0x20030001, 0, 0, 0x30000000, OK)+bytes(12)],
                      "SYSC completion")
 

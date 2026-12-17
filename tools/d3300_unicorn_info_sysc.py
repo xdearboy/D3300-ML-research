@@ -104,6 +104,21 @@ class Bind(Reception):
             self.service = [cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}")) for i in range(15)]
         return cpu, path
 
+    def continue_frame(self, pc, regs, stops, stop=RET):
+        """Run a suspended Thumb frame with a preserved host register/stack snapshot."""
+        path = []
+        for target, lr, result in stops:
+            cpu, arm, trace = run_cpu(self.mem, regs, pc, target, self.windows, limit=8000)
+            path.extend(trace)
+            regs = returned(self.mem, cpu, arm, result, lr)
+            self.boundary(cpu, arm, target, lr)
+            pc = lr
+        cpu, arm, trace = run_cpu(self.mem, regs, pc, stop, self.windows, limit=8000)
+        path.extend(trace)
+        returned(self.mem, cpu, arm, 0, RET, at_call=True)
+        self.trace.extend(path)
+        return cpu, path
+
     def register(self):
         assert_equal(self.service is not None, True, "must reach the service call after KRCCWKUP")
         for owner, _ in SUBSCRIBERS:
@@ -112,17 +127,7 @@ class Bind(Reception):
         assert_equal(self.mem.read(WMA+56, 1, 0), 0, "WMA state before activation")
         before = len(self.posts)
         # Resume at the exact BLX, not a fresh entry with guessed arguments.
-        pc, regs, path = 0x902415E8, self.service, []
-        for target, lr, result in SETUP:
-            cpu, arm, trace = run_cpu(self.mem, regs, pc, target, self.windows, limit=8000)
-            path.extend(trace)
-            regs = returned(self.mem, cpu, arm, result, lr)
-            self.boundary(cpu, arm, target, lr)
-            pc = lr
-        cpu, arm, trace = run_cpu(self.mem, regs, pc, RET, self.windows, limit=8000)
-        path.extend(trace)
-        returned(self.mem, cpu, arm, 0, RET, at_call=True)
-        self.trace.extend(path)
+        cpu, path = self.continue_frame(0x902415E8, self.service, SETUP)
         self.service = None
         seen(path, 0x9032614E, 0x900ECE8E, 0x90326160, 0x9031FBF2, 0x90326FFC, 0x90326DBE,
              0x90326F62, 0x9032EAEE, 0x90326FE6, 0x90320026, 0x902416E8, 0x90323232,
