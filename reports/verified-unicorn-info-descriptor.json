@@ -1,0 +1,647 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "setup": {
+    "boot_plugin_slot": {
+      "rom": "0x91532D28",
+      "file_offset": "0x01512D28"
+    },
+    "boot_initializer": {
+      "rom": "0x90021528",
+      "file_offset": "0x00001528"
+    },
+    "gui_entry": {
+      "class": "CGUICEntry",
+      "vtable": {
+        "rom": "0x91515E84",
+        "file_offset": "0x014F5E84"
+      },
+      "rtti": {
+        "rom": "0x91500AC8",
+        "file_offset": "0x014E0AC8"
+      },
+      "name": {
+        "rom": "0x91508A01",
+        "file_offset": "0x014E8A01"
+      },
+      "slots": [
+        {
+          "rom": "0x91515E88",
+          "file_offset": "0x014F5E88",
+          "words": [
+            "0x9003E8BD"
+          ],
+          "observed": "CGUICEntry +0x4"
+        }
+      ]
+    },
+    "descriptor_literal": {
+      "rom": "0x9002160C",
+      "file_offset": "0x0000160C"
+    },
+    "descriptor_source": {
+      "rom": "0x91253D9C",
+      "file_offset": "0x01233D9C"
+    },
+    "copy_call": {
+      "rom": "0x9012AEE2",
+      "file_offset": "0x0010AEE2"
+    },
+    "destination": "0x103851C8",
+    "span": 96,
+    "external_actions_reset_copy": [
+      "0x916A73A0",
+      "0x1011D420",
+      "0x00028B3C"
+    ]
+  },
+  "descriptors": [
+    {
+      "predicate": 5,
+      "row": {
+        "rom": "0x91691BB4",
+        "file_offset": "0x01671BB4"
+      },
+      "row_type": 4,
+      "resource": 278,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x91255354",
+          "file_offset": "0x01235354"
+        },
+        "state_descriptor": {
+          "rom": "0x9124B8EC",
+          "file_offset": "0x0122B8EC"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 364,
+        "table_row": {
+          "rom": "0x91255354",
+          "file_offset": "0x01235354"
+        },
+        "state_descriptor": {
+          "rom": "0x9124B8FC",
+          "file_offset": "0x0122B8FC"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    },
+    {
+      "predicate": 9,
+      "row": {
+        "rom": "0x91691C54",
+        "file_offset": "0x01671C54"
+      },
+      "row_type": 1,
+      "resource": 639,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x91256F88",
+          "file_offset": "0x01236F88"
+        },
+        "state_descriptor": {
+          "rom": "0x9124F3DC",
+          "file_offset": "0x0122F3DC"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 825,
+        "table_row": {
+          "rom": "0x91256F88",
+          "file_offset": "0x01236F88"
+        },
+        "state_descriptor": {
+          "rom": "0x9124F3EC",
+          "file_offset": "0x0122F3EC"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    },
+    {
+      "predicate": 10,
+      "row": {
+        "rom": "0x91691C7C",
+        "file_offset": "0x01671C7C"
+      },
+      "row_type": 1,
+      "resource": 640,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x91256F9C",
+          "file_offset": "0x01236F9C"
+        },
+        "state_descriptor": {
+          "rom": "0x9124F3FC",
+          "file_offset": "0x0122F3FC"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 826,
+        "table_row": {
+          "rom": "0x91256F9C",
+          "file_offset": "0x01236F9C"
+        },
+        "state_descriptor": {
+          "rom": "0x9124F40C",
+          "file_offset": "0x0122F40C"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    },
+    {
+      "predicate": 32,
+      "row": {
+        "rom": "0x91691FEC",
+        "file_offset": "0x01671FEC"
+      },
+      "row_type": 1,
+      "resource": 641,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x91256FB0",
+          "file_offset": "0x01236FB0"
+        },
+        "state_descriptor": {
+          "rom": "0x9124F41C",
+          "file_offset": "0x0122F41C"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 827,
+        "table_row": {
+          "rom": "0x91256FB0",
+          "file_offset": "0x01236FB0"
+        },
+        "state_descriptor": {
+          "rom": "0x9124F42C",
+          "file_offset": "0x0122F42C"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    },
+    {
+      "predicate": 46,
+      "row": {
+        "rom": "0x9169221C",
+        "file_offset": "0x0167221C"
+      },
+      "row_type": 1,
+      "resource": 288,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x9125541C",
+          "file_offset": "0x0123541C"
+        },
+        "state_descriptor": {
+          "rom": "0x9124BA2C",
+          "file_offset": "0x0122BA2C"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 374,
+        "table_row": {
+          "rom": "0x9125541C",
+          "file_offset": "0x0123541C"
+        },
+        "state_descriptor": {
+          "rom": "0x9124BA3C",
+          "file_offset": "0x0122BA3C"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    },
+    {
+      "predicate": 47,
+      "row": {
+        "rom": "0x91692244",
+        "file_offset": "0x01672244"
+      },
+      "row_type": 1,
+      "resource": 289,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x91255430",
+          "file_offset": "0x01235430"
+        },
+        "state_descriptor": {
+          "rom": "0x9124BA4C",
+          "file_offset": "0x0122BA4C"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 375,
+        "table_row": {
+          "rom": "0x91255430",
+          "file_offset": "0x01235430"
+        },
+        "state_descriptor": {
+          "rom": "0x9124BA5C",
+          "file_offset": "0x0122BA5C"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    },
+    {
+      "predicate": 83,
+      "row": {
+        "rom": "0x916927E4",
+        "file_offset": "0x016727E4"
+      },
+      "row_type": 4,
+      "resource": 954,
+      "entry": {
+        "state": 0,
+        "event": 0,
+        "group": 0,
+        "table_row": {
+          "rom": "0x91258824",
+          "file_offset": "0x01238824"
+        },
+        "state_descriptor": {
+          "rom": "0x912520EC",
+          "file_offset": "0x012320EC"
+        },
+        "event_record": {
+          "rom": "0x912451B4",
+          "file_offset": "0x012251B4"
+        },
+        "command_words": {
+          "rom": "0x912413C4",
+          "file_offset": "0x012213C4"
+        },
+        "encoded_event": "0x00000500"
+      },
+      "active": {
+        "state": 1,
+        "event": 2,
+        "group": 921,
+        "table_row": {
+          "rom": "0x91258824",
+          "file_offset": "0x01238824"
+        },
+        "state_descriptor": {
+          "rom": "0x912520FC",
+          "file_offset": "0x012320FC"
+        },
+        "event_record": {
+          "rom": "0x91244330",
+          "file_offset": "0x01224330"
+        },
+        "command_words": {
+          "rom": "0x91240B38",
+          "file_offset": "0x01220B38"
+        },
+        "encoded_event": "0x00000301"
+      }
+    }
+  ],
+  "shared_actions": {
+    "entry": [
+      {
+        "word": "0x00000218",
+        "slot": {
+          "rom": "0x916A965C",
+          "file_offset": "0x0168965C",
+          "ram": "0x1011F6DC"
+        },
+        "target": {
+          "rom": "0x903CBCC4",
+          "file_offset": "0x003ABCC4",
+          "runtime": "0x903CBCC4"
+        }
+      },
+      {
+        "word": "0x00000023",
+        "slot": {
+          "rom": "0x91668394",
+          "file_offset": "0x01648394",
+          "ram": "0x100DE034"
+        },
+        "target": {
+          "rom": "0x9165ED70",
+          "file_offset": "0x0163ED70",
+          "runtime": "0x100D4A10"
+        }
+      },
+      {
+        "word": "0x00000025",
+        "slot": {
+          "rom": "0x9166839C",
+          "file_offset": "0x0164839C",
+          "ram": "0x100DE03C"
+        },
+        "target": {
+          "rom": "0x9165F114",
+          "file_offset": "0x0163F114",
+          "runtime": "0x100D4DB4"
+        }
+      },
+      {
+        "word": "0x000000BB",
+        "slot": {
+          "rom": "0x916A90E8",
+          "file_offset": "0x016890E8",
+          "ram": "0x1011F168"
+        },
+        "target": {
+          "rom": "0x903B39B0",
+          "file_offset": "0x003939B0",
+          "runtime": "0x903B39B0"
+        }
+      },
+      {
+        "word": "0x0000A001",
+        "transition": 1,
+        "nested_event": 2
+      }
+    ],
+    "active": [
+      {
+        "word": "0x00000004",
+        "slot": {
+          "rom": "0x91668318",
+          "file_offset": "0x01648318",
+          "ram": "0x100DDFB8"
+        },
+        "target": {
+          "rom": "0x9165E974",
+          "file_offset": "0x0163E974",
+          "runtime": "0x100D4614"
+        }
+      },
+      {
+        "word": "0x0000002E",
+        "slot": {
+          "rom": "0x916683C0",
+          "file_offset": "0x016483C0",
+          "ram": "0x100DE060"
+        },
+        "target": {
+          "rom": "0x9165E5B8",
+          "file_offset": "0x0163E5B8",
+          "runtime": "0x100D4258"
+        }
+      },
+      {
+        "word": "0x00000002",
+        "slot": {
+          "rom": "0x91668310",
+          "file_offset": "0x01648310",
+          "ram": "0x100DDFB0"
+        },
+        "target": {
+          "rom": "0x9165E6E4",
+          "file_offset": "0x0163E6E4",
+          "runtime": "0x100D4384"
+        }
+      }
+    ]
+  },
+  "resource_150_control": {
+    "resource": 150,
+    "state": 0,
+    "event": 0,
+    "group": 0,
+    "table_row": {
+      "rom": "0x91254954",
+      "file_offset": "0x01234954"
+    },
+    "state_descriptor": {
+      "rom": "0x9124A1DC",
+      "file_offset": "0x0122A1DC"
+    },
+    "event_record": {
+      "rom": "0x912442F0",
+      "file_offset": "0x012242F0"
+    },
+    "command_words": {
+      "rom": "0x91240B28",
+      "file_offset": "0x01220B28"
+    },
+    "commands": [
+      {
+        "word": "0x00000023",
+        "slot": {
+          "rom": "0x91668394",
+          "file_offset": "0x01648394",
+          "ram": "0x100DE034"
+        },
+        "target": {
+          "rom": "0x9165ED70",
+          "file_offset": "0x0163ED70",
+          "runtime": "0x100D4A10"
+        }
+      },
+      {
+        "word": "0x00000025",
+        "slot": {
+          "rom": "0x9166839C",
+          "file_offset": "0x0164839C",
+          "ram": "0x100DE03C"
+        },
+        "target": {
+          "rom": "0x9165F114",
+          "file_offset": "0x0163F114",
+          "runtime": "0x100D4DB4"
+        }
+      },
+      {
+        "word": "0x000000BB",
+        "slot": {
+          "rom": "0x916A90E8",
+          "file_offset": "0x016890E8",
+          "ram": "0x1011F168"
+        },
+        "target": {
+          "rom": "0x903B39B0",
+          "file_offset": "0x003939B0",
+          "runtime": "0x903B39B0"
+        }
+      },
+      {
+        "word": "0x0000A001",
+        "transition": 1,
+        "nested_event": 2
+      }
+    ],
+    "encoded_event": "0x00000400"
+  },
+  "first_dispatch": [
+    {
+      "resource": 278,
+      "state": 0,
+      "event": 0,
+      "instructions": 49,
+      "dispatch_pc": "0x100A8BA0",
+      "stopped_before": "0x903CBCC4"
+    },
+    {
+      "resource": 278,
+      "state": 1,
+      "event": 2,
+      "instructions": 33,
+      "dispatch_pc": "0x100A8BA0",
+      "stopped_before": "0x100D4614"
+    },
+    {
+      "resource": 150,
+      "state": 0,
+      "event": 0,
+      "instructions": 49,
+      "dispatch_pc": "0x100A8BA0",
+      "stopped_before": "0x100D4A10"
+    }
+  ],
+  "early_callback": {
+    "slot": "0x103851C0",
+    "installed_thumb": "0x9012AE55",
+    "setup_instructions": 9,
+    "callback_instructions": 17,
+    "called_text_store": {
+      "rom": "0x90165BC6",
+      "file_offset": "0x00145BC6"
+    },
+    "result": "two CGUICText scratch pointers; no LCD submission"
+  },
+  "no_registry_guard": "unmapped/protected memory at 0x103851CC (4 bytes), PC=0x100A8BD0",
+  "caps": {
+    "instructions": 512,
+    "seconds": 0.25
+  },
+  "limits": "Actual ROM-backed event actions resolved; CPU stops before first action body. The active-state call is separately seeded, not a reconstructed cold boot or scanout."
+}

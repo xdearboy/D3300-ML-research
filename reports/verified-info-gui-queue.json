@@ -1,0 +1,626 @@
+{
+  "format": 1,
+  "artifact": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "classes": [
+    {
+      "class": "CGUICEntry",
+      "vtable": {
+        "rom": "0x91515E84",
+        "file_offset": "0x014F5E84"
+      },
+      "rtti": {
+        "rom": "0x91500AC8",
+        "file_offset": "0x014E0AC8"
+      },
+      "name": {
+        "rom": "0x91508A01",
+        "file_offset": "0x014E8A01"
+      },
+      "slots": [
+        {
+          "rom": "0x91515E94",
+          "file_offset": "0x014F5E94",
+          "words": [
+            "0x9003EA9D"
+          ],
+          "observed": "CGUICEntry +0x10"
+        },
+        {
+          "rom": "0x91515EA0",
+          "file_offset": "0x014F5EA0",
+          "words": [
+            "0x9003EE15"
+          ],
+          "observed": "CGUICEntry +0x1c"
+        }
+      ]
+    },
+    {
+      "class": "CGUICView",
+      "vtable": {
+        "rom": "0x9154ADC8",
+        "file_offset": "0x0152ADC8"
+      },
+      "rtti": {
+        "rom": "0x915085FC",
+        "file_offset": "0x014E85FC"
+      },
+      "name": {
+        "rom": "0x9151558A",
+        "file_offset": "0x014F558A"
+      },
+      "slots": [
+        {
+          "rom": "0x9154ADFC",
+          "file_offset": "0x0152ADFC",
+          "words": [
+            "0x900EEAE7"
+          ],
+          "observed": "CGUICView +0x34"
+        },
+        {
+          "rom": "0x9154AE20",
+          "file_offset": "0x0152AE20",
+          "words": [
+            "0x900EF71F"
+          ],
+          "observed": "CGUICView +0x58"
+        }
+      ]
+    },
+    {
+      "class": "CGUICChildView",
+      "vtable": {
+        "rom": "0x91519AC4",
+        "file_offset": "0x014F9AC4"
+      },
+      "rtti": {
+        "rom": "0x9150175C",
+        "file_offset": "0x014E175C"
+      },
+      "name": {
+        "rom": "0x9150988D",
+        "file_offset": "0x014E988D"
+      },
+      "slots": [
+        {
+          "rom": "0x91519AFC",
+          "file_offset": "0x014F9AFC",
+          "words": [
+            "0x9012EC61"
+          ],
+          "observed": "CGUICChildView +0x38"
+        },
+        {
+          "rom": "0x91519B00",
+          "file_offset": "0x014F9B00",
+          "words": [
+            "0x9012ED8B"
+          ],
+          "observed": "CGUICChildView +0x3c"
+        }
+      ]
+    },
+    {
+      "class": "CGUICTask",
+      "vtable": {
+        "rom": "0x9154AD48",
+        "file_offset": "0x0152AD48"
+      },
+      "rtti": {
+        "rom": "0x915085E4",
+        "file_offset": "0x014E85E4"
+      },
+      "name": {
+        "rom": "0x91515574",
+        "file_offset": "0x014F5574"
+      },
+      "slots": [
+        {
+          "rom": "0x9154AD58",
+          "file_offset": "0x0152AD58",
+          "words": [
+            "0x900EE2FD"
+          ],
+          "observed": "CGUICTask +0x10"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "rom": "0x9154AEC4",
+      "file_offset": "0x0152AEC4",
+      "words": [
+        "0x9154ADC8"
+      ],
+      "observed": "CGUICView primary table via default constructor"
+    },
+    {
+      "rom": "0x91519B60",
+      "file_offset": "0x014F9B60",
+      "words": [
+        "0x91519AC4"
+      ],
+      "observed": "CGUICChildView primary table via default constructor"
+    },
+    {
+      "rom": "0x91519B4C",
+      "file_offset": "0x014F9B4C",
+      "words": [
+        "0x9012F4F3",
+        "0x9012F6F1"
+      ],
+      "observed": "callback interface +0x10 and +0x14"
+    }
+  ],
+  "literals": [
+    {
+      "rom": "0x900E8BA4",
+      "file_offset": "0x000C8BA4",
+      "literal": {
+        "rom": "0x900E8BBC",
+        "file_offset": "0x000C8BBC"
+      },
+      "value": "0x10342B88",
+      "observed": "CGUICEntry singleton accessor"
+    },
+    {
+      "rom": "0x900E8BA8",
+      "file_offset": "0x000C8BA8",
+      "literal": {
+        "rom": "0x900E8BBC",
+        "file_offset": "0x000C8BBC"
+      },
+      "value": "0x10342B88",
+      "observed": "initializer constructs the same entry"
+    },
+    {
+      "rom": "0x9003E6F0",
+      "file_offset": "0x0001E6F0",
+      "literal": {
+        "rom": "0x9003EAF0",
+        "file_offset": "0x0001EAF0"
+      },
+      "value": "0x91515E84",
+      "observed": "CGUICEntry vtable"
+    },
+    {
+      "rom": "0x9003E714",
+      "file_offset": "0x0001E714",
+      "literal": {
+        "rom": "0x9003EAF4",
+        "file_offset": "0x0001EAF4"
+      },
+      "value": "0x900EEA05",
+      "observed": "three embedded CGUICView objects"
+    },
+    {
+      "rom": "0x900EE90A",
+      "file_offset": "0x000CE90A",
+      "literal": {
+        "rom": "0x900EED08",
+        "file_offset": "0x000CED08"
+      },
+      "value": "0x9154AEC4",
+      "observed": "CGUICView default table descriptor"
+    },
+    {
+      "rom": "0x900EE938",
+      "file_offset": "0x000CE938",
+      "literal": {
+        "rom": "0x900EED14",
+        "file_offset": "0x000CED14"
+      },
+      "value": "0x9012EBC1",
+      "observed": "three CGUICChildView objects per parent"
+    },
+    {
+      "rom": "0x9012EB4A",
+      "file_offset": "0x0010EB4A",
+      "literal": {
+        "rom": "0x9012EF28",
+        "file_offset": "0x0010EF28"
+      },
+      "value": "0x91519B60",
+      "observed": "CGUICChildView default table descriptor"
+    },
+    {
+      "rom": "0x9012EB50",
+      "file_offset": "0x0010EB50",
+      "literal": {
+        "rom": "0x9012EF30",
+        "file_offset": "0x0010EF30"
+      },
+      "value": "0x91519B3C",
+      "observed": "secondary callback interface written at +4"
+    },
+    {
+      "rom": "0x9012ED4E",
+      "file_offset": "0x0010ED4E",
+      "literal": {
+        "rom": "0x9012EF3C",
+        "file_offset": "0x0010EF3C"
+      },
+      "value": "0x0006340B",
+      "observed": "child +0x38 command"
+    },
+    {
+      "rom": "0x9012ED50",
+      "file_offset": "0x0010ED50",
+      "literal": {
+        "rom": "0x9012EF40",
+        "file_offset": "0x0010EF40"
+      },
+      "value": "0x60000034",
+      "observed": "GUI service identifier"
+    },
+    {
+      "rom": "0x9012EE7E",
+      "file_offset": "0x0010EE7E",
+      "literal": {
+        "rom": "0x9012EF3C",
+        "file_offset": "0x0010EF3C"
+      },
+      "value": "0x0006340B",
+      "observed": "child +0x3C command base"
+    },
+    {
+      "rom": "0x9012EE86",
+      "file_offset": "0x0010EE86",
+      "literal": {
+        "rom": "0x9012EF40",
+        "file_offset": "0x0010EF40"
+      },
+      "value": "0x60000034",
+      "observed": "same GUI service identifier"
+    },
+    {
+      "rom": "0x900EE306",
+      "file_offset": "0x000CE306",
+      "literal": {
+        "rom": "0x900EE6DC",
+        "file_offset": "0x000CE6DC"
+      },
+      "value": "0x00063410",
+      "observed": "GUI task high/low split"
+    },
+    {
+      "rom": "0x900EE31A",
+      "file_offset": "0x000CE31A",
+      "literal": {
+        "rom": "0x900EE6E0",
+        "file_offset": "0x000CE6E0"
+      },
+      "value": "0xFFF9CC00",
+      "observed": "subtract 0x00063400 for low commands"
+    },
+    {
+      "rom": "0x902BCCAC",
+      "file_offset": "0x0029CCAC",
+      "literal": {
+        "rom": "0x902BCCBC",
+        "file_offset": "0x0029CCBC"
+      },
+      "value": "0x1038512C",
+      "observed": "surface-path callback table (runtime)"
+    },
+    {
+      "rom": "0x9012F6CA",
+      "file_offset": "0x0010F6CA",
+      "literal": {
+        "rom": "0x9012F7F4",
+        "file_offset": "0x0010F7F4"
+      },
+      "value": "0x20063412",
+      "observed": "separate +0x3C handler completion record"
+    },
+    {
+      "rom": "0x9012F6CC",
+      "file_offset": "0x0010F6CC",
+      "literal": {
+        "rom": "0x9012F7F8",
+        "file_offset": "0x0010F7F8"
+      },
+      "value": "0x60000034",
+      "observed": "completion record service identifier"
+    }
+  ],
+  "dispatch": [
+    {
+      "rom": "0x9003EE1C",
+      "file_offset": "0x0001EE1C",
+      "index": 0,
+      "target": {
+        "rom": "0x9003EE26",
+        "file_offset": "0x0001EE26"
+      }
+    },
+    {
+      "rom": "0x900EE322",
+      "file_offset": "0x000CE322",
+      "index": 11,
+      "target": {
+        "rom": "0x900EE508",
+        "file_offset": "0x000CE508"
+      }
+    },
+    {
+      "rom": "0x900EE344",
+      "file_offset": "0x000CE344",
+      "index": 2,
+      "target": {
+        "rom": "0x900EE516",
+        "file_offset": "0x000CE516"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "rom": "0x900E8BAC",
+      "file_offset": "0x000C8BAC",
+      "target": {
+        "rom": "0x9003E6F0",
+        "file_offset": "0x0001E6F0"
+      },
+      "observed": "construct singleton CGUICEntry"
+    },
+    {
+      "rom": "0x900EEA06",
+      "file_offset": "0x000CEA06",
+      "target": {
+        "rom": "0x900EE904",
+        "file_offset": "0x000CE904"
+      },
+      "observed": "CGUICView zero-VTT constructor wrapper"
+    },
+    {
+      "rom": "0x9012EBC2",
+      "file_offset": "0x0010EBC2",
+      "target": {
+        "rom": "0x9012EB44",
+        "file_offset": "0x0010EB44"
+      },
+      "observed": "CGUICChildView zero-VTT constructor wrapper"
+    },
+    {
+      "rom": "0x901FAFD4",
+      "file_offset": "0x001DAFD4",
+      "target": {
+        "rom": "0x900E8BA4",
+        "file_offset": "0x000C8BA4"
+      },
+      "observed": "ordinary INFO obtains CGUICEntry singleton"
+    },
+    {
+      "rom": "0x901FA624",
+      "file_offset": "0x001DA624",
+      "target": {
+        "rom": "0x90263C4A",
+        "file_offset": "0x00243C4A"
+      },
+      "observed": "resource ID stored in payload word 0"
+    },
+    {
+      "rom": "0x900EE508",
+      "file_offset": "0x000CE508",
+      "target": {
+        "rom": "0x900EE696",
+        "file_offset": "0x000CE696"
+      },
+      "observed": "0x0006340B queue handler"
+    },
+    {
+      "rom": "0x900EE516",
+      "file_offset": "0x000CE516",
+      "target": {
+        "rom": "0x900EE6B6",
+        "file_offset": "0x000CE6B6"
+      },
+      "observed": "0x00063415 queue handler"
+    },
+    {
+      "rom": "0x9012F4F4",
+      "file_offset": "0x0010F4F4",
+      "target": {
+        "rom": "0x9012F30E",
+        "file_offset": "0x0010F30E"
+      },
+      "observed": "secondary +0x10 thunk restores primary object"
+    },
+    {
+      "rom": "0x9012F6F2",
+      "file_offset": "0x0010F6F2",
+      "target": {
+        "rom": "0x9012F4F6",
+        "file_offset": "0x0010F4F6"
+      },
+      "observed": "secondary +0x14 thunk restores primary object"
+    },
+    {
+      "rom": "0x9012F450",
+      "file_offset": "0x0010F450",
+      "target": {
+        "rom": "0x9012B308",
+        "file_offset": "0x0010B308"
+      },
+      "observed": "ordinary child handler's mode-4 surface request"
+    },
+    {
+      "rom": "0x9012F61E",
+      "file_offset": "0x0010F61E",
+      "target": {
+        "rom": "0x9012B308",
+        "file_offset": "0x0010B308"
+      },
+      "observed": "alternate child handler's mode-4 surface request"
+    },
+    {
+      "rom": "0x9012B37C",
+      "file_offset": "0x0010B37C",
+      "target": {
+        "rom": "0x902BCCAC",
+        "file_offset": "0x0029CCAC"
+      },
+      "observed": "surface publication invokes registered callback if available"
+    }
+  ],
+  "instructions": [
+    {
+      "rom": "0x9003E718",
+      "file_offset": "0x0001E718",
+      "bytes": "08304ff4d86237f27bfd",
+      "observed": "construct array at entry +88, stride 1728"
+    },
+    {
+      "rom": "0x9003EE26",
+      "file_offset": "0x0001EE26",
+      "bytes": "583001e0",
+      "observed": "index zero returns CGUICView at +88 after state checks"
+    },
+    {
+      "rom": "0x900EE910",
+      "file_offset": "0x000CE910",
+      "bytes": "00250a68fe4b0260",
+      "observed": "store primary-vtable word from descriptor"
+    },
+    {
+      "rom": "0x900EE93A",
+      "file_offset": "0x000CE93A",
+      "bytes": "032308304ff4d87287f169fc",
+      "observed": "child array at +244, stride 432, count 3"
+    },
+    {
+      "rom": "0x9012EB52",
+      "file_offset": "0x0010EB52",
+      "bytes": "0a68026052f8402cc96881504360",
+      "observed": "bind primary and +4 callback interface"
+    },
+    {
+      "rom": "0x901FAFE6",
+      "file_offset": "0x001DAFE6",
+      "bytes": "28680021c2692846904700282063",
+      "observed": "store CGUICEntry +0x1C result at INFO +0x30"
+    },
+    {
+      "rom": "0x901FA672",
+      "file_offset": "0x001DA672",
+      "bytes": "206b0168896d8847a063",
+      "observed": "fetch caption child from CGUICView +0x58"
+    },
+    {
+      "rom": "0x900EF74A",
+      "file_offset": "0x000CF74A",
+      "bytes": "032c07d004ebc40000eb400005eb0010f430",
+      "observed": "return selected CGUICChildView from the 3-element array"
+    },
+    {
+      "rom": "0x901FA68A",
+      "file_offset": "0x001DA68A",
+      "bytes": "01d0ca6b00e08a6b69469047b84209d1",
+      "observed": "renderer chooses child slot +0x3C or +0x38, then checks enqueue result"
+    },
+    {
+      "rom": "0x9012ECDE",
+      "file_offset": "0x0010ECDE",
+      "bytes": "3168182207f154003960",
+      "observed": "standard child copies resource word to queued payload"
+    },
+    {
+      "rom": "0x9012EE06",
+      "file_offset": "0x0010EE06",
+      "bytes": "3168182207f154003960",
+      "observed": "alternate child copies the same resource word"
+    },
+    {
+      "rom": "0x9012ED4C",
+      "file_offset": "0x0010ED4C",
+      "bytes": "221d7b4b7b4f00e0",
+      "observed": "ordinary command carries child +4 and type 0x0006340B"
+    },
+    {
+      "rom": "0x9012ED5C",
+      "file_offset": "0x0010ED5C",
+      "bytes": "c1e90036c1e90267c0e90025",
+      "observed": "command, service, callback +16 and payload +20"
+    },
+    {
+      "rom": "0x9012ED70",
+      "file_offset": "0x0010ED70",
+      "bytes": "9047404505d0",
+      "observed": "standard path accepts only successful port enqueue"
+    },
+    {
+      "rom": "0x9012EE7E",
+      "file_offset": "0x0010EE7E",
+      "bytes": "2f4b221d1d990a332e4f",
+      "observed": "alternate command adds 10 and carries the same interface"
+    },
+    {
+      "rom": "0x9012EE8C",
+      "file_offset": "0x0010EE8C",
+      "bytes": "c1e90036c1e90267c0e90025",
+      "observed": "same callback/payload field layout"
+    },
+    {
+      "rom": "0x9012EEC6",
+      "file_offset": "0x0010EEC6",
+      "bytes": "90474746b8420ed0",
+      "observed": "alternate path also checks port enqueue"
+    },
+    {
+      "rom": "0x900EE302",
+      "file_offset": "0x000CE302",
+      "bytes": "09680446f54a88b04ff0000806f11005",
+      "observed": "incoming command and packed payload +16"
+    },
+    {
+      "rom": "0x900EE6A4",
+      "file_offset": "0x000CE6A4",
+      "bytes": "68680168096888470146286802681269",
+      "observed": "resolve packed +20 buffer and invoke callback +0x10"
+    },
+    {
+      "rom": "0x900EE6C4",
+      "file_offset": "0x000CE6C4",
+      "bytes": "68680168096888470146286802685269",
+      "observed": "resolve same buffer and invoke callback +0x14"
+    },
+    {
+      "rom": "0x9012F34A",
+      "file_offset": "0x0010F34A",
+      "bytes": "20682c9005f11400",
+      "observed": "ordinary body keeps resource word"
+    },
+    {
+      "rom": "0x9012F530",
+      "file_offset": "0x0010F530",
+      "bytes": "2068379005f11400",
+      "observed": "alternate body keeps resource word"
+    },
+    {
+      "rom": "0x9012F6DE",
+      "file_offset": "0x0010F6DE",
+      "bytes": "9047a04203d0",
+      "observed": "alternate completion enqueues independently of original return"
+    },
+    {
+      "rom": "0x902BCCAE",
+      "file_offset": "0x0029CCAE",
+      "bytes": "d2f89420002a00d01047",
+      "observed": "runtime callback, not statically guaranteed frame scanout"
+    }
+  ],
+  "scope": {
+    "verified": "Conditional INFO caption request carries its resource into the GUI task and callback.",
+    "not_scanout": "The originating widget returns port enqueue success before the task processes it.",
+    "limits": [
+      "Runtime callback installation, task ordering and LCD-visible first frame are not proven.",
+      "0x20063412 is a separate completion record, not an observed LCD-vblank acknowledgement.",
+      "The independent mode-9 LCD control transaction is not an ordinary caption request."
+    ]
+  }
+}

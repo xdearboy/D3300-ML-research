@@ -1,0 +1,185 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "static": {
+    "selector": {
+      "rom": "0x916146DC",
+      "file_offset": "0x015F46DC"
+    },
+    "float_reader": {
+      "rom": "0x91614690",
+      "file_offset": "0x015F4690"
+    },
+    "outline": {
+      "rom": "0x916153B4",
+      "file_offset": "0x015F53B4"
+    },
+    "real_fill_callsite": {
+      "call": {
+        "rom": "0x9161718C",
+        "file_offset": "0x015F718C"
+      },
+      "target": {
+        "rom": "0x916153B4",
+        "file_offset": "0x015F53B4"
+      }
+    },
+    "line_setup": [
+      {
+        "call": {
+          "rom": "0x916155D4",
+          "file_offset": "0x015F55D4"
+        },
+        "target": {
+          "rom": "0x9161415C",
+          "file_offset": "0x015F415C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91615630",
+          "file_offset": "0x015F5630"
+        },
+        "target": {
+          "rom": "0x9161415C",
+          "file_offset": "0x015F415C"
+        }
+      }
+    ],
+    "coordinate_reader_call": {
+      "rom": "0x916154DC",
+      "file_offset": "0x015F54DC"
+    },
+    "ring_store": {
+      "rom": "0x9164F424",
+      "file_offset": "0x0162F424"
+    }
+  },
+  "ordinary": {
+    "selector_steps": 16,
+    "outline_steps": 784,
+    "size": [
+      640,
+      480
+    ],
+    "expected_corners": [
+      [
+        -320.0,
+        -240.0
+      ],
+      [
+        320.0,
+        -240.0
+      ],
+      [
+        320.0,
+        240.0
+      ],
+      [
+        -320.0,
+        240.0
+      ],
+      [
+        -320.0,
+        -240.0
+      ]
+    ],
+    "words": [
+      "0x45018001",
+      "0x0000036B",
+      "0x80000004",
+      "0xC3A00000",
+      "0xC3700000",
+      "0x43A00000",
+      "0xC3700000",
+      "0x80000004",
+      "0x43A00000",
+      "0xC3700000",
+      "0x43A00000",
+      "0x43700000",
+      "0x80000004",
+      "0x43A00000",
+      "0x43700000",
+      "0xC3A00000",
+      "0x43700000",
+      "0x80000004",
+      "0xC3A00000",
+      "0x43700000",
+      "0xC3A00000",
+      "0xC3700000"
+    ]
+  },
+  "controls": {
+    "different_width": {
+      "selector_steps": 16,
+      "outline_steps": 784,
+      "size": [
+        320,
+        480
+      ],
+      "expected_corners": [
+        [
+          -160.0,
+          -240.0
+        ],
+        [
+          160.0,
+          -240.0
+        ],
+        [
+          160.0,
+          240.0
+        ],
+        [
+          -160.0,
+          240.0
+        ],
+        [
+          -160.0,
+          -240.0
+        ]
+      ],
+      "words": [
+        "0x45018001",
+        "0x0000036B",
+        "0x80000004",
+        "0xC3200000",
+        "0xC3700000",
+        "0x43200000",
+        "0xC3700000",
+        "0x80000004",
+        "0x43200000",
+        "0xC3700000",
+        "0x43200000",
+        "0x43700000",
+        "0x80000004",
+        "0x43200000",
+        "0x43700000",
+        "0xC3200000",
+        "0x43700000",
+        "0x80000004",
+        "0xC3200000",
+        "0x43700000",
+        "0xC3200000",
+        "0xC3700000"
+      ]
+    },
+    "empty_path": {
+      "selector_steps": 16,
+      "outline_steps": 27,
+      "size": [
+        640,
+        480
+      ],
+      "expected_corners": [],
+      "words": []
+    }
+  },
+  "caps": {
+    "instructions": 2200,
+    "seconds": 0.25
+  },
+  "limits": "Only CPU tessellation input/graphics packets are observed. No GPU raster or LCD pixel read."
+}

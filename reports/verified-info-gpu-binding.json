@@ -1,0 +1,324 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "static": {
+    "native_create": [
+      {
+        "rom": "0x9029E790",
+        "file_offset": "0x0027E790"
+      },
+      {
+        "rom": "0x91656BF8",
+        "file_offset": "0x01636BF8"
+      },
+      {
+        "rom": "0x91656C64",
+        "file_offset": "0x01636C64"
+      }
+    ],
+    "format_selector": {
+      "branch": {
+        "rom": "0x90154352",
+        "file_offset": "0x00134352"
+      },
+      "index": 7,
+      "slot": {
+        "rom": "0x9015435D",
+        "file_offset": "0x0013435D"
+      },
+      "target": {
+        "rom": "0x9015436E",
+        "file_offset": "0x0013436E"
+      }
+    },
+    "dimensions_and_aligned_pitch": [
+      {
+        "call": {
+          "rom": "0x916495E8",
+          "file_offset": "0x016295E8"
+        },
+        "target": {
+          "rom": "0x916570CC",
+          "file_offset": "0x016370CC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91649610",
+          "file_offset": "0x01629610"
+        },
+        "target": {
+          "rom": "0x916570CC",
+          "file_offset": "0x016370CC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91649638",
+          "file_offset": "0x01629638"
+        },
+        "target": {
+          "rom": "0x916570CC",
+          "file_offset": "0x016370CC"
+        }
+      }
+    ],
+    "binding": [
+      {
+        "rom": "0x9029E888",
+        "file_offset": "0x0027E888"
+      },
+      {
+        "rom": "0x9164799C",
+        "file_offset": "0x0162799C"
+      },
+      {
+        "call": {
+          "rom": "0x91647B08",
+          "file_offset": "0x01627B08"
+        },
+        "target": {
+          "rom": "0x91648B5C",
+          "file_offset": "0x01628B5C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91648D5C",
+          "file_offset": "0x01628D5C"
+        },
+        "target": {
+          "rom": "0x9165A7D8",
+          "file_offset": "0x0163A7D8"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9165A944",
+          "file_offset": "0x0163A944"
+        },
+        "target": {
+          "rom": "0x9162361C",
+          "file_offset": "0x0160361C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91623670",
+          "file_offset": "0x01603670"
+        },
+        "target": {
+          "rom": "0x9161EACC",
+          "file_offset": "0x015FEACC"
+        }
+      },
+      {
+        "rom": "0x9161EBC4",
+        "file_offset": "0x015FEBC4"
+      }
+    ],
+    "swap": [
+      {
+        "rom": "0x9029E980",
+        "file_offset": "0x0027E980"
+      },
+      {
+        "rom": "0x91636914",
+        "file_offset": "0x01616914"
+      },
+      {
+        "rom": "0x9163DF34",
+        "file_offset": "0x0161DF34"
+      },
+      {
+        "rom": "0x9163E014",
+        "file_offset": "0x0161E014"
+      },
+      {
+        "call": {
+          "rom": "0x9163E0B4",
+          "file_offset": "0x0161E0B4"
+        },
+        "target": {
+          "rom": "0x9165A97C",
+          "file_offset": "0x0163A97C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9165A990",
+          "file_offset": "0x0163A990"
+        },
+        "target": {
+          "rom": "0x916236B0",
+          "file_offset": "0x016036B0"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x916236D4",
+          "file_offset": "0x016036D4"
+        },
+        "target": {
+          "rom": "0x9161E464",
+          "file_offset": "0x015FE464"
+        }
+      },
+      {
+        "rom": "0x9161E4E4",
+        "file_offset": "0x015FE4E4"
+      },
+      {
+        "rom": "0x9029E990",
+        "file_offset": "0x0027E990"
+      }
+    ],
+    "reset_callback_words": {
+      "0x10142478": "0x00000000",
+      "0x10142498": "0x00000000",
+      "0x101424A0": "0x00000000",
+      "0x10142434": "0x00000000"
+    }
+  },
+  "ordinary_setup": {
+    "format": 7,
+    "native_config": 3,
+    "bpp": 32,
+    "stock_steps": [
+      9,
+      1,
+      23,
+      10
+    ]
+  },
+  "native": {
+    "dimensions": [
+      640,
+      480
+    ],
+    "stride_pixels": 640,
+    "constructor_tail_steps": 26,
+    "surface_query_steps": 147
+  },
+  "runs": [
+    {
+      "bind": {
+        "steps": 172,
+        "index": 0,
+        "geometry": [
+          640,
+          480,
+          2560,
+          32
+        ],
+        "active_descriptor": "0x104BAD0C",
+        "alternate_descriptor": "0x104BAD28",
+        "active_target": "0x2F911400",
+        "stop": "0x9161EBC8"
+      },
+      "flip": {
+        "before_device_steps": 62,
+        "pre_device_stop": "0x9161E4A0",
+        "post_device_steps": 9,
+        "post_device_start": "0x9161E4C4",
+        "new_target": "0x2FA62C00",
+        "old_target_passed_to_source_query": {
+          "choice": "side-88",
+          "attribute": "0x00003110",
+          "output": "0x2F911400",
+          "status": "0x00003000",
+          "instructions": 37
+        }
+      }
+    },
+    {
+      "bind": {
+        "steps": 172,
+        "index": 1,
+        "geometry": [
+          640,
+          480,
+          2560,
+          32
+        ],
+        "active_descriptor": "0x104BAD28",
+        "alternate_descriptor": "0x104BAD0C",
+        "active_target": "0x2FA62C00",
+        "stop": "0x9161EBC8"
+      },
+      "flip": {
+        "before_device_steps": 62,
+        "pre_device_stop": "0x9161E4A0",
+        "post_device_steps": 9,
+        "post_device_start": "0x9161E4C4",
+        "new_target": "0x2F911400",
+        "old_target_passed_to_source_query": {
+          "choice": "side-92",
+          "attribute": "0x00003110",
+          "output": "0x2FA62C00",
+          "status": "0x00003000",
+          "instructions": 35
+        }
+      }
+    }
+  ],
+  "controls": {
+    "no_vg_context": {
+      "steps": 53,
+      "result": "no GPU address installed"
+    },
+    "single_buffer": {
+      "bind": {
+        "steps": 158,
+        "index": 0,
+        "geometry": [
+          640,
+          480,
+          2560,
+          32
+        ],
+        "active_descriptor": "0x104BAD0C",
+        "alternate_descriptor": "0x104BAD0C",
+        "active_target": "0x2F911400",
+        "stop": "0x9161EBC8"
+      },
+      "flip": {
+        "steps": 3,
+        "stop": "0x9163E098",
+        "result": "single buffer unchanged"
+      }
+    },
+    "nonaligned_width": {
+      "native": {
+        "dimensions": [
+          641,
+          480
+        ],
+        "stride_pixels": 648,
+        "constructor_tail_steps": 26,
+        "surface_query_steps": 147
+      },
+      "bind": {
+        "steps": 172,
+        "index": 0,
+        "geometry": [
+          641,
+          480,
+          2592,
+          32
+        ],
+        "active_descriptor": "0x104BAD0C",
+        "alternate_descriptor": "0x104BAD28",
+        "active_target": "0x2F911400",
+        "stop": "0x9161EBC8"
+      }
+    }
+  },
+  "caps": {
+    "instructions": 512,
+    "seconds": 0.25
+  },
+  "limits": "Separated stock native/OpenVG spans on warm fixtures; depth/stencil disabled, no pixel memory mapped. Runtime callback replacement, omitted GPU flush, physical display timing, and natural cold boot are not proven."
+}

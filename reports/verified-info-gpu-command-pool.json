@@ -1,0 +1,155 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "static": {
+    "init": [
+      {
+        "call": {
+          "rom": "0x901692D0",
+          "file_offset": "0x001492D0"
+        },
+        "target": {
+          "rom": "0x9029EA32",
+          "file_offset": "0x0027EA32"
+        }
+      },
+      {
+        "rom": "0x9029EA34",
+        "file_offset": "0x0027EA34"
+      },
+      {
+        "rom": "0x90225AAC",
+        "file_offset": "0x00205AAC"
+      },
+      {
+        "rom": "0x9164FCCC",
+        "file_offset": "0x0162FCCC"
+      }
+    ],
+    "base_literal": {
+      "rom": "0x90169324",
+      "file_offset": "0x00149324"
+    },
+    "size_literal": {
+      "rom": "0x9164FCE4",
+      "file_offset": "0x0162FCE4"
+    },
+    "heap_call": [
+      {
+        "call": {
+          "rom": "0x9164F940",
+          "file_offset": "0x0162F940"
+        },
+        "target": {
+          "rom": "0x91618E40",
+          "file_offset": "0x015F8E40"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9164FAAC",
+          "file_offset": "0x0162FAAC"
+        },
+        "target": {
+          "rom": "0x91618E40",
+          "file_offset": "0x015F8E40"
+        }
+      }
+    ],
+    "heap_implementation": {
+      "rom": "0x902A3FB6",
+      "file_offset": "0x00283FB6"
+    },
+    "fill_submit_callsite": {
+      "call": {
+        "rom": "0x916171CC",
+        "file_offset": "0x015F71CC"
+      },
+      "target": {
+        "rom": "0x916185D8",
+        "file_offset": "0x015F85D8"
+      }
+    }
+  },
+  "init_steps": 12,
+  "command_workspace": [
+    "0x2DD00000",
+    "0x2E82ABFF"
+  ],
+  "allocation": {
+    "steps": 383,
+    "allocations": [
+      "0x2DD00000",
+      "0x2DD02000",
+      "0x2DD04000"
+    ],
+    "free_after": "0x2DD06000",
+    "bytes_left": 11684864
+  },
+  "real_slot_submission": {
+    "instructions": 833,
+    "pre_index": 0,
+    "new_index": 1,
+    "native_pitch": 2560,
+    "commands": [
+      "0x48318001",
+      "0x00000001",
+      "0x48000001",
+      "0x2F911400",
+      "0x48001001",
+      "0x2FA62C00",
+      "0x48008001",
+      "0x02800004",
+      "0x48009001",
+      "0x02800004",
+      "0x48392001",
+      "0x00000002",
+      "0x48330001",
+      "0x00000003",
+      "0x480C0001",
+      "0x00000000",
+      "0x46041001",
+      "0x00000000",
+      "0x48021001",
+      "0x00000001",
+      "0x46041001",
+      "0x00000000",
+      "0x48022001",
+      "0x00000001"
+    ],
+    "base_and_pitch_emitted": true,
+    "active_target": "0x2FA62C00",
+    "source_query": "0x2F911400",
+    "synthetic_registers": {
+      "0x0C": "0x01000000",
+      "0x10": "0x01000000",
+      "0x50": "0x2DD00000",
+      "0x54": 23
+    },
+    "stop_before": "0x91618FE0"
+  },
+  "rectangle_packet_submission": {
+    "words": 22,
+    "submit": {
+      "instructions": 56,
+      "submitted_slot": 0,
+      "next_slot": 1,
+      "writes": {
+        "0x50": "0x2DD00000",
+        "0x54": 21
+      },
+      "remaining_words": 0
+    }
+  },
+  "negative_no_arena": {
+    "steps": 15,
+    "result": "no slot without the stock area initializer"
+  },
+  "caps": {
+    "instructions": 1024,
+    "seconds": 0.25
+  },
+  "limits": "Stock command memory and device addresses in isolated Unicorn. The warm host fixture supplies only CPU metadata heap, stock-compatible renderer context, and modeled ready status. No physical RAM/GPU accesses, no acceleration or scanout output."
+}

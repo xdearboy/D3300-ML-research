@@ -1,0 +1,159 @@
+{
+  "input_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "zero_source": "0x916C9350",
+  "latch": "0x1013F3D0",
+  "records": {
+    "immediate": [
+      {
+        "field": 0,
+        "byte38": 30,
+        "status": "0xF0000000",
+        "steps": 14015,
+        "typed_assignments": 79,
+        "changed": [
+          47,
+          48,
+          823,
+          80
+        ],
+        "44": 0,
+        "724": 1,
+        "latch": 1,
+        "post": true
+      },
+      {
+        "field": 2,
+        "byte38": 30,
+        "status": "0xF0000000",
+        "steps": 12932,
+        "typed_assignments": 79,
+        "changed": [
+          44
+        ],
+        "44": 1,
+        "724": 1,
+        "latch": 1,
+        "post": false
+      }
+    ],
+    "deferred": [
+      {
+        "field": 2,
+        "byte38": 30,
+        "status": "0xF0000000",
+        "steps": 14396,
+        "typed_assignments": 79,
+        "changed": [
+          44,
+          47,
+          48,
+          823,
+          80
+        ],
+        "44": 1,
+        "724": 1,
+        "latch": 1,
+        "post": true
+      },
+      {
+        "field": 0,
+        "byte38": 30,
+        "status": "0xF0000000",
+        "steps": 12930,
+        "typed_assignments": 79,
+        "changed": [
+          44
+        ],
+        "44": 0,
+        "724": 1,
+        "latch": 1,
+        "post": false
+      }
+    ],
+    "absent": [
+      {
+        "field": 2,
+        "byte38": 30,
+        "status": "0xF0000000",
+        "steps": 14294,
+        "typed_assignments": 79,
+        "changed": [
+          44,
+          47,
+          48,
+          823,
+          80
+        ],
+        "44": 1,
+        "724": 1,
+        "latch": 1,
+        "post": false
+      },
+      {
+        "field": 0,
+        "byte38": 30,
+        "status": "0xF0000000",
+        "steps": 12930,
+        "typed_assignments": 79,
+        "changed": [
+          44
+        ],
+        "44": 0,
+        "724": 1,
+        "latch": 1,
+        "post": false
+      }
+    ],
+    "flush_error": [
+      {
+        "field": 0,
+        "byte38": 30,
+        "status": "0xF0000009",
+        "steps": 14017,
+        "typed_assignments": 79,
+        "changed": [
+          47,
+          48,
+          823,
+          80
+        ],
+        "44": 0,
+        "724": 1,
+        "latch": 1,
+        "post": true
+      }
+    ],
+    "zero_byte38": [
+      {
+        "field": 0,
+        "byte38": 0,
+        "status": "0xF0000009",
+        "steps": 14017,
+        "typed_assignments": 79,
+        "changed": [
+          47,
+          48,
+          823,
+          80
+        ],
+        "44": 0,
+        "724": 1,
+        "latch": 1,
+        "post": true
+      }
+    ]
+  },
+  "handoff": {
+    "message": "0x20061A00",
+    "subtype": 12,
+    "byte16": 2,
+    "key": "0x00000038",
+    "slot": "0x108",
+    "app_944": 1,
+    "state": "Initial"
+  },
+  "limits": [
+    "Synthetic 50-byte records, supplied object links, scratch and mutex state.",
+    "Modeled lock, notifier and port returns. Manual handoff, no clock or cold boot."
+  ]
+}

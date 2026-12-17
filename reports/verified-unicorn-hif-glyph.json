@@ -1,0 +1,149 @@
+{
+  "input_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "font": "0x905B8470",
+  "font_bytes": 170957,
+  "relocation": {
+    "rom": "0x915C70C0",
+    "runtime": "0x1003CD60",
+    "font_dispatch": "0x100E1D84"
+  },
+  "stock_loader_call_sites_rom": [
+    "0x9163B760",
+    "0x9163C1DC"
+  ],
+  "stock_loader_registration_rom": "0x915CD29C",
+  "stock_glyph_coordinates_store_rom": "0x915C81AE",
+  "accepted_code_windows": [
+    {
+      "rom_start": "0x915C70C0",
+      "rom_end_exclusive": "0x915C70F4",
+      "runtime_start": "0x1003CD60"
+    },
+    {
+      "rom_start": "0x915C720C",
+      "rom_end_exclusive": "0x915C72DE",
+      "runtime_start": "0x1003CEAC"
+    },
+    {
+      "rom_start": "0x915C732E",
+      "rom_end_exclusive": "0x915C73A6",
+      "runtime_start": "0x1003CFCE"
+    },
+    {
+      "rom_start": "0x915C7472",
+      "rom_end_exclusive": "0x915C74AA",
+      "runtime_start": "0x1003D112"
+    },
+    {
+      "rom_start": "0x915C759E",
+      "rom_end_exclusive": "0x915C7774",
+      "runtime_start": "0x1003D23E"
+    },
+    {
+      "rom_start": "0x915C77BA",
+      "rom_end_exclusive": "0x915C78C0",
+      "runtime_start": "0x1003D45A"
+    },
+    {
+      "rom_start": "0x915C7BB2",
+      "rom_end_exclusive": "0x915C7FF8",
+      "runtime_start": "0x1003D852"
+    },
+    {
+      "rom_start": "0x915C8000",
+      "rom_end_exclusive": "0x915C85EC",
+      "runtime_start": "0x1003DCA0"
+    }
+  ],
+  "caps": {
+    "instructions": 20000,
+    "seconds": 0.25
+  },
+  "setup_instructions": 27,
+  "header_instructions": 420,
+  "glyphs": [
+    {
+      "glyph_id": 43,
+      "char": "I",
+      "glyph_offset": "0x00001E2E",
+      "contour_ends": [
+        3
+      ],
+      "lookup_instructions": 433,
+      "decode_instructions": 507,
+      "points": 4,
+      "bounding_box": [
+        231,
+        -136,
+        468,
+        1530
+      ],
+      "on_curve_points": 4,
+      "outline_sha256_le_i32_xy": "413a0c050d1267dea1c43418fcfa361195d8796243158aa01f9ad52622340a98"
+    },
+    {
+      "glyph_id": 46,
+      "char": "L",
+      "glyph_offset": "0x00001F07",
+      "contour_ends": [
+        5
+      ],
+      "lookup_instructions": 433,
+      "decode_instructions": 645,
+      "points": 6,
+      "bounding_box": [
+        215,
+        -136,
+        1156,
+        1530
+      ],
+      "on_curve_points": 6,
+      "outline_sha256_le_i32_xy": "8524b7ba0e31048dcfa686d916ad93816b859473c0d7ebe0fb54bc67f49e4857"
+    },
+    {
+      "glyph_id": 669,
+      "char": "Ж",
+      "glyph_offset": "0x00017DCE",
+      "contour_ends": [
+        61
+      ],
+      "lookup_instructions": 563,
+      "decode_instructions": 3838,
+      "points": 62,
+      "bounding_box": [
+        46,
+        -136,
+        1862,
+        1573
+      ],
+      "on_curve_points": 42,
+      "outline_sha256_le_i32_xy": "b8772f0979e07ec77fb0a8f110a9ebdf85403295520f860170b4cc9b33f36952"
+    },
+    {
+      "glyph_id": 677,
+      "char": "О",
+      "glyph_offset": "0x00018225",
+      "contour_ends": [
+        17,
+        41
+      ],
+      "lookup_instructions": 563,
+      "decode_instructions": 2777,
+      "points": 42,
+      "bounding_box": [
+        120,
+        -167,
+        1730,
+        1561
+      ],
+      "on_curve_points": 21,
+      "outline_sha256_le_i32_xy": "0adcff6192cd7e1e3529d18000915d432b7220f2e72828f576d07cb1ee4f824b"
+    }
+  ],
+  "negative_controls": {
+    "unknown_output_address": "undeclared w at 0xF1000000 (4 bytes), PC=0x1003DE66",
+    "instruction_cap": "instruction/time cap reached at 0x1003D998, expected 0x20010000",
+    "within_page_outside_font": "undeclared r at 0x905B8499 (1 bytes), PC=0x1003CFD6"
+  },
+  "contract": "Original CPU code writes outline points/contours into exact guarded host RAM. No raster or LCD claim."
+}

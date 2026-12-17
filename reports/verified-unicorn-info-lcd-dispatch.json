@@ -1,0 +1,249 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock_map": {
+    "composition": [
+      {
+        "call": {
+          "rom": "0x9165E820",
+          "file_offset": "0x0163E820"
+        },
+        "target": {
+          "rom": "0x916366FC",
+          "file_offset": "0x016166FC"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9163674C",
+          "file_offset": "0x0161674C"
+        },
+        "target": {
+          "rom": "0x91618D68",
+          "file_offset": "0x015F8D68"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9003E932",
+          "file_offset": "0x0001E932"
+        },
+        "target": {
+          "rom": "0x9012A482",
+          "file_offset": "0x0010A482"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9012A472",
+          "file_offset": "0x0010A472"
+        },
+        "target": {
+          "rom": "0x9012A2A4",
+          "file_offset": "0x0010A2A4"
+        }
+      }
+    ],
+    "selected_device": {
+      "branch": {
+        "rom": "0x9012A2B6",
+        "file_offset": "0x0010A2B6"
+      },
+      "index": 0,
+      "slot": {
+        "rom": "0x9012A2BA",
+        "file_offset": "0x0010A2BA"
+      },
+      "target": {
+        "rom": "0x9012A2D2",
+        "file_offset": "0x0010A2D2"
+      }
+    },
+    "controller": {
+      "class": "CDPCNLCDCtrl",
+      "vtable": {
+        "rom": "0x91516A40",
+        "file_offset": "0x014F6A40"
+      },
+      "rtti": {
+        "rom": "0x91500D78",
+        "file_offset": "0x014E0D78"
+      },
+      "name": {
+        "rom": "0x91508D20",
+        "file_offset": "0x014E8D20"
+      },
+      "slots": [
+        {
+          "rom": "0x91516A50",
+          "file_offset": "0x014F6A50",
+          "words": [
+            "0x902D440F"
+          ],
+          "observed": "CDPCNLCDCtrl +0x10"
+        },
+        {
+          "rom": "0x91516AA8",
+          "file_offset": "0x014F6AA8",
+          "words": [
+            "0x902D442D"
+          ],
+          "observed": "CDPCNLCDCtrl +0x68"
+        },
+        {
+          "rom": "0x91516AAC",
+          "file_offset": "0x014F6AAC",
+          "words": [
+            "0x902D44D3"
+          ],
+          "observed": "CDPCNLCDCtrl +0x6c"
+        },
+        {
+          "rom": "0x91516ABC",
+          "file_offset": "0x014F6ABC",
+          "words": [
+            "0x902D4605"
+          ],
+          "observed": "CDPCNLCDCtrl +0x7c"
+        }
+      ]
+    },
+    "sender": [
+      {
+        "device_port_name": {
+          "rom": "0x91431C77",
+          "file_offset": "0x01411C77"
+        },
+        "lookup_literal": {
+          "rom": "0x900F4654",
+          "file_offset": "0x000D4654"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x902D441E",
+          "file_offset": "0x002B441E"
+        },
+        "target": {
+          "rom": "0x902D4368",
+          "file_offset": "0x002B4368"
+        }
+      },
+      {
+        "branch": {
+          "rom": "0x902D43B8",
+          "file_offset": "0x002B43B8"
+        },
+        "index": 2,
+        "slot": {
+          "rom": "0x902D43BE",
+          "file_offset": "0x002B43BE"
+        },
+        "target": {
+          "rom": "0x902D43C8",
+          "file_offset": "0x002B43C8"
+        }
+      }
+    ],
+    "receiver": [
+      {
+        "branch": {
+          "rom": "0x9028F9CC",
+          "file_offset": "0x0026F9CC"
+        },
+        "index": 2,
+        "slot": {
+          "rom": "0x9028F9D2",
+          "file_offset": "0x0026F9D2"
+        },
+        "target": {
+          "rom": "0x9028F9EA",
+          "file_offset": "0x0026F9EA"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9028F9EE",
+          "file_offset": "0x0026F9EE"
+        },
+        "target": {
+          "rom": "0x9028F73A",
+          "file_offset": "0x0026F73A"
+        }
+      }
+    ],
+    "eligible_layer_calls": [
+      {
+        "call": {
+          "rom": "0x902D4486",
+          "file_offset": "0x002B4486"
+        },
+        "target": {
+          "rom": "0x902D1EDA",
+          "file_offset": "0x002B1EDA"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x902D1F54",
+          "file_offset": "0x002B1F54"
+        },
+        "target": {
+          "rom": "0x902D1B80",
+          "file_offset": "0x002B1B80"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x902D1CF4",
+          "file_offset": "0x002B1CF4"
+        },
+        "target": {
+          "rom": "0x9003BE12",
+          "file_offset": "0x0001BE12"
+        }
+      }
+    ]
+  },
+  "callback_install_steps": 30,
+  "producer": {
+    "instructions": 96,
+    "path": [
+      "0x9028E45C",
+      "0x9012A47C",
+      "0x9012A3B0",
+      "0x9012A2A4",
+      "0x9012EB08",
+      "0x902D440E",
+      "0x902D4368"
+    ],
+    "stops_before": "0x902D4376",
+    "packet_assembly_steps": 16,
+    "command": "0x20062A09",
+    "service": "0x6000002A",
+    "device": 0,
+    "context": "0x20002000"
+  },
+  "consumer": {
+    "instructions": 74,
+    "context": "0x20002000",
+    "stops_before": "0x902D442C",
+    "command_branch_seen": true
+  },
+  "negative_controls": {
+    "wrong_service": {
+      "instructions": 18,
+      "context": "0x00000000",
+      "stops_before": "0x20018000",
+      "command_branch_seen": false
+    },
+    "other_device_unmapped": "unmapped/protected memory at 0x00000000 (4 bytes), PC=0x9012A2DA"
+  },
+  "caps": {
+    "instructions": 512,
+    "seconds": 0.25
+  },
+  "limits": "Stock callbacks and message ABI, with synthetic warm GUI/device state and one host allocation/delivery boundary. Stop before the LCD layer method. The eligible lower call chain is static; no observed cold boot, raster, or physical display."
+}

@@ -1,0 +1,54 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "external_link": false,
+  "pin_handler": "0x90160EEA",
+  "irq_handler": "0x1003B728",
+  "task": "0x901616DE",
+  "driver_slots": 30,
+  "channel": 0,
+  "pin_flags_per_exchange": [
+    2,
+    64,
+    8,
+    64
+  ],
+  "transfer_sizes": [
+    2,
+    50,
+    1,
+    2,
+    50,
+    1,
+    2,
+    4,
+    1,
+    2,
+    15,
+    1,
+    2,
+    18,
+    1
+  ],
+  "irq_calls": 15,
+  "rx_byte_writes": 152,
+  "discarded": 1,
+  "callback_calls": 4,
+  "driver_steps": 12832,
+  "driver_sha256_le32": "05bce2d95a0cb8978651823705ae723551708391ec91e4af5df96c52fa71d488",
+  "rx_order": [
+    45,
+    24,
+    3,
+    17
+  ],
+  "jfbs_key": 84,
+  "controller_modes": [
+    9,
+    1
+  ],
+  "foreground_stop": "0x901FAE8E",
+  "steps": 76875,
+  "pc_sha256_le32": "c31b227d4f4fbc80878339e35c0a4698d801912d299e419038d201ebebcbd2b5"
+}

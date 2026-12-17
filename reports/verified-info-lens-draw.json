@@ -1,0 +1,181 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "style": {
+    "widget_alignment_words": [
+      1,
+      6
+    ],
+    "widget_size": [
+      416,
+      40
+    ],
+    "expanded_renderer_size": [
+      480,
+      -40
+    ],
+    "fractional_advances": false,
+    "native_font_modes": [
+      0,
+      0
+    ],
+    "instructions": {
+      "expanded_box": 20,
+      "rounding": 24,
+      "alignment": 66,
+      "descriptor_dims": 83
+    }
+  },
+  "bootstrap": {
+    "context": "0x2403FAC0",
+    "registry": "0x2403F090",
+    "creator_steps": 753,
+    "bound_stock_surface": {
+      "steps": 232,
+      "index": 0,
+      "geometry": [
+        640,
+        480,
+        2560,
+        32
+      ],
+      "active_descriptor": "0x104BAD0C",
+      "alternate_descriptor": "0x104BAD28",
+      "active_target": "0x2F911400",
+      "stop": "0x9161EE5C"
+    }
+  },
+  "native_aux": {
+    "aux": "0x2403E880",
+    "paint": "0x2403E460",
+    "steps": 7972
+  },
+  "surface": {
+    "type": 5,
+    "width": 480,
+    "height": 40,
+    "steps": 57,
+    "direct_pixels": null
+  },
+  "native_font": {
+    "gpu_font": "0x2403CEF0",
+    "steps": 763
+  },
+  "stock_image": {
+    "format": 1,
+    "image_handle": "0x2403BE10",
+    "allocator_call": {
+      "rom": "0x9163CB70",
+      "file_offset": "0x0161CB70"
+    },
+    "clear_rom": {
+      "rom": "0x9161D288",
+      "file_offset": "0x015FD288"
+    },
+    "ram": "0x2DD06000",
+    "pitch": 1920,
+    "height": 40,
+    "color": 0,
+    "steps_to_clear": 254,
+    "full_image_instructions": 1787,
+    "command_slots": [
+      "0x2DD00000",
+      "0x2DD02000",
+      "0x2DD04000"
+    ],
+    "command_allocator_steps": 383,
+    "queued_words": [
+      "0x46041001",
+      "0x00000000",
+      "0x48090001",
+      "0x00000000",
+      "0x48392001",
+      "0x00000000",
+      "0x48330001",
+      "0x00000000",
+      "0x48340001",
+      "0x00000000",
+      "0x48161001",
+      "0x00000000",
+      "0x48171001",
+      "0x00000000",
+      "0x48300001",
+      "0x00000000",
+      "0x48290001",
+      "0x00000000",
+      "0x48164001",
+      "0x00000002",
+      "0x48140001",
+      "0x00000000",
+      "0x48150001",
+      "0x00000000",
+      "0x48260001",
+      "0x00000008",
+      "0x48280001",
+      "0x00000000",
+      "0x482A0001",
+      "0x00000000",
+      "0x48270001",
+      "0x00000000",
+      "0x48390001",
+      "0x00000000",
+      "0x480A0001",
+      "0x00000000",
+      "0x48391001",
+      "0x00000000",
+      "0x48100001",
+      "0x00000003",
+      "0x48318001",
+      "0x00000001",
+      "0x480C0001",
+      "0x00000000",
+      "0x48000001",
+      "0x2DD06000",
+      "0x48008001",
+      "0x01E00000",
+      "0x48022001",
+      "0x00000000",
+      "0x48310004",
+      "0x00000000",
+      "0x00000000",
+      "0x01DF0027",
+      "0x00000001",
+      "0x4803A001",
+      "0x80000000",
+      "0x48022001",
+      "0x00000000"
+    ],
+    "independent_captured_submission": {
+      "unmodeled_status": "0xA1100020",
+      "status_rom": {
+        "rom": "0x9164F754",
+        "file_offset": "0x0162F754"
+      },
+      "captured_registers_ready_fixture": {
+        "0x50": "0x2DD00000",
+        "0x54": 58
+      }
+    },
+    "unchanged_pixels_sha256": "ff941394dc96bfa9a2879c40568ed76e81dd3091d1360ab973e3c4ff16da0bfa"
+  },
+  "first_glyph_route": {
+    "text_unit": 1054,
+    "hif_offset": "0x00018225",
+    "steps": 1311,
+    "openvg_entry": {
+      "rom": "0x915CFC66",
+      "file_offset": "0x015AFC66"
+    }
+  },
+  "target": "0x2F911400",
+  "limits": {
+    "instructions_per_new_slice": 100000,
+    "seconds_per_new_slice": 0.9,
+    "device_executes_commands": false,
+    "pixels_produced": false,
+    "glyph_dispatch_continued": false,
+    "physical_display": false
+  }
+}

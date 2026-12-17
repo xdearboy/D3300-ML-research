@@ -1,0 +1,108 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "external_link": false,
+  "rx_callback": "0x9017A89C",
+  "ring_slots": 100,
+  "without_power": {
+    "rx_order": [
+      45,
+      24,
+      17
+    ],
+    "stop": "0x90225F34",
+    "deferred_subtypes": [
+      0,
+      12
+    ],
+    "wake_posts": 0,
+    "ui_messages": 0
+  },
+  "cases": [
+    {
+      "rx_order": [
+        45,
+        24,
+        3,
+        17
+      ],
+      "opno_messages": [
+        53,
+        57,
+        42,
+        58
+      ],
+      "deferred_subtypes": [
+        0,
+        3,
+        12
+      ],
+      "writes": [
+        44,
+        47,
+        48,
+        823,
+        80
+      ],
+      "wake_posts": 1,
+      "flags": [
+        "000000",
+        "101100",
+        "101101",
+        "111101",
+        "111111"
+      ],
+      "jfbs_key": 84,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 70074,
+      "pc_sha256_le32": "a8a5127e14702fe004a34cc0432e7747eb3b66b47b0dc0bf55abeed0b2ceb8f7"
+    },
+    {
+      "rx_order": [
+        3,
+        17,
+        24,
+        45
+      ],
+      "opno_messages": [
+        53,
+        57,
+        42,
+        58
+      ],
+      "deferred_subtypes": [
+        0,
+        3,
+        12
+      ],
+      "writes": [
+        44,
+        47,
+        48,
+        823,
+        80
+      ],
+      "wake_posts": 1,
+      "flags": [
+        "000000",
+        "101100",
+        "101101",
+        "111101",
+        "111111"
+      ],
+      "jfbs_key": 84,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 70068,
+      "pc_sha256_le32": "0f0c385c7367ac68c60f06c89a2a5c7bcc69dceedf04eca1f27914b02782d21d"
+    }
+  ]
+}

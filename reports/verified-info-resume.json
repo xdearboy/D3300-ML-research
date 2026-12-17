@@ -1,0 +1,103 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "cases": {
+    "direct": {
+      "field": 2,
+      "44": 1,
+      "order": "direct",
+      "OPNO42": 1,
+      "OPNO25": 0,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 24764,
+      "pc_sha256_le32": "d7cfc230d04fd32d9613874c2e526dab7e46a3257b1f7423695fa116feeaa1af"
+    },
+    "early": {
+      "field": 2,
+      "44": 1,
+      "order": "early",
+      "OPNO42": 1,
+      "OPNO25": 0,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 25705,
+      "pc_sha256_le32": "4bb5f56eaa072e745533180528621e67f2d87c21e3c3ea4c37b45e65facd090e"
+    },
+    "late": {
+      "field": 2,
+      "44": 1,
+      "order": "late",
+      "OPNO42": 1,
+      "OPNO25": 0,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 26374,
+      "pc_sha256_le32": "99a5d52e2c1644e2d3cca625291bd1c73ee310ef0bdf32240bbcca177d83fc40"
+    },
+    "missing": {
+      "field": 2,
+      "44": 1,
+      "order": "missing",
+      "OPNO42": 1,
+      "OPNO25": 0,
+      "controller_modes": [
+        9
+      ],
+      "foreground_stop": null,
+      "steps": 17081,
+      "pc_sha256_le32": "5e6d41a8287aa1d8ca032871e679e9909b7dcdf7705cbb1d56da063ec474c0a9"
+    },
+    "switch42_off": {
+      "field": 2,
+      "44": 1,
+      "order": "direct",
+      "OPNO42": 0,
+      "OPNO25": 0,
+      "controller_modes": [
+        9
+      ],
+      "foreground_stop": null,
+      "steps": 17059,
+      "pc_sha256_le32": "db687ba14793d65d5d2749b856da3b7d6942a4c5029f800c199ee4090bfdee80"
+    },
+    "field_zero": {
+      "field": 0,
+      "44": 0,
+      "order": "direct",
+      "OPNO42": 1,
+      "OPNO25": 0,
+      "controller_modes": [
+        9,
+        3
+      ],
+      "foreground_stop": "0x901FB44C",
+      "steps": 24945,
+      "pc_sha256_le32": "a4d80a70b6613f6cf7ef2c7a808958ebf17935413f2ee17c8056cc47af14b742"
+    },
+    "switch25_on": {
+      "field": 0,
+      "44": 0,
+      "order": "direct",
+      "OPNO42": 1,
+      "OPNO25": 1,
+      "controller_modes": [
+        9,
+        1
+      ],
+      "foreground_stop": "0x901FAE8E",
+      "steps": 24767,
+      "pc_sha256_le32": "e158d71d77c3c4ddd38e852809221a61cc17879c16ccf9caa33956239e9846ba"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "driver_unit": 1,
+  "layer": 1,
+  "width": 640,
+  "height": 480,
+  "format_in": 7,
+  "native_format": 3,
+  "bytes_per_pixel": 4,
+  "task": "0x9003B04C",
+  "irq_dispatch": "0x903732B0",
+  "queue": "0x1031AB5C",
+  "scenario_88_then_92": {
+    "vsync_countdown": [
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "initial": {
+      "register_base": "0xA100B600",
+      "start": "0x2F911400",
+      "inclusive_end": "0x2FA3D3FF",
+      "step_bytes": 2560,
+      "writer_pcs": [
+        "0x9036EEF0",
+        "0x9036EEEC",
+        "0x9036EF1C"
+      ],
+      "callbacks": [
+        "0x903717D0",
+        "0x9037104C",
+        "0x9003CC46"
+      ]
+    },
+    "change": {
+      "register_base": "0xA100B620",
+      "start": "0x2FA62C00",
+      "inclusive_end": "0x2FB8EBFF",
+      "step_bytes": 2560,
+      "writer_pcs": [
+        "0x90372548",
+        "0x90372550",
+        "0x90372534"
+      ],
+      "callbacks": [
+        "0x903725C0",
+        "0x90372274",
+        "0x9003CC90"
+      ]
+    },
+    "task_wakes": [
+      "0x00000004",
+      "0x00000002",
+      "0x00000010"
+    ],
+    "phases": 28,
+    "task_trace_lengths": [
+      361,
+      769,
+      699
+    ],
+    "irq_trace_lengths": [
+      69,
+      69,
+      69,
+      120,
+      854,
+      361,
+      52,
+      297,
+      143
+    ],
+    "modeled_services": 32
+  },
+  "controls": {
+    "reverse_order_starts": [
+      "0x2FA62C00",
+      "0x2F911400"
+    ],
+    "unassigned_irq_0x40_preserves_banks_and_slots": true
+  },
+  "caps_per_slice": {
+    "instructions": 2048,
+    "seconds": 0.25
+  },
+  "limits": "Warm stock CPU slices. Host selects swap order, platform seams and pending IRQ bits. Memory-only registers; no pixel reads, DMA, actual VSync timing, boot or physical LCD proof."
+}

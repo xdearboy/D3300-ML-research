@@ -1,0 +1,94 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "font_pointer": "0x905B8470",
+  "resource": 150,
+  "viewport": [
+    64,
+    64
+  ],
+  "matrix": [
+    1572864,
+    0,
+    589824,
+    0,
+    -1572864,
+    2228224,
+    3
+  ],
+  "messages": [
+    {
+      "selector": 3,
+      "text": "Lens not attached",
+      "lookup_steps": 309,
+      "glyph_occurrences": {
+        "L": 1,
+        "a": 2,
+        "c": 1,
+        "d": 1,
+        "e": 2,
+        "h": 1,
+        "n": 2,
+        "o": 1,
+        "s": 1,
+        "t": 3
+      },
+      "whitespace_occurrences": 2
+    },
+    {
+      "selector": 15,
+      "text": "Объектив не присоединен",
+      "lookup_steps": 391,
+      "glyph_occurrences": {
+        "О": 1,
+        "б": 1,
+        "в": 1,
+        "д": 1,
+        "е": 4,
+        "и": 3,
+        "к": 1,
+        "н": 3,
+        "о": 1,
+        "п": 1,
+        "р": 1,
+        "с": 1,
+        "т": 1,
+        "ъ": 1
+      },
+      "whitespace_occurrences": 2
+    }
+  ],
+  "bitmaps": {
+    "L": {"glyph":"L","codepoint":"0x0000004C","contours":1,"pixel_bbox":[11,16,22,35],"nonzero_pixels":104,"subpixel_area":586,"curve_reference_area_error":0,"curve_reference_coverage_error":0,"digest_le_u32":"6a7e59ddb3bfe413f286b48a9cf7af3036cfb0ef5461a2b8da296408d00df826","steps":{"lookup":433,"outline_to_path":1348,"transform":113,"initialize":6756,"scan_and_blend":9128},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":20}},
+    "a": {"glyph":"a","codepoint":"0x00000061","contours":2,"pixel_bbox":[10,21,22,35],"nonzero_pixels":136,"subpixel_area":775,"curve_reference_area_error":0.00258,"curve_reference_coverage_error":0.03871,"digest_le_u32":"5d7841e0aae293855cb9f885711e790a19ca2c421bb73efea320188fc2ce1175","steps":{"lookup":433,"outline_to_path":8305,"transform":785,"initialize":6756,"scan_and_blend":43337},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "c": {"glyph":"c","codepoint":"0x00000063","contours":1,"pixel_bbox":[10,21,20,35],"nonzero_pixels":91,"subpixel_area":519,"curve_reference_area_error":0.00385,"curve_reference_coverage_error":0.0578,"digest_le_u32":"4ca7a1da5f74cd9e5bd4cfe9c59813b884933263073348674483dbb07d402119","steps":{"lookup":433,"outline_to_path":3857,"transform":353,"initialize":6756,"scan_and_blend":25749},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "d": {"glyph":"d","codepoint":"0x00000064","contours":2,"pixel_bbox":[10,14,23,35],"nonzero_pixels":164,"subpixel_area":1001,"curve_reference_area_error":0.002,"curve_reference_coverage_error":0.02797,"digest_le_u32":"d3582a85ccd78d3231171af5426bfa99ab1c4b52d7c7b2e9abda3a755d4fa5b3","steps":{"lookup":433,"outline_to_path":6587,"transform":605,"initialize":6756,"scan_and_blend":43639},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":22}},
+    "e": {"glyph":"e","codepoint":"0x00000065","contours":2,"pixel_bbox":[10,21,23,35],"nonzero_pixels":135,"subpixel_area":781,"curve_reference_area_error":0.01408,"curve_reference_coverage_error":0.0525,"digest_le_u32":"54e79cc1d1a7433560256910b43710d9e5d22bf934aa9167ec470be061ed85d5","steps":{"lookup":433,"outline_to_path":5002,"transform":449,"initialize":6756,"scan_and_blend":30757},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "h": {"glyph":"h","codepoint":"0x00000068","contours":1,"pixel_bbox":[11,14,23,35],"nonzero_pixels":134,"subpixel_area":868,"curve_reference_area_error":0.00461,"curve_reference_coverage_error":0.02074,"digest_le_u32":"fd59dbc9f803815b3a8b591ac2faa3d11e2f42d4afa1ae00838f8703b9856184","steps":{"lookup":433,"outline_to_path":4470,"transform":401,"initialize":6756,"scan_and_blend":29638},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":22}},
+    "n": {"glyph":"n","codepoint":"0x0000006E","contours":1,"pixel_bbox":[11,21,23,35],"nonzero_pixels":112,"subpixel_area":727,"curve_reference_area_error":0.00275,"curve_reference_coverage_error":0.01926,"digest_le_u32":"ef87fd1e202d5811455526a95b502e58ced2379af9b18b1a923e0b28ea74622c","steps":{"lookup":433,"outline_to_path":4518,"transform":401,"initialize":6756,"scan_and_blend":29126},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "o": {"glyph":"o","codepoint":"0x0000006F","contours":2,"pixel_bbox":[10,21,24,35],"nonzero_pixels":135,"subpixel_area":774,"curve_reference_area_error":0.02067,"curve_reference_coverage_error":0.04393,"digest_le_u32":"933636ca112e06295f308c07d7be15bd5909a22d6e5ad9a63d23e4d78bf24153","steps":{"lookup":433,"outline_to_path":4948,"transform":449,"initialize":6756,"scan_and_blend":37682},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "s": {"glyph":"s","codepoint":"0x00000073","contours":1,"pixel_bbox":[10,21,18,35],"nonzero_pixels":97,"subpixel_area":553,"curve_reference_area_error":0.00362,"curve_reference_coverage_error":0.04702,"digest_le_u32":"859621a07c0fce1e2be3f1431ca258645204bd96e91cb882574356c6513193a4","steps":{"lookup":433,"outline_to_path":6016,"transform":569,"initialize":6756,"scan_and_blend":30520},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "t": {"glyph":"t","codepoint":"0x00000074","contours":1,"pixel_bbox":[9,17,19,35],"nonzero_pixels":102,"subpixel_area":559,"curve_reference_area_error":0,"curve_reference_coverage_error":0.01431,"digest_le_u32":"632721a58a332222d1bdf428a257b5315b6031b3e92881bb5978eea0db35825b","steps":{"lookup":433,"outline_to_path":4041,"transform":353,"initialize":6756,"scan_and_blend":20593},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":19}},
+    "О": {"glyph":"О","codepoint":"0x0000041E","contours":2,"pixel_bbox":[10,15,29,35],"nonzero_pixels":198,"subpixel_area":1170,"curve_reference_area_error":0.00171,"curve_reference_coverage_error":0.04103,"digest_le_u32":"73ab7aa2333c411cd29531f251e775363d1efd7016e3d5948df9319f42677471","steps":{"lookup":563,"outline_to_path":5927,"transform":545,"initialize":6756,"scan_and_blend":48133},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":21}},
+    "б": {"glyph":"б","codepoint":"0x00000431","contours":2,"pixel_bbox":[10,16,24,35],"nonzero_pixels":161,"subpixel_area":924,"curve_reference_area_error":0.00541,"curve_reference_coverage_error":0.04221,"digest_le_u32":"ede424667ca0a581b702dd012a007b28508ed43ac9be432b124f7cca07f83bd8","steps":{"lookup":563,"outline_to_path":6697,"transform":605,"initialize":6756,"scan_and_blend":47460},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":20}},
+    "в": {"glyph":"в","codepoint":"0x00000432","contours":3,"pixel_bbox":[11,21,23,35],"nonzero_pixels":144,"subpixel_area":880,"curve_reference_area_error":0.01477,"curve_reference_coverage_error":0.02614,"digest_le_u32":"afb5c20786fc3ebe2ef133fa5ad74a495d872baade0942352bae297ec5f0c493","steps":{"lookup":563,"outline_to_path":6143,"transform":557,"initialize":6756,"scan_and_blend":29086},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "д": {"glyph":"д","codepoint":"0x00000434","contours":2,"pixel_bbox":[9,21,23,39],"nonzero_pixels":156,"subpixel_area":961,"curve_reference_area_error":0.00104,"curve_reference_coverage_error":0.00312,"digest_le_u32":"a01a7fa9380e985d3a2955713036377e323d652a9b836370904ff1a22d7cd19d","steps":{"lookup":563,"outline_to_path":4119,"transform":341,"initialize":6756,"scan_and_blend":22142},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":19}},
+    "е": {"glyph":"е","codepoint":"0x00000435","contours":2,"pixel_bbox":[10,21,23,35],"nonzero_pixels":135,"subpixel_area":781,"curve_reference_area_error":0.01408,"curve_reference_coverage_error":0.0525,"digest_le_u32":"54e79cc1d1a7433560256910b43710d9e5d22bf934aa9167ec470be061ed85d5","steps":{"lookup":563,"outline_to_path":5002,"transform":449,"initialize":6756,"scan_and_blend":30757},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "и": {"glyph":"и","codepoint":"0x00000438","contours":1,"pixel_bbox":[11,21,23,35],"nonzero_pixels":144,"subpixel_area":852,"curve_reference_area_error":0.00352,"curve_reference_coverage_error":0.01761,"digest_le_u32":"5fa3db6609bba05a9b45f636755507a0a06dbf787aaaaa7965a3cdba4c227525","steps":{"lookup":563,"outline_to_path":3013,"transform":257,"initialize":6756,"scan_and_blend":20433},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "к": {"glyph":"к","codepoint":"0x0000043A","contours":1,"pixel_bbox":[11,21,23,35],"nonzero_pixels":117,"subpixel_area":705,"curve_reference_area_error":0,"curve_reference_coverage_error":0.04539,"digest_le_u32":"a971d0442ca2d64f09f1faa2a2074c1efd1b43d5d4bd432a5d73901e91e6c60e","steps":{"lookup":563,"outline_to_path":3932,"transform":341,"initialize":6756,"scan_and_blend":17779},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "н": {"glyph":"н","codepoint":"0x0000043D","contours":1,"pixel_bbox":[11,21,23,35],"nonzero_pixels":122,"subpixel_area":727,"curve_reference_area_error":0,"curve_reference_coverage_error":0,"digest_le_u32":"d59b5d39221e8ba42e57c603a4da3ad6f7b7c522088ceeb2c31c26e0122632fc","steps":{"lookup":563,"outline_to_path":2315,"transform":185,"initialize":6756,"scan_and_blend":12003},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "о": {"glyph":"о","codepoint":"0x0000043E","contours":2,"pixel_bbox":[10,21,24,35],"nonzero_pixels":135,"subpixel_area":774,"curve_reference_area_error":0.02067,"curve_reference_coverage_error":0.04393,"digest_le_u32":"933636ca112e06295f308c07d7be15bd5909a22d6e5ad9a63d23e4d78bf24153","steps":{"lookup":563,"outline_to_path":4948,"transform":449,"initialize":6756,"scan_and_blend":37682},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "п": {"glyph":"п","codepoint":"0x0000043F","contours":1,"pixel_bbox":[11,21,23,35],"nonzero_pixels":111,"subpixel_area":716,"curve_reference_area_error":0,"curve_reference_coverage_error":0,"digest_le_u32":"26b0cb1f22f92cf6aa7df646ed754e491052a77c09fb6d8ae197a0547db6a27f","steps":{"lookup":563,"outline_to_path":1662,"transform":137,"initialize":6756,"scan_and_blend":10958},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "р": {"glyph":"р","codepoint":"0x00000440","contours":2,"pixel_bbox":[11,21,24,40],"nonzero_pixels":155,"subpixel_area":960,"curve_reference_area_error":0.00417,"curve_reference_coverage_error":0.03333,"digest_le_u32":"6d88821a21aad8d0d5b7a07d02ab696993bc44570b757be693800779fa12fdb9","steps":{"lookup":563,"outline_to_path":6629,"transform":593,"initialize":6756,"scan_and_blend":42523},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":20}},
+    "с": {"glyph":"с","codepoint":"0x00000441","contours":1,"pixel_bbox":[10,21,20,35],"nonzero_pixels":91,"subpixel_area":519,"curve_reference_area_error":0.00385,"curve_reference_coverage_error":0.0578,"digest_le_u32":"4ca7a1da5f74cd9e5bd4cfe9c59813b884933263073348674483dbb07d402119","steps":{"lookup":563,"outline_to_path":3857,"transform":353,"initialize":6756,"scan_and_blend":25749},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "т": {"glyph":"т","codepoint":"0x00000442","contours":1,"pixel_bbox":[9,21,22,35],"nonzero_pixels":90,"subpixel_area":481,"curve_reference_area_error":0,"curve_reference_coverage_error":0,"digest_le_u32":"d7b8c1d62edcd21c21cc0795af0091f5440437e2f041a9642660a14049acbc5a","steps":{"lookup":563,"outline_to_path":1662,"transform":137,"initialize":6756,"scan_and_blend":7749},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}},
+    "ъ": {"glyph":"ъ","codepoint":"0x0000044A","contours":2,"pixel_bbox":[9,21,24,35],"nonzero_pixels":124,"subpixel_area":704,"curve_reference_area_error":0.00426,"curve_reference_coverage_error":0.01847,"digest_le_u32":"5cc32f27ff36502af343eb04e6239e9bf40bd38b7de77abbfdda0320b44655fe","steps":{"lookup":563,"outline_to_path":4483,"transform":401,"initialize":6756,"scan_and_blend":20420},"stock_raster_entries":{"0x915CC7DA":1,"0x915CC6D6":1,"0x915C9432":15}}
+  },
+  "caps": {
+    "per_raster_call_seconds": 0.75,
+    "instructions": 120000
+  },
+  "limits": "Original locale lookup and stock per-glyph software rasterization into bounded host RAM. Diagnostic transform/matrix; no stock phrase layout, GUI selection, GPU or LCD frame."
+}

@@ -1,0 +1,192 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "stock_map": {
+    "pool_init": [
+      {
+        "call": {
+          "rom": "0x901692F6",
+          "file_offset": "0x001492F6"
+        },
+        "target": {
+          "rom": "0x9029EA3C",
+          "file_offset": "0x0027EA3C"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x90169302",
+          "file_offset": "0x00149302"
+        },
+        "target": {
+          "rom": "0x9029EB28",
+          "file_offset": "0x0027EB28"
+        }
+      }
+    ],
+    "pool_layout": {
+      "rom": "0x9145D368",
+      "file_offset": "0x0143D368"
+    },
+    "base_literal": {
+      "rom": "0x9016932C",
+      "file_offset": "0x0014932C"
+    },
+    "base_value": "0x2E82AC00",
+    "create": [
+      {
+        "call": {
+          "rom": "0x90154482",
+          "file_offset": "0x00134482"
+        },
+        "target": {
+          "rom": "0x9029E720",
+          "file_offset": "0x0027E720"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x9029E7CA",
+          "file_offset": "0x0027E7CA"
+        },
+        "target": {
+          "rom": "0x9029EBAE",
+          "file_offset": "0x0027EBAE"
+        }
+      },
+      {
+        "call": {
+          "rom": "0x91647D70",
+          "file_offset": "0x01627D70"
+        },
+        "target": {
+          "rom": "0x916493F8",
+          "file_offset": "0x016293F8"
+        }
+      }
+    ],
+    "attribute_parse": [
+      {
+        "rom": "0x91649560",
+        "file_offset": "0x01629560"
+      },
+      {
+        "rom": "0x916494C8",
+        "file_offset": "0x016294C8"
+      }
+    ],
+    "field_writers": [
+      {
+        "rom": "0x916496E0",
+        "file_offset": "0x016296E0"
+      },
+      {
+        "rom": "0x91649748",
+        "file_offset": "0x01629748"
+      }
+    ],
+    "unexecuted_platform_call": {
+      "rom": "0x9029EB80",
+      "file_offset": "0x0027EB80"
+    }
+  },
+  "pool": {
+    "instructions": 146,
+    "allocated_shapes": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        720,
+        480
+      ],
+      [
+        720,
+        480
+      ],
+      [
+        960,
+        540
+      ],
+      [
+        960,
+        540
+      ]
+    ],
+    "bytes": [
+      8294400,
+      8294400,
+      1382400,
+      1382400,
+      2073600,
+      2073600
+    ],
+    "overhead": [
+      1105920,
+      8704,
+      17408,
+      512
+    ],
+    "total": 24633344,
+    "expected_entries": [
+      "0x2E93F400",
+      "0x2F128400",
+      "0x2F911400",
+      "0x2FA62C00",
+      "0x2FBB4400",
+      "0x2FDAE800"
+    ]
+  },
+  "address_writers": {
+    "pre_platform": 28,
+    "post_platform": 62
+  },
+  "info_pair": [
+    "0x2F911400",
+    "0x2FA62C00"
+  ],
+  "pair_select_steps": 18,
+  "serializer_steps": 22,
+  "surface_steps": {
+    "attribute_parser": 57,
+    "primary_and_secondary_writes": 21
+  },
+  "query_outputs": [
+    {
+      "choice": "side-88",
+      "attribute": "0x00003110",
+      "output": "0x2F911400",
+      "status": "0x00003000",
+      "instructions": 37
+    },
+    {
+      "choice": "side-92",
+      "attribute": "0x00003110",
+      "output": "0x2FA62C00",
+      "status": "0x00003000",
+      "instructions": 35
+    }
+  ],
+  "negative_controls": {
+    "mismatch_instructions": 11,
+    "different_device": {
+      "instructions": 21,
+      "pair": [
+        "0x2E93F400",
+        "0x2F128400"
+      ]
+    }
+  },
+  "caps": {
+    "instructions": 512,
+    "seconds": 0.25
+  },
+  "limits": "ROM-derived address metadata only. No backing range is mapped, read, or written. The platform display call and actual GPU draw are not modeled."
+}

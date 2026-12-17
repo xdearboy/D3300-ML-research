@@ -1,0 +1,30 @@
+{
+  "stock_sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff",
+  "cold_boot": false,
+  "scheduler": false,
+  "service_bodies_executed": false,
+  "sysc_preinit_executed": false,
+  "instructions": 3992,
+  "pending_masks": [
+    "0x1fc",
+    "0x1f0",
+    "0x1e0",
+    "0x1c0",
+    "0x0"
+  ],
+  "callback_slots": 42,
+  "message_ids": [
+    "0x00060F01",
+    "0x10060F01",
+    "0x00060F02",
+    "0x10060F02",
+    "0x20030001",
+    "0x00060F03",
+    "0x10060F03",
+    "0x20030003"
+  ],
+  "release_key": 84,
+  "alternate_key": 85,
+  "pending_bit_1_sends": 0,
+  "non_ok_sysc_key": 84
+}

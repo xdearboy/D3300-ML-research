@@ -1,0 +1,149 @@
+{
+  "stock_b": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "native_egl": {
+    "display_record": "0x2403BD90",
+    "config": "0x100F1480",
+    "id": 23,
+    "stock_sample_buffer_and_samples": [
+      1,
+      4
+    ],
+    "config_steps": 1553,
+    "display_steps": 108,
+    "bind_steps": 21,
+    "context_steps": 1209,
+    "new_context": "0x2403BD30",
+    "vg_context": "0x2403B7E0"
+  },
+  "native_pbuffer": {
+    "entry": {
+      "rom": "0x91648044",
+      "file_offset": "0x01628044"
+    },
+    "steps_to_poll": 1048,
+    "image": "0x2403BE10",
+    "visited_anchors": [
+      {
+        "stock": {
+          "rom": "0x916493AC",
+          "file_offset": "0x016293AC"
+        },
+        "index": 10
+      },
+      {
+        "stock": {
+          "rom": "0x916493DC",
+          "file_offset": "0x016293DC"
+        },
+        "index": 44
+      },
+      {
+        "stock": {
+          "rom": "0x9163DEE4",
+          "file_offset": "0x0161DEE4"
+        },
+        "index": 71
+      },
+      {
+        "stock": {
+          "rom": "0x9164B09C",
+          "file_offset": "0x0162B09C"
+        },
+        "index": 290
+      },
+      {
+        "stock": {
+          "rom": "0x9164B0E8",
+          "file_offset": "0x0162B0E8"
+        },
+        "index": 354
+      },
+      {
+        "stock": {
+          "rom": "0x9164A21C",
+          "file_offset": "0x0162A21C"
+        },
+        "index": 482
+      },
+      {
+        "stock": {
+          "rom": "0x9164A58C",
+          "file_offset": "0x0162A58C"
+        },
+        "index": 748
+      },
+      {
+        "stock": {
+          "rom": "0x9165A6C4",
+          "file_offset": "0x0163A6C4"
+        },
+        "index": 761
+      },
+      {
+        "stock": {
+          "rom": "0x9165D004",
+          "file_offset": "0x0163D004"
+        },
+        "index": 762
+      },
+      {
+        "stock": {
+          "rom": "0x9161B72C",
+          "file_offset": "0x015FB72C"
+        },
+        "index": 814
+      },
+      {
+        "stock": {
+          "rom": "0x9163F4D4",
+          "file_offset": "0x0161F4D4"
+        },
+        "index": 934
+      },
+      {
+        "stock": {
+          "rom": "0x9163F4F8",
+          "file_offset": "0x0161F4F8"
+        },
+        "index": 1047
+      }
+    ],
+    "first_hardware_instruction": {
+      "rom": "0x9164F754",
+      "file_offset": "0x0162F754"
+    },
+    "address": "0xA1100020",
+    "native_appended_words": [
+      "0x46041001",
+      "0x00000000",
+      "0x48318001",
+      "0x00000001",
+      "0x46041001",
+      "0x00000000",
+      "0x48022001",
+      "0x00000001"
+    ],
+    "combined_pending_words": 67,
+    "pbuffer_returned": false,
+    "became_current": false,
+    "same_old_context_at_stop": "0x22501000",
+    "controls": [
+      {
+        "name": "null_client_image",
+        "egl_error": "0x0000300C",
+        "steps": 352,
+        "added_words": 0
+      },
+      {
+        "name": "unregistered_config",
+        "egl_error": "0x00003005",
+        "steps": 349,
+        "added_words": 0
+      }
+    ]
+  },
+  "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, render batch, IRQ or pixels"
+}

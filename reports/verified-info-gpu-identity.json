@@ -1,0 +1,76 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "entry_rom": "0x91627540",
+  "dispatch_rom": "0x9161EFEC",
+  "queries": {
+    "VG_VENDOR": {
+      "selector": "0x2300",
+      "instructions": 4,
+      "pointer": "0x100DF854",
+      "load_rom": "0x9161EFF0",
+      "literal_rom": "0x9161F258",
+      "string_rom": "0x91669BB4",
+      "value": "TAKUMI Corporation"
+    },
+    "VG_RENDERER": {
+      "selector": "0x2301",
+      "instructions": 8,
+      "pointer": "0x100DF47D",
+      "load_rom": "0x9161F000",
+      "literal_rom": "0x9161F25C",
+      "string_rom": "0x916697DD",
+      "value": "GV330"
+    },
+    "VG_VERSION": {
+      "selector": "0x2302",
+      "instructions": 11,
+      "pointer": "0x100DF479",
+      "load_rom": "0x9161F00C",
+      "literal_rom": "0x9161F260",
+      "string_rom": "0x916697D9",
+      "value": "1.1"
+    },
+    "VG_EXTENSIONS": {
+      "selector": "0x2303",
+      "instructions": 15,
+      "pointer": "0x100DF478",
+      "load_rom": "0x9161F018",
+      "literal_rom": "0x9161F264",
+      "string_rom": "0x916697D8",
+      "value": ""
+    }
+  },
+  "invalid_selectors": [
+    {
+      "selector": "0x22ff",
+      "instructions": 15,
+      "pointer": "0x00000000"
+    },
+    {
+      "selector": "0x2304",
+      "instructions": 15,
+      "pointer": "0x00000000"
+    }
+  ],
+  "static_only": {
+    "shared_anchor": "0x101273F4",
+    "branch_targets": {
+      "0x916274F4": "0x9161EFE4",
+      "0x91627518": "0x9161EFDC",
+      "0x91623554": "0x9161F024",
+      "0x9161F06C": "0x9164F6D0",
+      "0x9165D06C": "0x9165A96C",
+      "0x9165A978": "0x916235A4",
+      "0x916235B8": "0x9161B72C",
+      "0x9161B73C": "0x9161F48C"
+    }
+  },
+  "caps_per_query": {
+    "instructions": 16,
+    "seconds": 0.25
+  },
+  "limits": "Isolated stock API identity only. Not a physical GPU probe, command decoder or IRQ model."
+}

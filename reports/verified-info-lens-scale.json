@@ -1,0 +1,90 @@
+{
+  "image": {
+    "size": 23854986,
+    "sha256": "c7eb89f1a8e699fdd92c907989682d6d8746a46648436137cbd7e138f9afc3ff"
+  },
+  "calls": [
+    {
+      "call": {
+        "rom": "0x9163BF4C",
+        "file_offset": "0x0161BF4C"
+      },
+      "target": {
+        "rom": "0x9163BB64",
+        "file_offset": "0x0161BB64"
+      }
+    },
+    {
+      "call": {
+        "rom": "0x9163BBF0",
+        "file_offset": "0x0161BBF0"
+      },
+      "target": {
+        "rom": "0x915C4AD8",
+        "file_offset": "0x015A4AD8"
+      }
+    },
+    {
+      "call": {
+        "rom": "0x9163BC98",
+        "file_offset": "0x0161BC98"
+      },
+      "target": {
+        "rom": "0x91618DA8",
+        "file_offset": "0x015F8DA8"
+      }
+    }
+  ],
+  "actual_numeric_helper": {
+    "rom": "0x915C4AD0",
+    "file_offset": "0x015A4AD0"
+  },
+  "numeric_helper_runtime": "0x1003A778",
+  "stock": {
+    "style_word_before_locale": 38,
+    "native_size_after_locale": 36,
+    "style_percent": [
+      100,
+      100
+    ],
+    "locale_axis_percent": [
+      75,
+      100
+    ],
+    "scale_16_16": [
+      1769472,
+      2359296
+    ],
+    "scale_units": [
+      27.0,
+      36.0
+    ],
+    "instructions": 568
+  },
+  "percent_control": {
+    "style_word_before_locale": 38,
+    "native_size_after_locale": 36,
+    "style_percent": [
+      80,
+      125
+    ],
+    "locale_axis_percent": [
+      75,
+      100
+    ],
+    "scale_16_16": [
+      1415577,
+      2949120
+    ],
+    "scale_units": [
+      21.599991,
+      45.0
+    ],
+    "instructions": 568
+  },
+  "caps": {
+    "instructions": 3500,
+    "seconds": 0.25
+  },
+  "limits": "Font scale at original CPU descriptor initialization; separate safe slices preserve stock metadata. No text placement, paint, or LCD presentation."
+}

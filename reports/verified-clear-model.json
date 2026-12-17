@@ -1,0 +1,176 @@
+{
+  "source": "stock B driver export; resulting clear writes are modeled",
+  "limits": "one known clear packet, no hardware backing, glyphs, interrupt, or scanout",
+  "native": {
+    "words": 59,
+    "matches_full_stock_draw": true,
+    "address_word": 45,
+    "pitch_word": 47,
+    "fill_word": 51,
+    "extent_word": 53
+  },
+  "positive": [
+    {
+      "name": "actual_image",
+      "target": "0x2DD06000",
+      "bytes_written": 76800,
+      "image_sha256": "e2cc2a1fa6131cf4d86faa3baf78851f35a36853e2467c257b3df9d89e85cce5",
+      "clear": {
+        "address": 768630784,
+        "pitch": 1920,
+        "width": 480,
+        "height": 40,
+        "pixel": 0
+      },
+      "command_and_guards_unchanged": true,
+      "capture": {
+        "0x50": "0x2DD00000",
+        "0x54": 58
+      }
+    },
+    {
+      "name": "allones_partial_other_buffer",
+      "target": "0x2DD22000",
+      "bytes_written": 73632,
+      "image_sha256": "e41aa677167ea157c1ddbd1ae6b62fca4b8798241287517d6b959138807822a2",
+      "clear": {
+        "address": 768745472,
+        "pitch": 1888,
+        "width": 472,
+        "height": 39,
+        "pixel": 4294967295
+      },
+      "command_and_guards_unchanged": true,
+      "capture": {
+        "0x50": "0x2DD00000",
+        "0x54": 58
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "target",
+      "changed_indices": [
+        45
+      ],
+      "cpu_steps": 1481,
+      "old_new_words": [
+        [
+          "0x2DD06000",
+          "0x2DD22000"
+        ]
+      ]
+    },
+    {
+      "name": "pitch",
+      "changed_indices": [
+        47,
+        53
+      ],
+      "cpu_steps": 1481,
+      "old_new_words": [
+        [
+          "0x01E00000",
+          "0x01D80000"
+        ],
+        [
+          "0x01DF0027",
+          "0x01D70027"
+        ]
+      ]
+    },
+    {
+      "name": "rows",
+      "changed_indices": [
+        53
+      ],
+      "cpu_steps": 1481,
+      "old_new_words": [
+        [
+          "0x01DF0027",
+          "0x01DF0026"
+        ]
+      ]
+    },
+    {
+      "name": "flag",
+      "changed_indices": [
+        51
+      ],
+      "cpu_steps": 1481,
+      "old_new_words": [
+        [
+          "0x00000000",
+          "0xFFFFFFFF"
+        ]
+      ]
+    },
+    {
+      "name": "nonboolean_flag",
+      "changed_indices": [
+        51
+      ],
+      "cpu_steps": 1481,
+      "old_new_words": [
+        [
+          "0x00000000",
+          "0xFFFFFFFF"
+        ]
+      ]
+    },
+    {
+      "name": "original_alternate_bank",
+      "rejected": "unknown destination/clear group",
+      "writes": 0,
+      "changed_indices": [
+        44,
+        46
+      ]
+    },
+    {
+      "name": "original_alternate_alignment",
+      "rejected": "unknown address alignment, pitch mode or clear value",
+      "writes": 0,
+      "changed_indices": [
+        47,
+        53
+      ]
+    },
+    {
+      "name": "known_packet_one_word_corrupted",
+      "rejected": "unknown clear command/state",
+      "writes": 0,
+      "changed_indices": [
+        0
+      ]
+    },
+    {
+      "name": "known_packet_changed_guard_target",
+      "rejected": "target outside declared image",
+      "writes": 0,
+      "changed_indices": [
+        45
+      ]
+    },
+    {
+      "name": "known_packet_excess_height",
+      "rejected": "target outside declared image",
+      "writes": 0,
+      "changed_indices": [
+        53
+      ]
+    },
+    {
+      "name": "submit_wrong_count",
+      "rejected": "submission outside designated command slot",
+      "writes": 0,
+      "changed_indices": []
+    },
+    {
+      "name": "submit_wrong_slot",
+      "rejected": "submission outside designated command slot",
+      "writes": 0,
+      "changed_indices": []
+    }
+  ]
+}
