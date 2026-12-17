@@ -206,7 +206,8 @@ def on_miss(data, mem, cb, bank):
     return tuple((rt(a), rt(b)) for a, b in extra) + tuple(plain)
 
 
-def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True, language=3, *, bank=None):
+def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True, language=3, *,
+          bank=None, selected=None):
     property_read = view != 0x162
     miss = property_read and cache is None
     getter = miss and cb is not None
@@ -241,11 +242,15 @@ def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True,
                          expected, "initially empty cache slot")
         return cpu, arm, trace
 
-    row = writer.replay(data, language, status, callback_live=locale, run_formatter=formatter)
-    resource = {writer.LENS_ABSENT: 150, writer.ADJACENT: 154, 0: 0}[status] if eligible else 0
+    rendered = []
+    row = writer.replay(data, language, status, callback_live=locale, run_formatter=formatter,
+                        rendered_bytes=rendered)
+    resource = {writer.LENS_ABSENT: 150, writer.ADJACENT: 154, 0: 0, 0x78000050: 0}[status] if eligible else 0
     text = bool(resource and locale)
     assert_equal((row["resource"], row["command"], row["localized_calls"], bool(row["text"])),
                  (resource, h(0x03000005 if text else 0x00800000), int(text), text), "row 45 payload")
+    if selected is not None:
+        selected.append((eligible, rendered[0] if rendered else (b"", 0)))
     return row["instructions"]
 
 

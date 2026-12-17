@@ -51,7 +51,7 @@ def memory(data, stock, frame, args, *, scale=False):
     return mem, code
 
 
-def scale_values(data, frame, renderer, args, *, percent=None):
+def scale_values(data, frame, renderer, args, *, percent=None, resource=150):
     actual = bytearray(args)
     if percent is not None:
         struct.pack_into("<hh", actual, 52, *percent)
@@ -73,7 +73,8 @@ def scale_values(data, frame, renderer, args, *, percent=None):
     factors = tuple(frame[SP-FONT_STACK+n] for n in (164, 165))
     pair = struct.unpack("<2i", cpu.mem_read(SCALE_DESC+4, 8))
     valid = struct.unpack("<I", cpu.mem_read(SCALE_DESC+72, 4))[0]
-    assert_equal((size, factors, valid, cpu.reg_read(arm.UC_ARM_REG_R0)), (36, (75, 100), 1, 1),
+    expected_factors = {150: (75, 100), 154: (74, 100)}[resource]
+    assert_equal((size, factors, valid, cpu.reg_read(arm.UC_ARM_REG_R0)), (36, expected_factors, 1, 1),
                  "native overrides style size and applies actual locale factors")
     expected = tuple((p*65536*size // 100)*f // 100 for p, f in zip(percentages, factors))
     assert_equal(pair, expected, "independent signed fixed-point scale calculation")

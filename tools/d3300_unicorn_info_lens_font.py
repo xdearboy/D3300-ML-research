@@ -63,6 +63,13 @@ def layout_abi(data, stock_widget, content, resource, renderer, scene, width, he
     widget = bytearray(cpu.mem_read(WIDGET, len(widget)))
     assert_equal(struct.unpack_from("<I", widget, 284)[0], METADATA, "stock metadata setter holds renderer selector")
 
+    return render_call(data, widget, content, resource, renderer, scene, width, height,
+                       metadata_steps=len(meta), font_args=font_args)
+
+
+def render_call(data, widget, content, resource, renderer, scene, width, height, *,
+                metadata_steps, font_args, deferred=None, destination=DEST, metadata=METADATA):
+    """Reuse the guarded mode-2 call, optionally entering via the original deferred refresh."""
     ws = ((0x915CA352, 0x915CA480), (0x915CA48C, 0x915CA496), (0x915E5704, 0x915E570C),
           (0x915CA1FA, 0x915CA204), (0x915CA21E, 0x915CA228), (0x915CA242, 0x915CA274),
           (0x915CA274, 0x915CA27E), (0x915CA29A, 0x915CA2AE), (0x915CA2AE, 0x915CA2BC),
@@ -70,9 +77,12 @@ def layout_abi(data, stock_widget, content, resource, renderer, scene, width, he
           (0x9162D58E, 0x9162D596), (0x9162D5CA, 0x9162D5CE), (0x9160B240, 0x9160B26A),
           (0x9162D74C, 0x9162D75A), (0x915D2282, 0x915D22A2), (0x9161FF42, 0x9161FF46),
           (0x915D1B36, 0x915D1B62), (0x915E754C, 0x915E7576))
+    if deferred is not None:
+        ws += ((0x915CA684, 0x915CA6E6), (0x915CB09A, 0x915CB0B0), (0x915E62FC, 0x915E6306),
+               (0x9162C406, 0x9162C40E), (0x9162C4D4, 0x9162C4E6), (0x9162EAE0, 0x9162EAE4))
     mem, code = fixture(data, ws, ((RENDER_TABLE, 8), (0x9162DB4C, 4)))
     mem.map(WIDGET, widget, "rw")
-    mem.map(DEST, content, "r")
+    mem.map(destination, content, "r")
     mem.map(RENDER, renderer, "r")
     mem.map(SCENE, scene, "r")
     linked = bytearray(28)
@@ -82,11 +92,18 @@ def layout_abi(data, stock_widget, content, resource, renderer, scene, width, he
     surface = bytearray(277)
     struct.pack_into("<II", surface, 76, width, height)
     mem.map(SURFACE, surface, "r")
-    mem.map(METADATA, struct.pack("<I", resource), "r")
+    mem.map(metadata, struct.pack("<I", resource), "r")
     error = 0x10128720
     mem.map(error, read(data, origin(error, RESET), 4), "rw")
-    regs = [WIDGET, SCENE, 4]+[0]*10+[SP, RET|1]
-    cpu, arm, trace = run_cpu(mem, regs, rt(0x915CA352), rt(CALLBACK), code, limit=LIMIT)
+    if deferred is None:
+        entry, operation = 0x915CA352, 4
+        regs = [WIDGET, SCENE, operation]+[0]*10+[SP, RET|1]
+    else:
+        entry, operation = 0x915CA6BE, 1
+        regs = [WIDGET]+[0]*12+[SP, RET|1]
+        for address, payload in deferred:
+            mem.map(address, payload, "r")
+    cpu, arm, trace = run_cpu(mem, regs, rt(entry), rt(CALLBACK), code, limit=LIMIT)
     reg = [cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}")) for i in range(4)]
     render, call_style, surface_args, caller = reg
     raw = bytes(cpu.mem_read(call_style, 56))
@@ -94,18 +111,19 @@ def layout_abi(data, stock_widget, content, resource, renderer, scene, width, he
     out = struct.unpack("<6I", cpu.mem_read(surface_args, 24))
     state = struct.unpack("<5I", cpu.mem_read(caller, 20))
     assert_equal((render, got[:2], out[:4], state[:4]),
-                 (RENDER, (DEST, len(content)-1), (WIDGET+288, 0, width, height),
-                  (WIDGET, 0, METADATA, 4)), "stock renderer receives exact original text and parameters")
+                 (RENDER, (destination, len(content)-1), (WIDGET+288, 0, width, height),
+                  (WIDGET, 0, metadata, operation)), "stock renderer receives exact original text and parameters")
     assert_equal(got[12], 38, "stock widget passes first serialized style word unchanged")
     assert_equal(bytes(cpu.mem_read(got[0], got[1]+1)), content, "native UTF-16 bytes reach callback")
     if font_args is not None:
         font_args.append((raw, bytes(cpu.mem_read(caller, 20)), content, resource))
     return {"entry": loc(CALLBACK), "selector": resource, "caption_bytes": got[1],
             "first_style_word": got[12], "surface_size_fixture": list(out[2:4]), "operation": state[3],
-            "native_metadata_setter_instructions": len(meta), "native_layout_call_instructions": len(trace)}
+            "native_metadata_setter_instructions": metadata_steps, "native_layout_call_instructions": len(trace)}
 
 
-def font_selection(data, renderer, locale, call_args, caller, content, resource, *, selection_state=None):
+def font_selection(data, renderer, locale, call_args, caller, content, resource, *, selection_state=None,
+                   destination=DEST, metadata=METADATA):
     # Starts at the actual A32 renderer's prepared argument handling, after
     # drawing-environment setup. No graphics hardware call is modeled here.
     mem = memory_for(data, None)
@@ -130,8 +148,8 @@ def font_selection(data, renderer, locale, call_args, caller, content, resource,
     mem.map(FONT_ARGS, call_args, "r")
     mem.map(FONT_CALLER, caller, "r")
     mem.map(FONT_STACK, bytes(4096), "rw")
-    mem.map(DEST, content, "r")
-    mem.map(METADATA, struct.pack("<I", resource), "r")
+    mem.map(destination, content, "r")
+    mem.map(metadata, struct.pack("<I", resource), "r")
     reg = [0]*15
     sp = FONT_STACK + 0xE00
     reg[4], reg[5], reg[7], reg[13] = RENDER, FONT_ARGS, FONT_CALLER, sp
@@ -141,7 +159,7 @@ def font_selection(data, renderer, locale, call_args, caller, content, resource,
     size = struct.unpack("<I", cpu.mem_read(sp+216, 4))[0]
     font_at, font_size = struct.unpack("<II", cpu.mem_read(sp+16, 8))
     assert_equal((source, size, font_at, font_size, trace.count(0x90165AE8)),
-                 (DEST, len(content)-1, FONT, FONT_SIZE, 1),
+                 (destination, len(content)-1, FONT, FONT_SIZE, 1),
                  "native renderer retains the exact UTF-16 span and resolves stock HIF")
     if selection_state is not None:
         selection_state.append((bytes(cpu.mem_read(FONT_STACK, 4096)),
