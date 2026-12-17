@@ -28,10 +28,10 @@ from d3300_unicorn_info_lens_widget import (
 )
 from d3300_unicorn_info_lens_writer import ADJACENT, LENS_ABSENT
 from d3300_unicorn_info_property596 import FIRST, callback_pointer, row45
+from d3300_unicorn_info_strip_dispatch import TEXT_COMMAND, TEXT_RECORD as RECORD, dispatch
 
 EMPTY = 0x78000050
 RU = 15
-RECORD = 0x20027000
 START, END = 0x9163E98C, 0x9163EA0C
 RELEASE, FREED, VISIBLE = 0x916304DE, 0x9162D742, 0x91620974
 UPDATE = (
@@ -69,17 +69,24 @@ class Strip:
         self.scene[208] = 1
         self.content = b""
 
-    def update(self, source, resource):
+    def update(self, source, resource, command):
+        self.widget, route = dispatch(self.data, command, self.widget, self.parent, self.owner)
+        assert_equal(bool(source), command == TEXT_COMMAND, "stock command and payload agree")
+        if not source:
+            # The stock type-1 callback hides both elements, not a zero-length replacement.
+            retained = struct.unpack_from("<I", self.widget, 224)[0]
+            return {"bytes": retained, "release_requested": False, "visible": False,
+                    "dirty": bool(route["hide_calls"]), "route": route}
         old, length = struct.unpack_from("<II", self.widget, 220)
         prior = old if length else None
-        destination = (DEST if prior != DEST else DEST+0x3000) if source else WIDGET+228
+        destination = DEST if prior != DEST else DEST+0x3000
         mem, windows = fixture(self.data, UPDATE, ((0x91618D74, 4),))
         mem.map(WIDGET, self.widget, "rw")
         mem.map(PARENT, self.parent, "r")
         mem.map(OWNER, self.owner, "rw")
         mem.map(SCENE, self.scene, "r")
         mem.map(RECORD, struct.pack("<4I", SOURCE, 0, len(source), resource), "r")
-        mem.map(SOURCE, source or b"\0", "r")
+        mem.map(SOURCE, source, "r")
         if prior:
             mem.map(prior, self.content, "r")
         trace, regs = [], [0]*15
@@ -95,13 +102,11 @@ class Strip:
             regs[13:] = cpu.reg_read(arm.UC_ARM_REG_SP), cpu.reg_read(arm.UC_ARM_REG_LR)
             return cpu
 
-        begin = START
-        if source:
-            step(begin, rt(ALLOCATE))
-            assert_equal((regs[0], regs[1], regs[14]), (CONTEXT, len(source)+1, rt(RESUME)|1),
-                         "native allocation request")
-            mem.map(destination, b"\xCC"*(len(source)+1), "rw")
-            regs[0], begin = destination, RESUME
+        step(START, rt(ALLOCATE))
+        assert_equal((regs[0], regs[1], regs[14]), (CONTEXT, len(source)+1, rt(RESUME)|1),
+                     "native allocation request")
+        mem.map(destination, b"\xCC"*(len(source)+1), "rw")
+        regs[0], begin = destination, RESUME
         if prior:
             step(begin, rt(RELEASE))
             assert_equal((regs[0], regs[1], regs[14]), (CONTEXT, prior, rt(FREED)|1),
@@ -112,16 +117,12 @@ class Strip:
         cpu = step(begin, rt(END))
         assert_equal((regs[0], regs[13], cpu.mem_read(WIDGET+112, 1)[0]), (1, SP, 1),
                      "native renderer selected visible text")
-        if not source:
-            # Empty-output policy is ours: do not infer a hide from the formatter's bits.
-            regs[:] = [WIDGET, 0]+[0]*11+[SP, RET|1]
-            cpu = step(VISIBLE, RET)
         widget = bytes(cpu.mem_read(WIDGET, len(self.widget)))
         actual = bytes(cpu.mem_read(destination, len(source)+1))
         assert_equal((struct.unpack_from("<II", widget, 220), actual, trace.count(rt(BYTE_COPY))),
                      ((destination, len(source)), source+b"\0", len(source)), "native live replacement")
         assert_equal((widget[112], widget[280], cpu.mem_read(OWNER+56, 1)[0]),
-                     (int(bool(source)), 0, 1), "native visibility, deferred flag and dirty owner")
+                     (1, 0, 1), "native visibility, deferred flag and dirty owner")
         assert_equal(struct.unpack_from("<I", widget, 284)[0], RECORD+12, "native record selector")
         assert_equal((self.owner[56], trace.count(rt(0x915CA804))), (0, 1),
                      "native setter took deferred redraw on a clean host owner")
@@ -129,7 +130,7 @@ class Strip:
         self.dirty_owner = bytes(cpu.mem_read(OWNER, len(self.owner)))
         self.metadata_steps = trace.index(rt(0x9162CE6C)) - trace.index(rt(0x915CAC80))
         return {"bytes": len(source), "release_requested": bool(prior), "visible": bool(widget[112]),
-                "dirty": True, "steps": len(trace)}
+                "dirty": True, "steps": len(trace), "route": route}
 
     def render(self, resource):
         dest = struct.unpack_from("<I", self.widget, 220)[0]
@@ -186,7 +187,7 @@ class Replay:
         observed = []
         steps = row45(self.strip.data, self.cb, cache=FIRST if bank is None else None, status=status,
                       language=RU, bank=bank, selected=observed)
-        eligible, (stock, resource) = observed[0]
+        eligible, (stock, resource), command = observed[0]
         # Restrict the custom branch to verified no-lens and empty cases.
         timer = copy.copy(self.timer)
         timer.observe("ordinary-info-output", 1, now_ms, accepted=True)
@@ -204,7 +205,7 @@ class Replay:
         if self.last != (source, selector):
             # Reject the entire candidate (e.g. overflow) before publishing any partial host state.
             candidate = copy.copy(self.strip)
-            frame["widget"] = candidate.update(source, selector)
+            frame["widget"] = candidate.update(source, selector, TEXT_COMMAND if overlay else command)
             if source:
                 frame["draw"] = candidate.render(selector)
                 assert_equal(frame["draw"]["text"], frame["text"], "selected bytes reached native layout")
@@ -218,8 +219,8 @@ def verify(data, text, *, restore="warning"):
     status = {"warning": LENS_ABSENT, "blank": EMPTY}[restore]
     frames = [run.frame(0, LENS_ABSENT), run.frame(999, status), run.frame(1000, status)]
     assert_equal([f["mode"] for f in frames], ["overlay", "overlay", restore], "host clock transition")
-    assert_equal(("widget" in frames[1], frames[2]["widget"]["release_requested"]), (False, True),
-                 "no duplicate rewrite; previous allocation release requested")
+    assert_equal(("widget" in frames[1], frames[2]["widget"]["release_requested"]),
+                 (False, restore == "warning"), "no duplicate rewrite; release only on replacement")
     return {"image": SHA256, "widget": "TXT_Err_Popup", "id": WARNING[2], "box": run.strip.box,
             "frames": frames, "limits": "Host clock relative to first accepted INFO event. Seeded status, "
             "widget links, heap returns and deferred scene. Stock calls in slices; first glyph reaches "

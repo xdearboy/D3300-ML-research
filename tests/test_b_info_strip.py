@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from d3300_unicorn_info_group import publish_group
 from d3300_unicorn_info_strip import ADJACENT, EMPTY, LENS_ABSENT, SIZE, ProbeFault, Replay, verify
+from d3300_unicorn_info_strip_dispatch import TEMPLATES, dispatch
 from tests.test_b_info_lens_status import NONE, decode_snapshot, query, sample, scan
 
 TEXT = "DEVO / D3VO.RU"
@@ -65,7 +66,8 @@ class NativeStrip(unittest.TestCase):
         self.assertIsNone(end["text"])
         self.assertNotIn("draw", end)
         self.assertEqual((end["widget"]["visible"], end["widget"]["bytes"], end["widget"]["release_requested"]),
-                         (False, 0, True))
+                         (False, 8, False))
+        self.assertEqual(end["widget"]["route"]["hide_calls"], 2)
         bad = self.cli("W"*14)
         self.assertNotEqual(bad.returncode, 0)
         self.assertEqual(bad.stdout, "")
@@ -87,7 +89,22 @@ class NativeStrip(unittest.TestCase):
         self.assertEqual((warning["formatter_steps"], warning["stock_resource"], warning["text"]),
                          (860, 150, "Объектив не присоединен"))
         self.assertEqual(run.frame(1076, empty, bank=bank)["mode"], "blank")
-        self.assertEqual(run.frame(1077, candidate, bank=bank)["mode"], "warning")
+        restored = run.frame(1077, candidate, bank=bank)
+        self.assertEqual((restored["mode"], restored["widget"]["release_requested"]), ("warning", True))
+
+    def test_all_six_native_dispatch_tables(self):
+        run = Replay(self.data, TEXT)
+        run.frame(0, LENS_ABSENT)
+        strip = run.strip
+        for template in TEMPLATES:
+            for cmd, slot, hides in ((0x03000005, 1, 0), (0x00800000, 12, 2)):
+                with self.subTest(template=template, command=cmd):
+                    widget, route = dispatch(self.data, cmd, strip.widget, strip.parent, strip.owner,
+                                             template=template)
+                    self.assertEqual((route["slot"], route["hide_calls"]), (slot, hides))
+                    self.assertEqual(widget[112], int(not hides))
+                    self.assertEqual(widget[220:228], strip.widget[220:228])
+
 
     def test_another_warning_preempts_and_no_retrigger(self):
         run = Replay(self.data, TEXT)

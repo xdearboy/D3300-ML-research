@@ -250,7 +250,7 @@ def row45(data, cb, cache=None, view=98, status=writer.LENS_ABSENT, locale=True,
     assert_equal((row["resource"], row["command"], row["localized_calls"], bool(row["text"])),
                  (resource, h(0x03000005 if text else 0x00800000), int(text), text), "row 45 payload")
     if selected is not None:
-        selected.append((eligible, rendered[0] if rendered else (b"", 0)))
+        selected.append((eligible, rendered[0] if rendered else (b"", 0), int(row["command"], 16)))
     return row["instructions"]
 
 

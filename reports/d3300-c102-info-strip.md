@@ -23,7 +23,7 @@ The replay keeps one 300-byte type-8 widget (ID 158, `TXT_Err_Popup`).
 | 0 | DEVO / D3VO.RU | 28 bytes, 14 placements, first OpenVG glyph D |
 | 999 | same | no second write or timer extension (host policy) |
 | 1000 | Объектив не присоединен | 46 fresh bytes, 23 placements, first OpenVG glyph О |
-| 1000, alternate run | no text | inline empty string, zero length, visibility off |
+| 1000, alternate run | no text | text and backing hidden, buffer retained |
 
 The firmware does **not** contain the custom caption. The host chooses
 UTF-16LE bytes and uses selector 150 for its existing style. On expiry
@@ -32,6 +32,35 @@ The [joined snapshot](d3300-c102-info-group.md) test also exercises a
 formerly empty line becoming a warning. A denied property cannot request
 the caption. Resource 154 preempts it immediately; the native horizontal
 factor for this Russian resource is 74%, not the 75% observed for 150.
+
+## Stock row-45 visibility
+
+The table literal at `0x90021638` is saved in startup field +64.
+`0x9003E9B6` copies it to GUI registry +48. The non-override path at
+`0x91637720` selects `0x100F58B4[template]` using a host-provided view
+and a one-entry list of command buffers. After the cache-setup gap,
+the guarded A32 loop at `0x91637888` runs with index 45. All six
+`ScrPSD_Screen` templates reference the same two action banks:
+
+| Named object | Bank | Text slot 1 | Empty slot 12 |
+| --- | --- | --- | --- |
+| 2: TXT_Err_Popup (158) | `0x9111013C` | type 8, text | type 1, off |
+| 1: IMG_Err_Popup_base (160) | `0x91110240` | type 1, on | type 1, off |
+
+The actual selector `0x916375E0` maps `0x03000005` to 1 and
+`0x00800000` to 12. The CLI uses the stock command on restoration.
+Only the custom caption uses a host-selected text command and bytes.
+
+The text branch stops on entry to `0x9163E84C`, with the real
+type-8 target and the expected record pointer. The second bank's
+'on' action is table evidence only: the positive slice does not
+continue through both callbacks. The empty branch runs both
+`0x9163E258` callbacks to the end of row 45. Starting visible, both
+objects become hidden via `0x91620974`; the text pointer and byte
+count remain unchanged. The next nonempty update requests release
+of the retained buffer. The fixture supplies a warm object cache, a
+minimal backing image with matching prior visibility, no optional view
+callback, and a fresh action cache. No claim is made about compositing.
 
 ## Native execution vs fixtures
 
@@ -45,9 +74,6 @@ factor for this Russian resource is 74%, not the 75% observed for 150.
   submissions and selects deferred mode (scene +208). It separately calls
   `0x915CA6BE`; the original mode-2 code reaches `0x9163BCBC` with operation 1,
   the newly copied bytes and their selector. The host does not run the scheduler.
-- Empty stock output (`0x00800000`) is **not proof** of an automatic hide.
-  The host explicitly requests a zero-length replacement and invokes the
-  native visibility setter with zero. No image is inferred from this.
 - Actual font selection, line fit and all placement matrices are checked
   in bounded slices. The [type-5 dispatcher](d3300-c102-info-lens-draw.md)
   reaches the first glyph at `0x915CFC66` for each nonempty update. This is
