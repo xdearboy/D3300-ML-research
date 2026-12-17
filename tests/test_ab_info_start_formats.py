@@ -71,9 +71,37 @@ class InfoStartFormats(unittest.TestCase):
             insn = half(pc)
             self.assertEqual(insn & 0xFF00, 0xC100)
             self.assertEqual(insn & 31, offset)
-        for pc, arg in ((0xBFC16304, 1), (0xBFC3C3AC, 0)):
+
+        def check_call(pc, dest, slot=0x6500):  # NOP unless specified
             hi, lo = half(pc), half(pc + 2)
             self.assertEqual(hi & 0xFC00, 0x1800)  # compact JAL is not JALX
             target = (pc & 0xF0000000) | ((hi & 31) << 23) | ((hi & 0x3E0) << 13) | (lo << 2)
-            self.assertEqual(target, 0xBFC3C58C)
-            self.assertEqual(half(pc + 4), 0x6C00 | arg)  # LI a0 in delay slot
+            self.assertEqual((target, half(pc + 4)), (dest, slot))
+
+        for pc, arg in ((0xBFC16304, 1), (0xBFC3C3AC, 0)):
+            check_call(pc, 0xBFC3C58C, 0x6C00 | arg)  # LI a0 in delay slot
+
+        # InfoDispData: calls in the conditional field-builder path, not TX.
+        info, = struct.unpack_from(">I", a, 0xAB69C + 12 * 0x2D + 4)
+        self.assertEqual(info, 0xFFFF4E58)
+        check_call(0xBFC2EF7A, 0xBFC33FC4)
+        check_call(0xBFC33FEC, 0xBFC34138)
+        check_call(0xBFC33FF2, 0xBFC3415C)
+        check_call(0xBFC340BE, 0xBFC351EC)
+        check_call(0xBFC351EE, 0xBFC31FF4)
+
+        # Both routines build their own literal base in v0 and LW v1,0(v0).
+        for pc, table in ((0xBFC3413C, 0xBFCA36B4), (0xBFC3415C, 0xBFCA36BC)):
+            self.assertEqual((half(pc + 2), half(pc + 6) & 0xFFE0, half(pc + 8)),
+                             (0x4AEA, 0x4A00, 0x9A60))
+            self.assertEqual((imm(pc) << 16) + imm(pc + 4), table)
+            self.assertEqual(struct.unpack_from(">I", a, table - 0xBFC00000)[0], info)
+        # LW v0,4(v0); BEXT byte 12 bit 2 via v0; BINS byte 0 bit 5 via v1.
+        self.assertEqual(struct.unpack_from(">I", a, 0xA36B8)[0], 0xFFFF4BD4)
+        self.assertEqual(tuple(half(p) for p in range(0xBFC34146, 0xBFC34150, 2)),
+                         (0x9A41, 0x65DA, 0xFD4C, 0x65DB, 0xFBA0))
+        self.assertEqual(half(0xBFC34180), 0xC3E0)  # SB a3,0(v1)
+
+        # Separate direct store: LUI v0,0xFFFF; SB a3,0x4E7E(v0).
+        self.assertEqual((half(0xBFC35218), half(0xBFC3521C)), (0x4AFF, 0xC2FE))
+        self.assertEqual((imm(0xBFC35216) << 16) + imm(0xBFC3521A), info + 38)
