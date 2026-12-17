@@ -151,3 +151,24 @@ screen.
 ```sh
 python3 -B tools/probe_pbuffer_native.py "$D3300_B_FIRMWARE" --capture-resume
 ```
+
+### Original return reaches a second status dependency
+
+`--capture-caller` starts from the same modeled wait return, but also runs the
+stock submit epilogue and follows its original stacked return address. In
+five more instructions it unwinds a 16-byte frame, restores r4–r6, reaches the
+post-flush caller and computes the address for another graphics status read.
+
+Execution stops **before** the load at ROM `0x9164F720` targeting
+`0xA1100020`. The unexecuted caller instruction at `0x9163F598` tests
+`0x2A4`, unlike the pre-submit ready check of bit 1. The proof deliberately
+does not reuse the initial ready seed to answer this later query. The ring
+remains retired and the old graphics contexts remain current.
+
+The missing input is the device state after retirement, not a guessed return
+address or stack value. The checkpoint does not advance pbuffer construction
+past that graphics poll, generate any additional completion, or prove pixels.
+
+```sh
+python3 -B tools/probe_pbuffer_native.py "$D3300_B_FIRMWARE" --capture-caller
+```

@@ -93,7 +93,7 @@ def egl_setup(data, run):
             "context_steps": len(creator), "new_context": h(ctx), "vg_context": h(ptr(run,ctx+4))}
 
 
-def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capture_irq=False, capture_resume=False):
+def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capture_irq=False, capture_resume=False, capture_caller=False):
     for a, b in (
         (0x91648044, 0x916482A0), (0x9164B09C, 0x9164B140),
         (0x91648EE0, 0x91648EF4), (0x91648EF4, 0x91648F14),
@@ -168,11 +168,12 @@ def create_pbuffer(run, setup, glyph_image, old_vg, *, capture_ready=False, capt
     if capture_ready or capture_irq or capture_resume:
         result["ready_only_submission"] = capture_pbuffer_wait(
             run, regs, words, old_vg, capture_irq=capture_irq or capture_resume, capture_resume=capture_resume,
+            capture_caller=capture_caller,
         )
     return result
 
 
-def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False, capture_resume=False):
+def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False, capture_resume=False, capture_caller=False):
     """Capture the native 67-word submit before entering the kernel wait."""
     aperture = ptr(run, DEV+4)
     for a, b in (
@@ -198,6 +199,10 @@ def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False
             run.code(lo, hi)
         run.literal(0x91657BB8)
         run.f.mem.map(IRQ_MASK-4, b"\xCC"*4, "rw")
+    if capture_caller:
+        # Resume only through the stock return and status accessor entry. Do
+        # not execute the later MMIO read using the initial ready seed.
+        run.code(0x9164F718, 0x9164F720)
     cpu, arm, trace = run_cpu(run.f.mem, regs, rt(PBUFFER), rt(0x9164F78C), tuple(run.windows),
                               limit=4096, wall_seconds=1, thumb=False, vfp=True)
     order = (0x9164F754, 0x9163F500, 0x9163F510, 0x9163F524, 0x9163F528)
@@ -220,11 +225,11 @@ def capture_pbuffer_wait(run, regs, combined_words, old_vg, *, capture_irq=False
     if capture_irq:
         # Capture *from the live waiting CPU*, never reconstructing the device
         # fields, software mask, or old ack from expectations.
-        result["completion_replays"] = irq_at_same_wait(run, cpu, arm, aperture, raw, capture_resume=capture_resume)
+        result["completion_replays"] = irq_at_same_wait(run, cpu, arm, aperture, raw, capture_resume=capture_resume, capture_caller=capture_caller)
     return result
 
 
-def irq_at_same_wait(run, waiting, arm, aperture, raw, *, capture_resume=False):
+def irq_at_same_wait(run, waiting, arm, aperture, raw, *, capture_resume=False, capture_caller=False):
     """Fork three guarded handler-body slices from one unchanged submit snapshot."""
     wait_sem = waiting.reg_read(arm.UC_ARM_REG_R0)
     ranges = ((DEV, 8), (IRQ_MASK, 4), (aperture+0x0C, 8), (aperture+0x50, 8),
@@ -264,7 +269,7 @@ def irq_at_same_wait(run, waiting, arm, aperture, raw, *, capture_resume=False):
                       "mask_ack_writes": [[h(off), h(value)] for off, _, value in observed],
                       "signal_call_args": args})
         if capture_resume and signal:
-            resumed = resume_after_modeled_wait(waiting, arm, handler, aperture, raw)
+            resumed = resume_after_modeled_wait(run.data, waiting, arm, handler, aperture, raw, capture_caller=capture_caller)
     if resumed is not None:
         return {"cases": cases, "handler_body_entry": loc(windows[0][0]),
                 "snapshot_pending_words": len(raw)//4, "kernel_calls_executed": 0,
@@ -274,7 +279,7 @@ def irq_at_same_wait(run, waiting, arm, aperture, raw, *, capture_resume=False):
             "waiting_task_resumed": False, "device_consumption_verified": False}
 
 
-def resume_after_modeled_wait(waiting, arm, handler, aperture, raw):
+def resume_after_modeled_wait(data, waiting, arm, handler, aperture, raw, *, capture_caller=False):
     """Continue the waiting CPU, with one explicitly modeled kernel result."""
     import unicorn as u
 
@@ -314,10 +319,53 @@ def resume_after_modeled_wait(waiting, arm, handler, aperture, raw):
          "stock post-wait submit flag and mask clear")
     need((bytes(waiting.mem_read(API_STATE+16, 4)), bytes(waiting.mem_read(VG+8, 4))) == old_context,
          "submit retirement does not activate the new EGL or VG context")
-    return {"modeled_kernel_result": 0, "native_instructions": len(trace),
+    result = {"modeled_kernel_result": 0, "native_instructions": len(trace),
             "anchors": [loc(at) for at in anchors], "stopped_before": loc(0x9163F56C),
             "ring_before": [h(COMMAND_BASE), 2048, len(raw)//4, 0],
             "ring_after": [h(retired[0]), *retired[1:]], "pbuffer_returned": False}
+    if capture_caller:
+        result["caller_boundary"] = follow_submit_epilogue(data, waiting, arm, aperture, retired, old_context)
+    return result
+
+
+def follow_submit_epilogue(data, cpu, arm, aperture, retired, old_context):
+    """Run natural return/poll setup, never issue the later status read."""
+    import unicorn as u
+
+    entry, boundary = rt(0x9163F56C), rt(0x9164F720)
+    stack_before = cpu.reg_read(arm.UC_ARM_REG_SP)
+    stack_frame = struct.unpack("<4I", cpu.mem_read(stack_before, 16))
+    need(stack_frame[3] == rt(0x9163F590), "stock stacked return reaches post-flush poll")
+    trace = []
+    hook = cpu.hook_add(u.UC_HOOK_CODE, lambda _u, pc, _n, _d: trace.append(pc))
+    try:
+        # Original guard hooks still enforce mapped memory and declared code.
+        cpu.emu_start(entry, boundary, timeout=1_000_000, count=32)
+    finally:
+        cpu.hook_del(hook)
+    anchors = (0x9163F56C, 0x9163F590, 0x9163F594, 0x9164F718, 0x9164F71C)
+    need(cpu.reg_read(arm.UC_ARM_REG_PC) == boundary and trace == [rt(at) for at in anchors],
+         "only native epilogue, original caller and MMIO address setup ran")
+    need(cpu.reg_read(arm.UC_ARM_REG_SP) == stack_before+16 and
+         tuple(cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}")) for i in (4, 5, 6)) == stack_frame[:3],
+         "original epilogue unwinds one frame and restores r4-r6")
+    need((cpu.reg_read(arm.UC_ARM_REG_R0), cpu.reg_read(arm.UC_ARM_REG_R1),
+          cpu.reg_read(arm.UC_ARM_REG_LR)) == (0x20, aperture, rt(0x9163F598)),
+         "later status and its actual consumer selected by stock code")
+    need(struct.unpack("<4I", cpu.mem_read(RING, 16)) == retired and
+         (bytes(cpu.mem_read(API_STATE+16, 4)), bytes(cpu.mem_read(VG+8, 4))) == old_context,
+         "status boundary keeps retired ring and current EGL/VG contexts")
+    status_load, consumer = (u32(data, at) for at in (0x9164F720, 0x9163F598))
+    need(status_load == 0xE7910000 and consumer & 0xFFFFF000 == 0xE3100000,
+         "status boundary is a word load and the original consumer tests an immediate mask")
+    rotation, immediate = 2*((consumer >> 8) & 15), consumer & 255
+    mask = ((immediate >> rotation) | (immediate << (32-rotation))) & 0xFFFFFFFF
+    need(mask == 0x2A4, "later caller mask differs from initial ready bit")
+    return {"native_instructions": len(trace), "anchors": [loc(at) for at in anchors],
+            "popped_frame_bytes": 16, "next_status_read": loc(0x9164F720),
+            "effective_status_address": h(aperture+0x20), "status_read_executed": False,
+            "return_to_status_consumer": loc(0x9163F598), "status_consumer_mask": h(mask)}
+
 
 
 def main():
@@ -326,6 +374,7 @@ def main():
     arg.add_argument("--capture-ready", action="store_true")
     arg.add_argument("--capture-irq", action="store_true", help="replay three modeled device statuses from the actual ready/wait snapshot")
     arg.add_argument("--capture-resume", action="store_true", help="model one successful kernel wait return after the matching IRQ")
+    arg.add_argument("--capture-caller", action="store_true", help="retire the ring, take the natural return and stop before a new status read")
     ns = arg.parse_args()
     with ns.stock.open("rb") as stream:
         data = stream.read(SIZE+1)
@@ -333,11 +382,11 @@ def main():
     vg_ctx = ptr(run, VG+8)
     result = egl_setup(data, run)
     blocked = create_pbuffer(run, result, image, vg_ctx, capture_ready=ns.capture_ready, capture_irq=ns.capture_irq,
-                             capture_resume=ns.capture_resume)
+                             capture_resume=ns.capture_resume or ns.capture_caller, capture_caller=ns.capture_caller)
     print(json.dumps({"stock_b": {"size": SIZE, "sha256": SHA256},
                       "native_egl": result, "native_pbuffer": blocked,
                       "limits": "warm EGL and GPU initialized markers only; no returned pbuffer, binding, " +
-                                ("render batch or pixels; joined handler inputs are explicitly modeled" if ns.capture_irq or ns.capture_resume else
+                                ("render batch or pixels; joined handler inputs are explicitly modeled" if ns.capture_irq or ns.capture_resume or ns.capture_caller else
                                  "render batch, IRQ or pixels")}, indent=2))
 
 
