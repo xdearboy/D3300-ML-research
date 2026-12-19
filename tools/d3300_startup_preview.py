@@ -2,7 +2,11 @@
 """Synthetic INFO-screen startup preview. Never reads or writes camera firmware."""
 
 import argparse
+import base64
 import json
+from pathlib import Path
+import struct
+import zlib
 from dataclasses import asdict, dataclass
 from xml.etree import ElementTree as ET
 
@@ -67,13 +71,41 @@ def label(parent, x, y, value, *, size=15, color="#e2ecef", center=False):
     node(parent, "text", x=x, y=y, font_size=size, fill=color, **attrs).text = value
 
 
-def render_sheet(frames):
+def openvg_caption_uri(ppm):
+    """Encode the harness's exact RGB output as an inline, dependency-free PNG."""
+    w, h = 480, 40
+    header = b"P6\n480 40\n255\n"
+    if not ppm.startswith(header) or len(ppm) != len(header) + w * h * 3:
+        raise ValueError("expected the OpenVG harness's 480×40 binary PPM")
+    rgb = ppm[len(header):]
+    background = bytes((156, 221, 230))
+    if rgb[:3] != background or rgb == background * (w * h):
+        raise ValueError("expected the harness's non-blank INFO caption, not the sample or blank mode")
+
+    def chunk(tag, payload):
+        return (struct.pack(">I", len(payload)) + tag + payload
+                + struct.pack(">I", zlib.crc32(tag + payload)))
+
+    scan = b"".join(b"\x00" + rgb[offset:offset + w * 3]
+                    for offset in range(0, len(rgb), w * 3))
+    png = (b"\x89PNG\r\n\x1a\n"
+           + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(scan)) + chunk(b"IEND", b""))
+    return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
+
+
+def render_sheet(frames, *, openvg_caption=None):
     size = 800
     row_size = 246
     height = 120 + ((len(frames) + 1) // 2) * row_size
     svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg",
                      viewBox=f"0 0 {size} {height}", width=str(size), height=str(height),
                      role="img", attrib={"aria-labelledby": "title desc"})
+    if openvg_caption is not None:
+        svg.set("xmlns:xlink", "http://www.w3.org/1999/xlink")
+        definitions = node(svg, "defs")
+        caption_clip = node(definitions, "clipPath", id="info-caption-clip")
+        node(caption_clip, "rect", x=30, y=181, width=300, height=26, rx=4)
     node(svg, "title", id="title").text = "Nikon D3300 · макет стартовой плашки"
     node(svg, "desc", id="desc").text = (
         "Хостовый макет: пустой экран, D3VO.RU, D3VO.RU, штатное предупреждение. "
@@ -108,7 +140,12 @@ def render_sheet(frames):
             continue
         node(panel, "rect", x=30, y=181, width=300, height=26, rx=4,
              fill="#e1edf0" if frame.caption == NO_LENS else "#9cdde6")
-        label(panel, 180, 199, frame.caption, color="#132a35", center=True)
+        if openvg_caption is not None and frame.caption == CUSTOM:
+            rendered = node(panel, "image", x=30, y=181.5, width=300, height=25,
+                            clip_path="url(#info-caption-clip)", aria_label=CUSTOM, role="img")
+            rendered.set("xlink:href", openvg_caption)
+        else:
+            label(panel, 180, 199, frame.caption, color="#132a35", center=True)
     label(art, 32, height - 19, "Хостовая модель · не запись камеры и не замер её запуска",
           size=13, color="#9ab2bc")
     return ET.tostring(svg, encoding="unicode")
@@ -117,14 +154,24 @@ def render_sheet(frames):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--format", choices=("svg", "json"), default="svg")
+    parser.add_argument("--openvg-caption", type=Path, metavar="PPM",
+                        help="embed actual --open-sans-info RGB output in SVG custom-caption frames")
     args = parser.parse_args()
+    caption = None
+    if args.openvg_caption is not None:
+        if args.format != "svg":
+            parser.error("--openvg-caption is only available for SVG")
+        try:
+            caption = openvg_caption_uri(args.openvg_caption.read_bytes())
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     frames = list(preview(fixture()))
     if args.format == "json":
         print(json.dumps({"synthetic": True, "hold_ms": HOLD_MS,
                           "frames": [asdict(frame) for frame in frames]},
                          ensure_ascii=False, indent=2))
     else:
-        print(render_sheet(frames))
+        print(render_sheet(frames, openvg_caption=caption))
 
 
 if __name__ == "__main__":

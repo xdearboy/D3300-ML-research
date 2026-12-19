@@ -1,8 +1,11 @@
 """Run without any firmware, camera, or optional libraries."""
+import base64
 import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
+import zlib
 import unittest
 from xml.etree import ElementTree as ET
 
@@ -37,6 +40,50 @@ class StartupPreview(unittest.TestCase):
         captions = [[t.text for t in frame.findall("s:text", ns)
                      if t.text in (CUSTOM, NO_LENS)] for frame in frames]
         self.assertEqual(captions, [[], [CUSTOM], [CUSTOM], [NO_LENS]])
+
+    def test_cli_embeds_pixels_only_during_custom_caption(self):
+        # A tiny marked corner-independent RGB input to isolate compositing; a
+        # separate manual integration runs the real Khronos rendering executable.
+        background, ink = bytes((156, 221, 230)), bytes((19, 42, 53))
+        rgb = background * 241 + ink + background * (480 * 40 - 242)
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "caption.ppm"
+            path.write_bytes(b"P6\n480 40\n255\n" + rgb)
+            result = self.run_cli("--openvg-caption", str(path))
+        svg = ET.fromstring(result)
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        frames = svg.findall(".//s:g[@data-at-ms]", ns)
+        images = [f.find("s:image", ns) for f in frames]
+        self.assertEqual([v is not None for v in images], [False, True, True, False])
+        href = "{http://www.w3.org/1999/xlink}href"
+        self.assertEqual(images[1].get("aria-label"), CUSTOM)
+        self.assertEqual(images[1].get(href), images[2].get(href))
+        self.assertIn(NO_LENS, ET.tostring(frames[3], encoding="unicode"))
+
+        png = base64.b64decode(images[1].get(href).split(",", 1)[1])
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        size = int.from_bytes(png[33:37], "big")
+        self.assertEqual(png[37:41], b"IDAT")
+        scanlines = zlib.decompress(png[41:41 + size])
+        self.assertEqual(b"".join(scanlines[i + 1:i + 1441]
+                                  for i in range(0, len(scanlines), 1441)), rgb)
+
+    def test_cli_rejects_bad_blank_and_incompatible_caption_inputs(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "caption.ppm"
+            for data in (b"not PPM", b"P6\n480 40\n255\n" + bytes((156, 221, 230)) * (480 * 40),
+                         b"P6\n480 40\n255\n" + bytes((13, 36, 51)) * (480 * 40)):
+                with self.subTest(length=len(data), background=data[13:16]):
+                    path.write_bytes(data)
+                    result = subprocess.run([sys.executable, SCRIPT, "--openvg-caption", path],
+                                            capture_output=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, b"")
+
+            result = subprocess.run([sys.executable, SCRIPT, "--format", "json",
+                                     "--openvg-caption", path], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b"only available for SVG", result.stderr)
 
     def test_rejected_frame_cannot_change_visible_state(self):
         frames = list(preview([Sample(3, True, True), Sample(1003, False, True),

@@ -7,6 +7,8 @@
 #include <cstring>
 #include <vector>
 
+#include "d3300_open_sans.inc"
+
 constexpr int W = 480, H = 40, SCALE = 4;
 constexpr char TEXT[] = "D3VO.RU";
 constexpr int N = sizeof(TEXT) - 1;
@@ -73,11 +75,35 @@ void draw_caption(std::vector<bool>& expected_ink) {
     vg_check("draw path");
 }
 
+void draw_open_sans_caption() {
+    // Scale in font units and center the ink bounds, not the advance box.
+    constexpr float scale = 0.016f;
+    std::vector<VGfloat> coordinates;
+    for (unsigned i = 0; i < sizeof(FONT_COORDINATES) / sizeof(VGfloat); i += 2) {
+        coordinates.push_back(W / 2.0f + (FONT_COORDINATES[i] - FONT_CENTER_X2 / 2.0f) * scale);
+        coordinates.push_back(H / 2.0f + (FONT_COORDINATES[i + 1] - FONT_CENTER_Y2 / 2.0f) * scale);
+    }
+    const VGPath path = vgCreatePath(VG_PATH_FORMAT_STANDARD, VG_PATH_DATATYPE_F,
+        1, 0, 0, 0, VG_PATH_CAPABILITY_APPEND_TO);
+    const VGPaint paint = vgCreatePaint();
+    vg_check("create Open Sans path and paint");
+    vgAppendPathData(path, sizeof(FONT_SEGMENTS), FONT_SEGMENTS, coordinates.data());
+    const VGfloat ink[] = {19 / 255.0f, 42 / 255.0f, 53 / 255.0f, 1};
+    vgSeti(VG_FILL_RULE, VG_NON_ZERO);
+    vgSetParameterfv(paint, VG_PAINT_COLOR, 4, ink);
+    vgSetPaint(paint, VG_FILL_PATH);
+    vgDrawPath(path, VG_FILL_PATH);
+    vgDestroyPath(path);
+    vgDestroyPaint(paint);
+    vg_check("draw Open Sans paths");
+}
+
 int main(int argc, char** argv) {
     const bool blank = argc == 2 && std::strcmp(argv[1], "--blank") == 0;
     const bool trace = argc == 2 && std::strcmp(argv[1], "--egl-trace") == 0;
-    if (argc != 1 && !blank && !trace) {
-        std::fprintf(stderr, "usage: %s [--blank | --egl-trace]\n", argv[0]);
+    const bool open_sans = argc == 2 && std::strcmp(argv[1], "--open-sans-info") == 0;
+    if (argc != 1 && !blank && !trace && !open_sans) {
+        std::fprintf(stderr, "usage: %s [--blank | --egl-trace | --open-sans-info]\n", argv[0]);
         return 2;
     }
     EGLDisplay display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
@@ -138,10 +164,14 @@ int main(int argc, char** argv) {
     std::vector<bool> expected_ink(W * H);
     if (!trace) {
         const VGfloat background[] = {0.05f, 0.14f, 0.20f, 1.0f};
-        vgSetfv(VG_CLEAR_COLOR, 4, background);
-        vgSeti(VG_RENDERING_QUALITY, VG_RENDERING_QUALITY_NONANTIALIASED);
+        const VGfloat info_background[] = {156 / 255.0f, 221 / 255.0f, 230 / 255.0f, 1};
+        vgSetfv(VG_CLEAR_COLOR, 4, open_sans ? info_background : background);
+        vgSeti(VG_RENDERING_QUALITY, open_sans ? VG_RENDERING_QUALITY_BETTER
+                                             : VG_RENDERING_QUALITY_NONANTIALIASED);
         vgClear(0, 0, W, H);
-        if (!blank)
+        if (open_sans)
+            draw_open_sans_caption();
+        else if (!blank)
             draw_caption(expected_ink);
         vgFinish();
         vg_check("clear/draw/finish");
@@ -158,6 +188,19 @@ int main(int argc, char** argv) {
     if (trace) {
         for (const VGuint word : from_image)
             check(word == 0xA5A5A5A5u, "known guard survives pbuffer setup and both readbacks");
+    } else if (open_sans) {
+        unsigned changed = 0;
+        for (int y = 0; y < H; ++y) {
+            for (int x = 0; x < W; ++x) {
+                if (from_image[y * W + x] == from_image[0])
+                    continue;
+                check(x > 0 && x < W - 1 && y > 0 && y < H - 1, "centered caption is not clipped");
+                ++changed;
+            }
+        }
+        check(changed > 0, "Open Sans contour ink is visible");
+        std::fprintf(stderr, "Open Sans Semibold; %dx%d; both RGBA readbacks match, ink=%u\n",
+                     W, H, changed);
     } else {
         const VGuint bg = from_image[0];
         VGuint first_ink = bg;
