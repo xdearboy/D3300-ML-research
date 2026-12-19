@@ -20,10 +20,22 @@ python3 tools/d3300_startup_preview.py --openvg-caption /tmp/d3300-info-caption.
 inkscape /tmp/d3300-info.svg --export-filename=/tmp/d3300-info.png --export-width=1600
 ```
 
-Open the standalone SVG or PNG. The labeled fixture samples are 80 ms (no
-accepted frame), 125 and 1124 ms (custom caption), 1125 ms (stock-warning
-mock). The half-open custom interval is exactly 1000 ms from the first
-accepted frame in the model; these timestamps are not camera startup times.
+Open the standalone SVG or PNG. The D3300 owner reported that after ON, the
+first visible INFO screen already has “Объектив не присоединен” at the bottom.
+That is an owner observation of the stock display order, not a measured boot
+duration or a recorded hardware trace. Show that order by itself with:
+
+```sh
+python3 tools/d3300_startup_preview.py --stock-reference > /tmp/d3300-stock-info.svg
+```
+
+The proposed custom sequence starts on the first *presented* INFO frame;
+accepted work that has not been presented cannot start the timer. The mock
+shows no INFO beforehand, the custom label at +0 and +999 ms, and the stock
+warning at +1000 ms, without replacing the INFO background or the warning
+strip. Time labels are relative to the first modeled INFO presentation, not
+camera power-on. 1000 ms is a design target; the restore is visible on the
+first presented frame at or after that handoff, not on a dropped frame.
 
 ### Font attribution and regeneration
 
@@ -46,13 +58,16 @@ cmp /tmp/d3300_open_sans.inc tools/d3300_open_sans.inc
 ## Verification
 
 - Real software EGL/OpenVG draws the seven outlined glyphs into a 480×40 pbuffer.
-  Surface and image reads match across all 76,800 RGBA bytes; 1,699 pixels
+  Surface and image reads match across all 76,800 RGBA bytes; 1,716 pixels
   differ from the background, and no ink touches the buffer edge.
 - Two runs produced the same PPM and standalone SVG bytes. The two custom
   frames embed the RGB pixels from the pbuffer, with no text replacement by
   the SVG viewer; the early sample and stock-warning sample embed none.
-- 29 preview-related host tests passed (including exact 1000 ms boundaries, embedding RGB
-  losslessly and rejecting malformed/blank/incorrect inputs). The original
+- 32 preview-related host tests passed, including first-present gates,
+  the exact 1000 ms boundary, identical screen and strip geometry,
+  the first stock warning, and lossless embedding of the rendered pixels.
+  A PNG crop comparison confirms that only lettering pixels change between the
+  first custom INFO frame and the restored warning. The original
   handwritten-caption, blank, and EGL-trace executable outputs are byte-identical.
 - These results do not prove the capture, timing, pixel output or startup
   behavior of a physical Nikon D3300.

@@ -76,11 +76,11 @@ void draw_caption(std::vector<bool>& expected_ink) {
 }
 
 void draw_open_sans_caption() {
-    // Scale in font units and center the ink bounds, not the advance box.
+    // Left-align the ink to the same inset as the stock warning; center it vertically.
     constexpr float scale = 0.016f;
     std::vector<VGfloat> coordinates;
     for (unsigned i = 0; i < sizeof(FONT_COORDINATES) / sizeof(VGfloat); i += 2) {
-        coordinates.push_back(W / 2.0f + (FONT_COORDINATES[i] - FONT_CENTER_X2 / 2.0f) * scale);
+        coordinates.push_back(16.0f + (FONT_COORDINATES[i] - FONT_MIN_X) * scale);
         coordinates.push_back(H / 2.0f + (FONT_COORDINATES[i + 1] - FONT_CENTER_Y2 / 2.0f) * scale);
     }
     const VGPath path = vgCreatePath(VG_PATH_FORMAT_STANDARD, VG_PATH_DATATYPE_F,
@@ -164,7 +164,7 @@ int main(int argc, char** argv) {
     std::vector<bool> expected_ink(W * H);
     if (!trace) {
         const VGfloat background[] = {0.05f, 0.14f, 0.20f, 1.0f};
-        const VGfloat info_background[] = {156 / 255.0f, 221 / 255.0f, 230 / 255.0f, 1};
+        const VGfloat info_background[] = {225 / 255.0f, 237 / 255.0f, 240 / 255.0f, 1};
         vgSetfv(VG_CLEAR_COLOR, 4, open_sans ? info_background : background);
         vgSeti(VG_RENDERING_QUALITY, open_sans ? VG_RENDERING_QUALITY_BETTER
                                              : VG_RENDERING_QUALITY_NONANTIALIASED);
@@ -194,7 +194,7 @@ int main(int argc, char** argv) {
             for (int x = 0; x < W; ++x) {
                 if (from_image[y * W + x] == from_image[0])
                     continue;
-                check(x > 0 && x < W - 1 && y > 0 && y < H - 1, "centered caption is not clipped");
+                check(x > 0 && x < W - 1 && y > 0 && y < H - 1, "INFO caption is not clipped");
                 ++changed;
             }
         }

@@ -69,5 +69,5 @@ constexpr VGfloat FONT_COORDINATES[] = {
     7850, 356, 7934, 270, 8018, 184, 8192, 184, 8530, 184,
     8530, 539, 8530, 1462,
 };
-constexpr int FONT_CENTER_X2 = 8962;
+constexpr int FONT_MIN_X = 193;
 constexpr int FONT_CENTER_Y2 = 1456;

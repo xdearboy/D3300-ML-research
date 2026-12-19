@@ -26,9 +26,11 @@ class StartupPreview(unittest.TestCase):
         self.assertEqual(
             [(f["at_ms"], f["accepted"], f["screen_visible"], f["caption"])
              for f in result["frames"]],
-            [(80, False, False, None), (125, True, True, CUSTOM),
-             (1124, True, True, CUSTOM), (1125, True, True, NO_LENS)],
+            [(0, True, False, None), (1, True, True, CUSTOM),
+             (1000, True, True, CUSTOM), (1001, True, True, NO_LENS)],
         )
+        self.assertEqual([f["presented"] for f in result["frames"]], [False, True, True, True])
+        self.assertEqual([f["since_first_info_ms"] for f in result["frames"]], [None, 0, 999, 1000])
 
     def test_cli_svg_contains_visible_caption_and_is_repeatable(self):
         first = self.run_cli()
@@ -44,7 +46,7 @@ class StartupPreview(unittest.TestCase):
     def test_cli_embeds_pixels_only_during_custom_caption(self):
         # A tiny marked corner-independent RGB input to isolate compositing; a
         # separate manual integration runs the real Khronos rendering executable.
-        background, ink = bytes((156, 221, 230)), bytes((19, 42, 53))
+        background, ink = bytes((225, 237, 240)), bytes((19, 42, 53))
         rgb = background * 241 + ink + background * (480 * 40 - 242)
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "caption.ppm"
@@ -71,7 +73,7 @@ class StartupPreview(unittest.TestCase):
     def test_cli_rejects_bad_blank_and_incompatible_caption_inputs(self):
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "caption.ppm"
-            for data in (b"not PPM", b"P6\n480 40\n255\n" + bytes((156, 221, 230)) * (480 * 40),
+            for data in (b"not PPM", b"P6\n480 40\n255\n" + bytes((225, 237, 240)) * (480 * 40),
                          b"P6\n480 40\n255\n" + bytes((13, 36, 51)) * (480 * 40)):
                 with self.subTest(length=len(data), background=data[13:16]):
                     path.write_bytes(data)
@@ -84,6 +86,49 @@ class StartupPreview(unittest.TestCase):
                                      "--openvg-caption", path], capture_output=True)
             self.assertEqual(result.returncode, 2)
             self.assertIn(b"only available for SVG", result.stderr)
+
+    def test_stock_warning_is_present_at_first_info_without_invented_startup_time(self):
+        svg = ET.fromstring(self.run_cli("--stock-reference"))
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        before, first = svg.findall(".//s:g[@data-presented]", ns)
+        self.assertEqual(before.get("data-presented"), "false")
+        self.assertEqual(first.get("data-presented"), "true")
+        first_labels = [n.text for n in first.findall("s:text", ns)]
+        self.assertIn("Первый показ INFO", first_labels)
+        self.assertIn(NO_LENS, first_labels)
+        self.assertNotIn(CUSTOM, first_labels)
+        self.assertFalse(any("мс" in t for t in first_labels))
+        self.assertIn("по наблюдению владельца", ET.tostring(svg, encoding="unicode"))
+
+    def test_only_strip_content_changes_on_same_info_screen(self):
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        svg = ET.fromstring(self.run_cli())
+        _, first, last_custom, restored = svg.findall(".//s:g[@data-presented]", ns)
+
+        def content(parent):
+            # Ignore each frame's two time/phase labels and the caption itself;
+            # compare every screen element and the actual warning strip geometry.
+            return [(n.tag, {k: v for k, v in n.attrib.items() if k != "id"}, n.text)
+                    for n in list(parent)[2:-1]]
+
+        self.assertEqual(content(first), content(last_custom))
+        self.assertEqual(content(first), content(restored))
+        self.assertEqual(first[-1].text, CUSTOM)
+        self.assertEqual(restored[-1].text, NO_LENS)
+        self.assertEqual(first[-1].get("x"), restored[-1].get("x"))
+
+    def test_nonpresented_frames_neither_start_nor_repaint_info(self):
+        frames = list(preview([
+            Sample(0, True, True, presented=False),
+            Sample(80, False, True),
+            Sample(200, True, True),
+            Sample(1199, True, True),
+            Sample(1200, True, True, presented=False),
+            Sample(1201, True, True),
+        ]))
+        self.assertEqual([f.screen_visible for f in frames], [False, False, True, True, True, True])
+        self.assertEqual([f.caption for f in frames], [None, None, CUSTOM, CUSTOM, CUSTOM, NO_LENS])
+        self.assertEqual([f.since_first_info_ms for f in frames], [None, None, 0, 999, 1000, 1001])
 
     def test_rejected_frame_cannot_change_visible_state(self):
         frames = list(preview([Sample(3, True, True), Sample(1003, False, True),
