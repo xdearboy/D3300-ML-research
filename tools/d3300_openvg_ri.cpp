@@ -1,0 +1,163 @@
+// Host-only OpenVG API example. The glyph grid is original, not camera data.
+#include <EGL/egl.h>
+#include <VG/openvg.h>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <vector>
+
+constexpr int W = 480, H = 40, SCALE = 4;
+constexpr char TEXT[] = "D3VO.RU";
+constexpr int N = sizeof(TEXT) - 1;
+constexpr int LEFT = (W - (N * 6 - 1) * SCALE) / 2;
+constexpr int TOP = (H - 7 * SCALE) / 2;
+constexpr unsigned char GLYPHS[N][7] = {
+    {30, 17, 17, 17, 17, 17, 30}, // D
+    {30, 1, 1, 14, 1, 1, 30},     // 3
+    {17, 17, 17, 17, 17, 10, 4},  // V
+    {14, 17, 17, 17, 17, 17, 14}, // O
+    {0, 0, 0, 0, 0, 12, 12},     // .
+    {30, 17, 17, 30, 20, 18, 17}, // R
+    {17, 17, 17, 17, 17, 17, 14}, // U
+};
+
+void check(bool ok, const char* stage) {
+    if (!ok) {
+        std::fprintf(stderr, "%s failed (EGL=0x%x)\n", stage, eglGetError());
+        std::exit(1);
+    }
+}
+
+void vg_check(const char* stage) {
+    const VGErrorCode err = vgGetError();
+    if (err != VG_NO_ERROR) {
+        std::fprintf(stderr, "%s failed (VG=0x%x)\n", stage, err);
+        std::exit(1);
+    }
+}
+
+void draw_caption(std::vector<bool>& expected_ink) {
+    std::vector<VGubyte> segments;
+    std::vector<VGfloat> coordinates;
+    for (int glyph = 0; glyph < N; ++glyph) {
+        for (int row = 0; row < 7; ++row) {
+            for (int col = 0; col < 5; ++col) {
+                if (!(GLYPHS[glyph][row] & (16u >> col)))
+                    continue;
+                const int ix = LEFT + (glyph * 6 + col) * SCALE;
+                const int iy = H - TOP - (row + 1) * SCALE;
+                const VGfloat x = ix, y = iy, size = SCALE;
+                const VGubyte contour[] = {VG_MOVE_TO_ABS, VG_LINE_TO_ABS,
+                    VG_LINE_TO_ABS, VG_LINE_TO_ABS, VG_CLOSE_PATH};
+                const VGfloat corners[] = {x, y, x + size, y, x + size, y + size, x, y + size};
+                segments.insert(segments.end(), contour, contour + 5);
+                coordinates.insert(coordinates.end(), corners, corners + 8);
+                for (int dy = 0; dy < SCALE; ++dy)
+                    for (int dx = 0; dx < SCALE; ++dx)
+                        expected_ink[(iy + dy) * W + ix + dx] = true;
+            }
+        }
+    }
+    const VGPath path = vgCreatePath(VG_PATH_FORMAT_STANDARD, VG_PATH_DATATYPE_F,
+        1, 0, 0, 0, VG_PATH_CAPABILITY_APPEND_TO);
+    const VGPaint paint = vgCreatePaint();
+    vg_check("create path and paint");
+    vgAppendPathData(path, static_cast<VGint>(segments.size()), segments.data(), coordinates.data());
+    const VGfloat ink[] = {0.80f, 0.94f, 0.96f, 1.0f};
+    vgSetParameterfv(paint, VG_PAINT_COLOR, 4, ink);
+    vgSetPaint(paint, VG_FILL_PATH);
+    vgDrawPath(path, VG_FILL_PATH);
+    vgDestroyPath(path);
+    vgDestroyPaint(paint);
+    vg_check("draw path");
+}
+
+int main(int argc, char** argv) {
+    const bool blank = argc == 2 && std::strcmp(argv[1], "--blank") == 0;
+    if (argc != 1 && !blank) {
+        std::fprintf(stderr, "usage: %s [--blank] > caption.ppm\n", argv[0]);
+        return 2;
+    }
+    EGLDisplay display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+    check(display != EGL_NO_DISPLAY, "eglGetDisplay");
+    EGLint major = 0, minor = 0;
+    check(eglInitialize(display, &major, &minor), "eglInitialize");
+    check(eglBindAPI(EGL_OPENVG_API), "eglBindAPI");
+    const EGLint wanted[] = {EGL_SURFACE_TYPE, EGL_PBUFFER_BIT,
+        EGL_RENDERABLE_TYPE, EGL_OPENVG_BIT, EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8,
+        EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8, EGL_SAMPLE_BUFFERS, 0, EGL_NONE};
+    EGLConfig config = nullptr;
+    EGLint count = 0, samples = -1;
+    check(eglChooseConfig(display, wanted, &config, 1, &count) && count == 1, "eglChooseConfig");
+    check(eglGetConfigAttrib(display, config, EGL_SAMPLES, &samples) && samples == 0, "single-sample config");
+
+    const EGLint bootstrap_attributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+    EGLSurface bootstrap = eglCreatePbufferSurface(display, config, bootstrap_attributes);
+    check(bootstrap != EGL_NO_SURFACE, "eglCreatePbufferSurface");
+    EGLContext context = eglCreateContext(display, config, EGL_NO_CONTEXT, nullptr);
+    check(context != EGL_NO_CONTEXT, "eglCreateContext");
+    check(eglMakeCurrent(display, bootstrap, bootstrap, context), "eglMakeCurrent bootstrap");
+
+    VGImage image = vgCreateImage(VG_sRGBA_8888, W, H, VG_IMAGE_QUALITY_NONANTIALIASED);
+    vg_check("vgCreateImage");
+    EGLSurface target = eglCreatePbufferFromClientBuffer(display, EGL_OPENVG_IMAGE,
+        reinterpret_cast<EGLClientBuffer>(static_cast<std::uintptr_t>(image)), config, nullptr);
+    check(target != EGL_NO_SURFACE, "eglCreatePbufferFromClientBuffer");
+    check(eglMakeCurrent(display, target, target, context), "eglMakeCurrent image pbuffer");
+    const char* renderer = reinterpret_cast<const char*>(vgGetString(VG_RENDERER));
+    check(renderer != nullptr, "vgGetString(VG_RENDERER)");
+
+    const VGfloat background[] = {0.05f, 0.14f, 0.20f, 1.0f};
+    vgSetfv(VG_CLEAR_COLOR, 4, background);
+    vgSeti(VG_RENDERING_QUALITY, VG_RENDERING_QUALITY_NONANTIALIASED);
+    vgClear(0, 0, W, H);
+    std::vector<bool> expected_ink(W * H);
+    if (!blank)
+        draw_caption(expected_ink);
+    vgFinish();
+    vg_check("clear/draw/finish");
+
+    std::vector<VGuint> from_surface(W * H), from_image(W * H);
+    vgReadPixels(from_surface.data(), W * 4, VG_sRGBA_8888, 0, 0, W, H);
+    vg_check("vgReadPixels");
+    check(eglMakeCurrent(display, bootstrap, bootstrap, context), "detach target");
+    check(eglDestroySurface(display, target), "destroy image pbuffer");
+    vgGetImageSubData(image, from_image.data(), W * 4, VG_sRGBA_8888, 0, 0, W, H);
+    vg_check("vgGetImageSubData");
+    check(from_surface == from_image, "surface and source-image RGBA equality");
+    const VGuint bg = from_image[0];
+    VGuint first_ink = bg;
+    int ink_count = 0;
+    for (int i = 0; i < W * H; ++i) {
+        const VGuint pixel = from_image[i];
+        check((pixel != bg) == expected_ink[i], "readback matches the original path geometry");
+        if (pixel != bg) {
+            if (ink_count == 0)
+                first_ink = pixel;
+            check(pixel == first_ink, "uniform ink color");
+            ++ink_count;
+        }
+    }
+    check(blank ? ink_count == 0 : ink_count > 0, "ink delta versus blank");
+    std::fprintf(stderr, "OpenVG renderer=%s; EGL=%d.%d; %dx%d; both RGBA readbacks match, ink=%d\n",
+                 renderer, major, minor, W, H, ink_count);
+
+    vgDestroyImage(image);
+    vg_check("vgDestroyImage");
+    check(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT), "unbind context");
+    check(eglDestroyContext(display, context), "destroy context");
+    check(eglDestroySurface(display, bootstrap), "destroy bootstrap");
+    check(eglTerminate(display), "eglTerminate");
+
+    std::printf("P6\n%d %d\n255\n", W, H);
+    for (int y = H - 1; y >= 0; --y) {
+        for (int x = 0; x < W; ++x) {
+            const VGuint p = from_image[y * W + x];
+            std::putchar((p >> 24) & 255);
+            std::putchar((p >> 16) & 255);
+            std::putchar((p >> 8) & 255);
+        }
+    }
+    return std::fflush(stdout) == 0 ? 0 : 1;
+}
