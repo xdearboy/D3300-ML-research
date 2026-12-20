@@ -6,10 +6,16 @@ CORE_SOURCES = core/dml.c core/dml_menu.c core/dml_nikon_adapter.c core/dml_draw
 CORE_HEADERS = core/dml.h core/dml_menu.h core/dml_nikon_adapter.h core/dml_draw_buffer.h core/dml_fonts_data.h core/dml_tkernel.h core/dml_camera_status.h core/dml_camera_status_hw.h core/dml_info_screen.h core/dml_menu_screen.h payload/dml_payload.h modules/intervalometer.h modules/fuji_film_sim.h modules/photo_assist.h
 
 .PHONY: all run test clean
-all: build/d3300_sim
+all: build/d3300_sim build/d3300_liveview_preview
 build/d3300_sim: $(CORE_SOURCES) $(CORE_HEADERS) sim/main.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $(CORE_SOURCES) sim/main.c $(LDFLAGS) -o $@
+LIVEVIEW_SOURCES = core/dml_draw_buffer.c core/dml_fonts_data.c modules/photo_assist.c sim/liveview_preview.c
+LIVEVIEW_HEADERS = core/dml_draw_buffer.h core/dml_fonts_data.h modules/photo_assist.h
+
+build/d3300_liveview_preview: $(LIVEVIEW_SOURCES) $(LIVEVIEW_HEADERS)
+	mkdir -p build
+	$(CC) $(CFLAGS) $(LIVEVIEW_SOURCES) $(LDFLAGS) -o $@
 build/test_menu: $(CORE_SOURCES) $(CORE_HEADERS) tests/test_menu.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $(CORE_SOURCES) tests/test_menu.c $(LDFLAGS) -o $@
