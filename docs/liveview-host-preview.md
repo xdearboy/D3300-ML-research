@@ -19,3 +19,14 @@ You need local `gphoto2` and `ffmpeg` on PATH. The wrapper aborts on a capture, 
 The offline command's optional `--no-overlays` flag emits the grayscale baseline in the same format. Input is exactly one binary Netpbm P5 frame, maxval 255, with one whitespace byte before the raster and dimensions up to 4096×4096. Output is a binary RGB Netpbm P6 image. The histogram is omitted on frames too small for it. Exposure and focus cues describe the decoded preview, not raw sensor data.
 
 `make test` exercises the CLI with synthetic frames. A real D3300 preview capture and USB transport remain unverified.
+
+## Offline moving preview
+
+Generate a silent H.264 MP4 with photo-assist overlays from the first 15 seconds of a local clip (640×360 with letterboxing, 12 frames/s). This is an offline comparison tool, not a real-time throughput measurement.
+
+```sh
+make build/d3300_liveview_preview
+python3 tools/render_liveview_clip.py input.mp4 overlay.mp4
+```
+
+FFmpeg must provide the `libx264` encoder. The input file is only read locally, audio is omitted, and the destination is replaced only once all stages succeed. Resolution and sampling are fixed to keep preview work bounded.
